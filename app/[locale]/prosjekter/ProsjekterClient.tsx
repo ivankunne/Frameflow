@@ -14,7 +14,7 @@ export type ProjectCardData = Pick<Project, 'slug' | 'title' | 'tags' | 'descrip
 // English labels for tags actually used in lib/data.ts — filters are derived from
 // the live project list so a tag with zero remaining projects never shows up.
 const TAG_LABEL_EN: Record<string, string> = {
-  'Web design': 'Web design',
+  Webdesign: 'Web design',
   'App utvikling': 'App development',
   Branding: 'Branding',
   'Sosiale medier': 'Social media',

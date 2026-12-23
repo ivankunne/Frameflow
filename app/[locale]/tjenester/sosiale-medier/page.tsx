@@ -40,7 +40,7 @@ export default async function SosialeMedierPage({ params }: Props) {
   const breadcrumbSchema = buildBreadcrumbSchema(locale, [
     HOME_CRUMB,
     SERVICES_CRUMB,
-    { name: 'Sosiale medier', nameEn: 'Social Media', noPath: '/tjenester/sosiale-medier', enPath: '/services/social-media' },
+    { name: 'Sosiale medier', nameEn: 'Social media', noPath: '/tjenester/sosiale-medier', enPath: '/services/social-media' },
   ])
 
   const serviceSchema = {

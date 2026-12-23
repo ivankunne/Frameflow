@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation'
 import Image from 'next/image'
 import { Crumbs, PageHero, primaryButton, shell, tones, type Tone } from '@/components/ui/kit'
 import type { BlogPost } from '@/lib/data'
+import { serviceName } from '@/lib/serviceNames'
 
 function renderInline(text: string): React.ReactNode {
   // Matches **bold** (which may contain links) or [label](href)
@@ -171,10 +172,10 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost;
           </article>
 
           {post.relatedService && (
-            <Link href={post.relatedService.href as any} className="group mt-16 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-bg-2 p-7 transition-colors hover:bg-ink hover:text-white">
+            <Link href={post.relatedService.href} className="group mt-16 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-bg-2 p-7 transition-colors hover:bg-ink hover:text-white">
               <span>
                 <span className="block text-lg">Relatert tjeneste</span>
-                <span className="display-text block text-2xl !font-semibold">{post.relatedService.title}</span>
+                <span className="display-text block text-2xl !font-semibold">{serviceName(post.relatedService.href, 'no')}</span>
               </span>
               <span className="font-semibold underline underline-offset-4">Les mer</span>
             </Link>

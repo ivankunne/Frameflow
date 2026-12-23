@@ -1,4 +1,4 @@
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
@@ -6,6 +6,7 @@ import { Accordion, chipClass, Crumbs, Faq, h2Class, industryTone, objectTone, P
 import type { ObjectKey } from '@/components/home/serviceObjects'
 import type { IndustrySlug } from '@/lib/industryContent'
 import { getProject, getBlogPost } from '@/lib/data'
+import { serviceName, type ServiceHref } from '@/lib/serviceNames'
 
 interface ServicePageProps {
   label: string
@@ -14,7 +15,7 @@ interface ServicePageProps {
   longDescription: string
   includes: string[]
   process: { step: string; title: string; description: string }[]
-  relatedServices: { title: string; href: string }[]
+  relatedServices: { href: ServiceHref }[]
   /** Slug of a lib/data.ts project to feature as proof ("see it in action"). */
   relatedProjectSlug?: string
   /** Slug of a blog post to cross-link from this service page. */
@@ -64,6 +65,7 @@ export default function ServicePageTemplate({
   const relatedProject = relatedProjectSlug ? getProject(relatedProjectSlug) : undefined
   const relatedBlog = relatedBlogSlug ? getBlogPost(relatedBlogSlug) : undefined
   const t = useTranslations('serviceTemplate')
+  const locale = useLocale()
   const object: ObjectKey = industry ? `butikk-${industry}` : objects[mockupType]
   const field = tone ?? (industry ? industryTone[industry] : objectTone[objects[mockupType]])
 
@@ -176,7 +178,7 @@ export default function ServicePageTemplate({
         )}
         <p className="mb-5 text-xl font-semibold">{t('related')}</p>
         <div className="flex flex-wrap gap-3">
-          {relatedServices.map((s) => <Link key={s.href} href={s.href as any} className={chipClass}>{s.title}</Link>)}
+          {relatedServices.map((s) => <Link key={s.href} href={s.href} className={chipClass}>{serviceName(s.href, locale)}</Link>)}
           <Link href="/tilbud" className={`${chipClass} !bg-flow !text-white !ring-0 hover:!bg-ink`}>{t('getQuote')}</Link>
           <Link href="/kontakt" className={chipClass}>{t('bookCall')}</Link>
         </div>

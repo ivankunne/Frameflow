@@ -2,10 +2,11 @@
 
 import { useRef } from 'react'
 import Image from 'next/image'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import PeekList from '@/components/ui/PeekList'
 import { objectTone, rowStyle } from '@/components/ui/kit'
+import { serviceName } from '@/lib/serviceNames'
 import { gsap, useGSAP, MOTION_OK } from './motion'
 
 const services = [
@@ -24,6 +25,7 @@ export type ServiceKey = (typeof services)[number]['key']
 export default function HomeServices({ prices }: { prices: Record<ServiceKey, string> }) {
   const root = useRef<HTMLElement>(null)
   const t = useTranslations('homeV2.services')
+  const locale = useLocale()
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
@@ -52,7 +54,7 @@ export default function HomeServices({ prices }: { prices: Record<ServiceKey, st
             <li key={key} data-row={i} className="border-b border-ink/15 [perspective:900px]">
               <Link href={href} data-tile style={rowStyle(objectTone[key])} className="row-flow group relative block overflow-hidden focus-visible:outline-offset-[-4px]">
                 <span data-row-in className="relative mx-auto grid max-w-[100rem] grid-cols-[1fr_6.5rem] items-center gap-x-5 gap-y-1 px-6 py-5 md:grid-cols-[1fr_9rem] md:px-10 lg:grid-cols-[1.1fr_14vw_1fr_10rem] lg:gap-x-8 min-[1600px]:grid-cols-[1.1fr_15rem_1fr_10rem] lg:py-7">
-                  <h3 className="display-text text-fluid-row !font-semibold hyphens-auto transition-transform duration-500 ease-out motion-safe:lg:group-hover:translate-x-5">{t(key)}</h3>
+                  <h3 className="display-text text-fluid-row !font-semibold hyphens-auto transition-transform duration-500 ease-out motion-safe:lg:group-hover:translate-x-5">{serviceName(href, locale)}</h3>
                   <span data-text className="text-lg leading-snug max-lg:col-start-1 lg:col-start-3">{t(`${key}Desc`)}</span>
                   <span className="text-lg font-semibold whitespace-nowrap tabular-nums max-lg:col-start-1 lg:text-right">{t('from')} {prices[key]}</span>
                   <span aria-hidden="true" className="relative col-start-2 row-span-3 row-start-1 aspect-square w-full lg:hidden">

@@ -8,11 +8,10 @@ export const contentType = 'image/png'
 
 const PILL_COLORS: Record<string, string> = {
   SEO:              '#10b981',
-  Webdesign:        '#2172b5',
-  'Web design':     '#2172b5',
+  'Webdesign':     '#2172b5',
   Branding:         '#f59e0b',
   'Sosiale medier': '#8b5cf6',
-  'Foto & Video':   '#ec4899',
+  'Foto og video':   '#ec4899',
   'App utvikling':  '#06b6d4',
   Markedsføring:    '#2172b5',
 }

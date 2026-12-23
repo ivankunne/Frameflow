@@ -1,3 +1,4 @@
+import type { ServiceHref } from '@/lib/serviceNames'
 export type AISeoContent = {
   meta: {
     title: string
@@ -14,7 +15,7 @@ export type AISeoContent = {
   longDescription: string
   includes: string[]
   process: { step: string; title: string; description: string }[]
-  relatedServices: { title: string; href: string }[]
+  relatedServices: { href: ServiceHref }[]
   pricingFrom: string
   relatedBlogSlug?: string
   faqs: { q: string; a: string }[]
@@ -61,9 +62,9 @@ export const aiSeo: Record<'no' | 'en', AISeoContent> = {
       { step: '06', title: 'Kontinuerlig forbedring', description: 'AI-modellene oppdateres løpende, og det bør strategien også gjøre. Vi justerer innhold og signaler etter hva som faktisk driver siteringer.' },
     ],
     relatedServices: [
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Markedsføring', href: '/tjenester/markedsforing' },
-      { title: 'AI Automasjon', href: '/tjenester/ai-automasjon' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/markedsforing' },
+      { href: '/tjenester/ai-automasjon' },
     ],
     pricingFrom: '6 500 kr/mnd',
     relatedBlogSlug: 'usynlig-for-chatgpt-bergen',
@@ -155,9 +156,9 @@ export const aiSeo: Record<'no' | 'en', AISeoContent> = {
       { step: '06', title: 'Continuous improvement', description: 'AI models are updated continuously, and the strategy should be too. We adjust content and signals based on what actually drives citations.' },
     ],
     relatedServices: [
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Marketing', href: '/tjenester/markedsforing' },
-      { title: 'AI Automation', href: '/tjenester/ai-automasjon' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/markedsforing' },
+      { href: '/tjenester/ai-automasjon' },
     ],
     pricingFrom: 'NOK 6,500/mo',
     relatedBlogSlug: 'usynlig-for-chatgpt-bergen',

@@ -42,7 +42,7 @@ function isRateLimited(ip: string): boolean {
 
 // ── Human-readable labels (safe, hardcoded — never user-controlled) ───────────
 const SERVICE_LABELS: Record<string, string> = {
-  webdesign:       'Web design',
+  webdesign:       'Webdesign',
   'foto-video':    'Foto og video',
   'sosiale-medier':'Sosiale medier',
   branding:        'Branding',

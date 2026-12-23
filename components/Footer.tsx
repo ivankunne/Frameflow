@@ -3,9 +3,12 @@
 import Image from 'next/image'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { PHONE, PHONE_HREF, EMAIL, EMAIL_HREF, INSTAGRAM_URL, TIKTOK_URL } from '@/lib/constants'
+import { serviceName, serviceNames, type ServiceHref } from '@/lib/serviceNames'
+
+const serviceLinks = Object.keys(serviceNames) as ServiceHref[]
 
 export default function Footer() {
   const ref = useRef(null)
@@ -24,18 +27,7 @@ export default function Footer() {
     { href: '/kontakt' as const, label: tNav('contact') },
   ]
 
-  const serviceLinks = [
-    { href: '/tjenester/webdesign' as const, label: 'Webdesign' },
-    { href: '/tjenester/webflow' as const, label: 'Webflow' },
-    { href: '/tjenester/seo' as const, label: 'SEO' },
-    { href: '/tjenester/markedsforing' as const, label: 'Markedsføring' },
-    { href: '/tjenester/app-utvikling' as const, label: 'App utvikling' },
-    { href: '/tjenester/foto-og-videografi' as const, label: 'Foto og videografi' },
-    { href: '/tjenester/sosiale-medier' as const, label: 'Sosiale medier' },
-    { href: '/tjenester/branding' as const, label: 'Branding' },
-    { href: '/tjenester/ai-automasjon' as const, label: 'AI-automasjon' },
-    { href: '/tjenester/ai-seo' as const, label: 'AI SEO' },
-  ]
+  const locale = useLocale()
 
   return (
     <footer ref={ref} className="relative overflow-hidden bg-ink">
@@ -152,10 +144,10 @@ export default function Footer() {
           >
             <p className="font-semibold text-white mb-5">{t('servicesTitle')}</p>
             <ul className="flex flex-col gap-3">
-              {serviceLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-base text-white/70 hover:text-white transition-colors">
-                    {link.label}
+              {serviceLinks.map((href) => (
+                <li key={href}>
+                  <Link href={href} className="text-base text-white/70 hover:text-white transition-colors">
+                    {serviceName(href, locale)}
                   </Link>
                 </li>
               ))}

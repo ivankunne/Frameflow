@@ -1,15 +1,16 @@
 import Image from 'next/image'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
 import { CtaPanel, h2Class, PageHero, primaryButton, Section, tones, type Tone } from '@/components/ui/kit'
-import { PHONE, PHONE_HREF, EMAIL, EMAIL_HREF } from '@/lib/constants'
+import { PHONE, PHONE_HREF, EMAIL, EMAIL_HREF, GOOGLE_PROFILE } from '@/lib/constants'
 
 export default function OmOssClient() {
   const t = useTranslations('about')
-  const stats: { value: string; label: string; sub: string; tone: Tone }[] = [
+  const isEn = useLocale() === 'en'
+  const stats: { value: string; label: string; sub: string; href?: string; tone: Tone }[] = [
     { value: '5+', label: t('stat1'), sub: t('stat1Sub'), tone: 'butter' },
-    { value: '100%', label: t('stat2'), sub: t('stat2Sub'), tone: 'coral' },
+    { value: isEn ? '5.0' : '5,0', label: t('stat2'), sub: t('stat2Sub'), href: GOOGLE_PROFILE, tone: 'coral' },
   ]
 
   return (
@@ -47,7 +48,7 @@ export default function OmOssClient() {
             <div key={s.label} style={{ '--tilt': i % 2 ? '4deg' : '-4deg' } as React.CSSProperties} className={`${tones[s.tone].field} rise rounded-[2rem] p-7 md:p-10`}>
               <p className="display-text text-[clamp(3.5rem,7vw,7rem)] !font-semibold !leading-none">{s.value}</p>
               <p className="mt-8 text-xl font-semibold">{s.label}</p>
-              <p className="mt-1 text-lg">{s.sub}</p>
+              {s.href ? <a href={s.href} target="_blank" rel="noopener" className="link-flow mt-1">{s.sub}</a> : <p className="mt-1 text-lg">{s.sub}</p>}
             </div>
           ))}
         </div>

@@ -41,7 +41,7 @@ export default async function AppUtviklingPage({ params }: Props) {
   const breadcrumbSchema = buildBreadcrumbSchema(locale, [
     HOME_CRUMB,
     SERVICES_CRUMB,
-    { name: 'App utvikling', nameEn: 'App Development', noPath: '/tjenester/app-utvikling', enPath: '/services/app-development' },
+    { name: 'App utvikling', nameEn: 'App development', noPath: '/tjenester/app-utvikling', enPath: '/services/app-development' },
   ])
 
   const serviceSchema = {

@@ -47,7 +47,7 @@ export default async function WebdesignPage({ params }: Props) {
   const breadcrumbSchema = buildBreadcrumbSchema(locale, [
     HOME_CRUMB,
     SERVICES_CRUMB,
-    { name: 'Webdesign', nameEn: 'Web Design', noPath: '/tjenester/webdesign', enPath: '/services/web-design' },
+    { name: 'Webdesign', nameEn: 'Web design', noPath: '/tjenester/webdesign', enPath: '/services/web-design' },
   ])
 
   const serviceSchema = {

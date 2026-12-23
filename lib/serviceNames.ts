@@ -1,0 +1,23 @@
+/** The one name each service goes by, in menus, cards, lists and links */
+export const serviceNames = {
+  '/tjenester/webdesign': { no: 'Webdesign', en: 'Web design' },
+  '/tjenester/webflow': { no: 'Webflow', en: 'Webflow' },
+  '/tjenester/seo': { no: 'SEO', en: 'SEO' },
+  '/tjenester/markedsforing': { no: 'Markedsføring', en: 'Marketing' },
+  '/tjenester/app-utvikling': { no: 'App utvikling', en: 'App development' },
+  '/tjenester/foto-og-videografi': { no: 'Foto og video', en: 'Photo and video' },
+  '/tjenester/sosiale-medier': { no: 'Sosiale medier', en: 'Social media' },
+  '/tjenester/branding': { no: 'Branding', en: 'Branding' },
+  '/tjenester/ai-automasjon': { no: 'AI-automasjon', en: 'AI automation' },
+  '/tjenester/ai-seo': { no: 'AI SEO', en: 'AI SEO' },
+} as const
+
+export type ServiceHref = keyof typeof serviceNames
+
+export const serviceName = (href: ServiceHref, locale: string) => serviceNames[href][locale === 'en' ? 'en' : 'no']
+
+/** The name inside a sentence: "webdesign", but still "SEO" and "AI-automasjon" */
+export const serviceNameInText = (href: ServiceHref, locale: string) => {
+  const name = serviceName(href, locale)
+  return /^([A-Z]{2}|Webflow)/.test(name) ? name : name[0].toLowerCase() + name.slice(1)
+}

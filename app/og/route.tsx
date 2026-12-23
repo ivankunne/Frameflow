@@ -4,12 +4,11 @@ import { type NextRequest } from 'next/server'
 export const runtime = 'edge'
 
 const PILL_COLORS: Record<string, string> = {
-  Webdesign:        '#2172b5',
-  'Web design':     '#2172b5',
+  'Webdesign':     '#2172b5',
   SEO:              '#10b981',
   Branding:         '#f59e0b',
   'Sosiale medier': '#8b5cf6',
-  'Foto & Video':   '#ec4899',
+  'Foto og video':   '#ec4899',
   'App utvikling':  '#06b6d4',
   Markedsføring:    '#2172b5',
 }

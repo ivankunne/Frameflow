@@ -1,3 +1,4 @@
+import type { ServiceHref } from '@/lib/serviceNames'
 export interface BlogPost {
   slug: string
   title: string
@@ -8,7 +9,7 @@ export interface BlogPost {
   readTime: string
   metaTitle?: string
   content: string
-  relatedService?: { title: string; href: string }
+  relatedService?: { href: ServiceHref }
   image?: { src: string; alt: string }
 }
 
@@ -54,7 +55,7 @@ export const blogPosts: BlogPost[] = [
     date: '23. desember 2026',
     updatedAt: '2026-12-23',
     readTime: '5 min',
-    relatedService: { title: 'Web design', href: '/tjenester/webdesign' },
+    relatedService: { href: '/tjenester/webdesign' },
     image: {
       src: '/blog/lage-nettside-med-ai.png',
       alt: 'Den generelle setningen «Vi leverer skreddersydde løsninger» er strøket over og erstattet med «Vi legger nytt tak på fire dager»',
@@ -150,7 +151,7 @@ Ja, som regel. Noen ganger kan siden forbedres der den er. Andre ganger er det r
     date: '23. september 2026',
     updatedAt: '2026-09-23',
     readTime: '8 min',
-    relatedService: { title: 'Markedsføring', href: '/tjenester/markedsforing' },
+    relatedService: { href: '/tjenester/markedsforing' },
     image: {
       src: '/blog/markedsforing-vestland-bergen.png',
       alt: 'Abstrakt illustrasjon av Vestlandskysten i myke blåtoner – markedsføring for bedrifter i Vestland',
@@ -236,7 +237,7 @@ Vi jobber kontinuerlig med synlighet på søk som webdesign, nettside, SEO, Webf
     date: '18. juli 2026',
     updatedAt: '2026-07-18',
     readTime: '7 min',
-    relatedService: { title: 'Web design', href: '/tjenester/webdesign' },
+    relatedService: { href: '/tjenester/webdesign' },
     image: { src: '/blog/trenger-ny-nettside-bergen.png', alt: 'Illustrasjon av en sjekkliste med syv tegn på at en bedrift bør fornye nettsiden sin' },
     content: `
 Kort svar: **hvis nettsiden din er treg, vanskelig å bruke på mobil, umulig å finne på Google eller aldri gir deg henvendelser – er det på tide med en ny.** De fleste bedriftsnettsider bør fornyes hvert tredje til femte år. Her er de syv tydeligste tegnene på at Bergen-bedriften din har vokst fra nettsiden sin – og hva du bør gjøre med hvert enkelt.
@@ -305,11 +306,11 @@ En standard bedriftsnettside tar typisk tre til seks uker fra oppstart til lanse
     title: '5 oppgaver Bergen-bedrifter kan automatisere med AI i 2026',
     excerpt: 'Bruker du timer på e-post, oppfølging og manuell registrering? Her er 5 oppgaver Bergen-bedrifter kan automatisere med AI – og hva du faktisk sparer på det.',
     metaTitle: '5 oppgaver Bergen-bedrifter kan automatisere med AI',
-    category: 'AI automasjon',
+    category: 'AI-automasjon',
     date: '30. juni 2026',
     updatedAt: '2026-06-30',
     readTime: '7 min',
-    relatedService: { title: 'AI-automasjon', href: '/tjenester/ai-automasjon' },
+    relatedService: { href: '/tjenester/ai-automasjon' },
     image: { src: '/blog/ai-automasjon-oppgaver-bergen.png', alt: 'Illustrasjon av automatiserte arbeidsflyter og AI-drevne prosesser for bedrifter' },
     content: `
 Kort svar: de fleste små og mellomstore bedrifter i Bergen kan spare **5–10 timer i uken** ved å automatisere fem rutineoppgaver – e-posthåndtering, kundechat, lead-registrering, booking og oppfølging. Du trenger ikke bytte ut folk; du frigjør dem fra arbeidet en maskin gjør raskere og mer konsekvent. Her er de fem, i den rekkefølgen vi anbefaler å ta dem.
@@ -390,7 +391,7 @@ Nei. Godt bygde automasjoner håndterer det rutinepregede og sender alt som krev
     date: '30. juni 2026',
     updatedAt: '2026-06-30',
     readTime: '8 min',
-    relatedService: { title: 'Markedsføring', href: '/tjenester/markedsforing' },
+    relatedService: { href: '/tjenester/markedsforing' },
     image: { src: '/blog/seo-eller-google-ads-bergen.png', alt: 'Illustrasjon som sammenligner organisk søk og betalt annonsering' },
     content: `
 Kort svar: **Google Ads gir deg trafikk fra dag én, mens SEO bygger varig synlighet som koster mindre over tid.** For de fleste Bergen-bedrifter er ikke spørsmålet enten–eller, men *når* du bruker hva. Under går vi gjennom kostnad, tid til resultater og avkastning – og hvorfor de to ofte fungerer best sammen.
@@ -486,7 +487,7 @@ Har du begrenset budsjett, anbefaler vi som regel å prioritere lokal SEO for de
     date: '19. juni 2026',
     updatedAt: '2026-06-19',
     readTime: '9 min',
-    relatedService: { title: 'Web design', href: '/tjenester/webdesign' },
+    relatedService: { href: '/tjenester/webdesign' },
     image: { src: '/blog/lage-nettside-steg-for-steg-guide-2026.png', alt: 'Illustrasjon av stegene i å bygge en ny nettside, fra wireframe til ferdig design' },
     content: `
 Å lage en nettside handler om langt mer enn å velge farger og skrive litt tekst. En profesjonell nettside bygges i en tydelig prosess: planlegging, innhold, webdesign, utvikling, SEO og lansering. Følger du de sju stegene under, ender du opp med en nettside som ser bra ut, laster raskt og faktisk gir bedriften din kunder – ikke bare en pen brosjyre ingen finner. Her er hele prosessen forklart steg for steg.
@@ -590,7 +591,7 @@ Les mer om hvordan vi jobber med [webdesign i Bergen](/tjenester/webdesign), ell
     date: '8. juni 2026',
     updatedAt: '2026-06-08',
     readTime: '8 min',
-    relatedService: { title: 'Webflow-utvikling', href: '/tjenester/webflow' },
+    relatedService: { href: '/tjenester/webflow' },
     image: { src: '/blog/webflow-bergen.png', alt: 'Illustrasjon av nettsidedesign bygget i Webflow med wireframe-elementer' },
     content: `
 Webflow er en moderne plattform for å bygge raske, designfrie og SEO-vennlige nettsider uten å gå på akkord med kvalitet. For en Bergen-bedrift gir Webflow en nettside som ser profesjonell ut, laster lynraskt og er enkel å oppdatere selv – uten sårbare plugins eller dyre lisenser. Her er alt du trenger å vite før du velger Webflow.
@@ -693,7 +694,7 @@ Les mer om vår [Webflow-utvikling i Bergen](/tjenester/webflow), eller [ta kont
     date: '8. mai 2026',
     updatedAt: '2026-05-08',
     readTime: '8 min',
-    relatedService: { title: 'Web design', href: '/tjenester/webdesign' },
+    relatedService: { href: '/tjenester/webdesign' },
     image: { src: '/blog/nettbutikk-bergen-ehandel.png', alt: 'Illustrasjon av en nettbutikk med produktkort og handlevogn-elementer' },
     content: `
 ## Nettbutikk i Bergen: muligheter og utfordringer
@@ -793,7 +794,7 @@ Lurer du på hva en vanlig nettside koster til sammenligning? Se vår [prisovers
     date: '10. mai 2026',
     updatedAt: '2026-05-10',
     readTime: '7 min',
-    relatedService: { title: 'SEO', href: '/tjenester/seo' },
+    relatedService: { href: '/tjenester/seo' },
     image: { src: '/blog/google-ads-bergen.png', alt: 'Illustrasjon av annonsekampanjer og betalt søk i Google Ads' },
     content: `
 ## Hva er Google Ads – og hvorfor bruker Bergen-bedrifter det?
@@ -875,7 +876,7 @@ Vil du vite om Google Ads er riktig for din Bergen-bedrift? [Ta kontakt med Fram
     date: '12. mai 2026',
     updatedAt: '2026-09-23',
     readTime: '7 min',
-    relatedService: { title: 'Web design', href: '/tjenester/webdesign' },
+    relatedService: { href: '/tjenester/webdesign' },
     image: { src: '/blog/webbyraa-bergen-guide.png', alt: 'Illustrasjon av søk og sammenligning av webbyråer basert på vurderinger, med ett verifisert valg fremhevet' },
     content: `
 Kort svar: **velg webbyrå i Bergen etter hvem som faktisk gjør jobben, om SEO er innebygd, og om du får fast pris – ikke bare etter peneste mockup.** Under er typene aktører, syv spørsmål du bør stille, og hva som skiller et byrå som leverer synlighet fra ett som bare leverer design.
@@ -962,7 +963,7 @@ Vil du ha en uforpliktende prat om hva slags nettside som passer din bedrift? Se
     date: '10. mars 2026',
     updatedAt: '2026-09-23',
     readTime: '9 min',
-    relatedService: { title: 'SEO', href: '/tjenester/seo' },
+    relatedService: { href: '/tjenester/seo' },
     image: { src: '/blog/lokal-seo-bergen-guide-2025.png', alt: 'Illustrasjon av lokal søkemotoroptimalisering og Google-rangering' },
     content: `
 Kort svar: **lokal SEO er det som får Bergen-bedriften din til å dukke opp når folk søker «din tjeneste + Bergen» – uten å betale per klikk.** Start med Google Business Profile, deretter nettside, anmeldelser og lokalt innhold. Hos [Frameflow](/tjenester/seo) starter løpende lokal SEO fra 4 500 kr/mnd.
@@ -1029,7 +1030,7 @@ Har du spørsmål om lokal SEO for din Bergen-bedrift? Ta gjerne kontakt med oss
     updatedAt: '2026-03-05',
     readTime: '7 min',
     metaTitle: 'Nettside som konverterer: 6 elementer for Bergen-bedrifter',
-    relatedService: { title: 'Web design', href: '/tjenester/webdesign' },
+    relatedService: { href: '/tjenester/webdesign' },
     image: { src: '/blog/webdesign-bergen-nettside-som-konverterer.png', alt: 'Illustrasjon av konverteringsoptimalisert nettsidedesign med tydelige call-to-action-elementer' },
     content: `
 ## Hvorfor de fleste nettsider ikke konverterer
@@ -1082,7 +1083,7 @@ Er du klar for å oppgradere din [digitale tilstedeværelse i Bergen](/tjenester
     updatedAt: '2026-02-28',
     readTime: '8 min',
     metaTitle: 'Google Business Profile Bergen: Komplett optimeringsguide',
-    relatedService: { title: 'SEO', href: '/tjenester/seo' },
+    relatedService: { href: '/tjenester/seo' },
     image: { src: '/blog/google-my-business-bergen-guide.png', alt: 'Illustrasjon av en Google Business Profile-bedriftsprofil' },
     content: `
 ## Hva er Google Business Profile og hvorfor er det kritisk?
@@ -1131,7 +1132,7 @@ GBP er bare én brikke i det større bildet – se hele vår [guide til lokal SE
     updatedAt: '2026-09-23',
     readTime: '6 min',
     metaTitle: 'Hva koster nettside i Bergen? Komplett prisoversikt 2026',
-    relatedService: { title: 'Web design', href: '/tjenester/webdesign' },
+    relatedService: { href: '/tjenester/webdesign' },
     image: { src: '/blog/nettside-pris-bergen.png', alt: 'Illustrasjon av prisoversikt og nettsideelementer for bedriftsnettsider' },
     content: `
 Kort svar: **en bedriftsnettside i Bergen koster typisk fra ca. 15 000 kr for en enkel løsning, 35 000–120 000 kr hos et lokalt byrå, og mer for e-handel eller komplekse systemer.** Hos [Frameflow](/tjenester/webdesign) starter webdesign fra 15 000 kr eks. mva. med fast pris – under ser du hva som driver forskjellen.
@@ -1178,7 +1179,7 @@ Hos Frameflow inkluderer vi alltid strategisk gjennomgang, [skreddersydd webdesi
     updatedAt: '2026-02-12',
     readTime: '8 min',
     metaTitle: 'Sosiale medier Bergen: Strategi som faktisk gir resultater',
-    relatedService: { title: 'Sosiale medier', href: '/tjenester/sosiale-medier' },
+    relatedService: { href: '/tjenester/sosiale-medier' },
     image: { src: '/blog/sosiale-medier-strategi-bergen-bedrifter.png', alt: 'Illustrasjon av et sosiale medier-innlegg med engasjement, en sjekkliste og en vekstkurve' },
     content: `
 ## Virkeligheten om sosiale medier for lokale bedrifter
@@ -1225,7 +1226,7 @@ Mål nettstedtrafikk fra sosiale medier, direkte meldinger og forespørsler, rek
     updatedAt: '2026-02-05',
     readTime: '7 min',
     metaTitle: 'Branding i Bergen: Bygg en merkevare som folk husker',
-    relatedService: { title: 'Branding', href: '/tjenester/branding' },
+    relatedService: { href: '/tjenester/branding' },
     image: { src: '/blog/branding-bergen-bygg-merkevare-som-skiller-seg-ut.png', alt: 'Illustrasjon av logodesign, fargepalett og merkevareelementer' },
     content: `
 ## Hva er egentlig branding?
@@ -1273,12 +1274,12 @@ Frameflow tilbyr [skreddersydd branding](/tjenester/branding) for Bergen-bedrift
     slug: 'foto-video-bedrifter-bergen',
     title: 'Profesjonell foto og video for Bergen-bedrifter: Hvorfor kvalitetsinnhold gir flere kunder',
     excerpt: 'Dårlige produktbilder og lavkvalitets-video koster deg kunder. Lær hvorfor Bergen-bedrifter som investerer i profesjonelt innhold vinner i markedet.',
-    category: 'Foto & Video',
+    category: 'Foto og video',
     date: '25. januar 2026',
     updatedAt: '2026-01-25',
     readTime: '6 min',
     metaTitle: 'Bedriftsfoto og video Bergen: Slik vinner du med innhold',
-    relatedService: { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
+    relatedService: { href: '/tjenester/foto-og-videografi' },
     image: { src: '/blog/foto-video-bedrifter-bergen.png', alt: 'Illustrasjon av profesjonelt foto- og videoinnhold for bedrifter' },
     content: `
 ## Bildet som koster deg kunder
@@ -1323,11 +1324,11 @@ Bergen som kulisse er en av de uunngåelige fordelene med å drive bedrift her. 
     title: 'Bedriftsfotografering i Bergen: Hva koster det og hva bør du forvente?',
     excerpt: 'Vurderer du å leie inn en fotograf? En uavhengig prisguide til bedriftsfotografering i Bergen – hva de ulike typene koster og hva som påvirker prisen.',
     metaTitle: 'Hva koster bedriftsfotografering i Bergen? Prisguide',
-    category: 'Foto & Video',
+    category: 'Foto og video',
     date: '13. august 2026',
     updatedAt: '2026-08-13',
     readTime: '7 min',
-    relatedService: { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
+    relatedService: { href: '/tjenester/foto-og-videografi' },
     content: `
 Vurderer du allerede å leie inn en fotograf? Se hva som inngår i [Frameflows tjeneste for foto og videografi](/tjenester/foto-og-videografi) og få et konkret pristilbud – eller fortsett å lese for en uavhengig oversikt over hva bedriftsfotografering faktisk koster i Bergen.
 
@@ -1402,7 +1403,7 @@ Vil du vite mer om hvorfor kvalitetsinnhold faktisk gir flere kunder, ikke bare 
     updatedAt: '2026-01-15',
     readTime: '7 min',
     metaTitle: 'Digital markedsføring Bergen: De 5 viktigste kanalene',
-    relatedService: { title: 'Sosiale medier', href: '/tjenester/sosiale-medier' },
+    relatedService: { href: '/tjenester/sosiale-medier' },
     image: { src: '/blog/digital-markedsforing-bergen-5-kanaler-2025.png', alt: 'Illustrasjon av digitale markedsføringskanaler og kampanjeelementer' },
     content: `
 ## Ikke alle kanaler passer for alle Bergen-bedrifter
@@ -1449,7 +1450,7 @@ Lurer du på hvor du bør starte for din spesifikke bedrift? Se våre [tjenester
     updatedAt: '2026-03-10',
     readTime: '6 min',
     metaTitle: 'Nettside ROI Bergen: Hva gir webdesign deg tilbake?',
-    relatedService: { title: 'Web design', href: '/tjenester/webdesign' },
+    relatedService: { href: '/tjenester/webdesign' },
     image: { src: '/blog/hva-koster-webdesign-bergen-prisguide-2025.png', alt: 'Illustrasjon av nettsideinvestering og webdesignelementer med avkastningsfokus' },
     content: `
 ## Nettside som investering – ikke utgift
@@ -1534,7 +1535,7 @@ Hos Frameflow bygger vi nettsider der avkastning er målet fra dag én. [Ta kont
     updatedAt: '2026-04-05',
     readTime: '7 min',
     metaTitle: 'Markedsføringsbyrå Bergen: Slik velger du riktig partner',
-    relatedService: { title: 'Tjenester', href: '/tjenester' },
+    relatedService: { href: '/tjenester/markedsforing' },
     image: { src: '/blog/beste-markedsforingsbyraa-bergen-2025.png', alt: 'Illustrasjon av vekstresultater og kundeanmeldelser for et markedsføringsbyrå, med ett verifisert valg' },
     content: `
 ## Å velge riktig byrå er avgjørende
@@ -1580,7 +1581,7 @@ Se hva vi tilbyr på våre [tjenestesider](/tjenester), eller book en gratis sam
     date: '8. mai 2026',
     updatedAt: '2026-05-08',
     readTime: '8 min',
-    relatedService: { title: 'App utvikling', href: '/tjenester/app-utvikling' },
+    relatedService: { href: '/tjenester/app-utvikling' },
     image: { src: '/blog/app-utvikling-pris-bergen-2026.png', alt: 'Illustrasjon av mobilapp-utvikling med skjermelementer og grensesnitt' },
     content: `
 ## Hva koster en app i Bergen?
@@ -1659,7 +1660,7 @@ Les mer om vår [apputvikling i Bergen](/tjenester/app-utvikling), eller ta kont
     date: '8. mai 2026',
     updatedAt: '2026-05-08',
     readTime: '6 min',
-    relatedService: { title: 'Branding', href: '/tjenester/branding' },
+    relatedService: { href: '/tjenester/branding' },
     image: { src: '/blog/logo-design-bergen.png', alt: 'Illustrasjon av ulike logoalternativer og en prisoversikt for logodesign' },
     content: `
 ## Hva koster logo design i Bergen?
@@ -1743,7 +1744,7 @@ Se hva [Frameflow tilbyr innen branding og logodesign](/tjenester/branding) – 
     date: '8. september 2026',
     updatedAt: '2026-09-08',
     readTime: '7 min',
-    relatedService: { title: 'AI SEO', href: '/tjenester/ai-seo' },
+    relatedService: { href: '/tjenester/ai-seo' },
     image: { src: '/blog/ai-automasjon-oppgaver-bergen.png', alt: 'Illustrasjon av en digital arbeidsflyt og en sjekkliste med fem punkter' },
     content: `
 Vil du vite nøyaktig hva som skal til for at ChatGPT og Google AI Overviews anbefaler bedriften din? Se hva som inngår i [Frameflows AI SEO-tjeneste](/tjenester/ai-seo) – eller fortsett å lese for seks konkrete tegn du kan sjekke selv, helt gratis, i løpet av fem minutter.
@@ -1816,7 +1817,7 @@ export const projects: Project[] = [
     fullDescription:
       'Bara Eiendom utvikler, eier og forvalter næringseiendom i Bergen, med Kronstadparken som hjertet i porteføljen. Frameflow har stått for webdesign og SEO, og laget nettsiden i Webflow. Den samler ledige lokaler, eiendommer, fasiliteter og beliggenhet på ett sted, og lar bildene av byggene og menneskene der gjøre mye av jobben.',
     challenge: 'Nettsiden skal hjelpe bedrifter som leter etter lokaler, og samtidig vise livet i Kronstadparken til dem som allerede jobber der. Derfor ligger ledige lokaler og Kronstadparken fremst, med veien videre til areal, adresse og kontaktperson.',
-    tags: ['Web design', 'SEO', 'Webflow'],
+    tags: ['Webdesign', 'SEO', 'Webflow'],
     location: 'Bergen, Norge',
     year: '2026',
     results: [
@@ -1837,7 +1838,7 @@ export const projects: Project[] = [
       descEn: 'Web design and SEO for Bara Eiendom in Bergen: a new Webflow website with available premises in Kronstadparken and a custom search.',
       keywordsNo: ['Bara Eiendom', 'Kronstadparken', 'nettside eiendom', 'Webflow Bergen', 'Frameflow'],
       keywordsEn: ['Bara Eiendom', 'Kronstadparken', 'real estate website', 'Webflow Bergen', 'Frameflow'],
-      ogImage: 'https://www.frameflow.no/og?title=Bara+Eiendom+%E2%80%93+Webdesign+og+SEO&label=Web+design',
+      ogImage: 'https://www.frameflow.no/og?title=Bara+Eiendom+%E2%80%93+Webdesign+og+SEO&label=Webdesign',
       schemaName: 'Bara Eiendom – Webdesign og SEO',
       schemaDescription: 'Webdesign og SEO for eiendomsselskapet Bara Eiendom i Bergen: nettside i Webflow med ledige lokaler og eget søk.',
       dateCreated: '2026',
@@ -1858,7 +1859,7 @@ export const projects: Project[] = [
     fullDescription:
       'Pawtraits fotograferer kjæledyr i dyrebutikker og hagesentre over hele Nederland. Frameflow har laget nettsiden og nettbutikken i Shopify, og stått for SEO. Kundene kan se hvor fotografen kommer neste gang, og bestille portrettet sitt på nytt med nummeret de fikk ved fotograferingen.',
     challenge: 'Nettsiden skal ta seg av det som skjer før og etter fotograferingen: vise hvor og når den neste er, og gjøre det enkelt å bestille bildet igjen etterpå.',
-    tags: ['Web design', 'SEO', 'Nettbutikk', 'Shopify'],
+    tags: ['Webdesign', 'SEO', 'Nettbutikk', 'Shopify'],
     location: 'Nederland',
     year: '2026',
     results: [
@@ -1994,7 +1995,7 @@ export const projects: Project[] = [
     fullDescription:
       'Sportsbytte er en norsk plattform for kjøp, salg og bytte av brukt sportsutstyr. Plattformen trengte en moderne nettside og sterk visuell identitet som appellerte til sportsinteresserte nordmenn og forenklet prosessen med å finne og tilby utstyr.',
     challenge: 'Plattformen manglet en profesjonell digital tilstedeværelse som reflekterte ambisjonene til en nasjonal markedsplass. Den eksisterende løsningen var utdatert og konverterte dårlig – potensielle brukere fant ikke frem til tilbudene.',
-    tags: ['Web design', 'Branding', 'SEO'],
+    tags: ['Webdesign', 'Branding', 'SEO'],
     location: 'Norge',
     year: '2026',
     results: [
@@ -2013,7 +2014,7 @@ export const projects: Project[] = [
       descEn: 'New website and visual identity for Sportsbytte, Norway’s used sports marketplace. A Frameflow case from Bergen.',
       keywordsNo: ['Sportsbytte', 'sportsutstyr plattform', 'webdesign Norge', 'Frameflow'],
       keywordsEn: ['Sportsbytte', 'sports marketplace Norway', 'web design Norway', 'Frameflow'],
-      ogImage: 'https://www.frameflow.no/og?title=Sportsbytte+%E2%80%93+Webdesign+og+branding&label=Web+design',
+      ogImage: 'https://www.frameflow.no/og?title=Sportsbytte+%E2%80%93+Webdesign+og+branding&label=Webdesign',
       schemaName: 'Sportsbytte – Webdesign og branding for norsk bytteplatform',
       schemaDescription: 'Ny nettside og visuell identitet for Sportsbytte – plattformen for kjøp, salg og bytte av brukt sportsutstyr i Norge.',
       dateCreated: '2025',

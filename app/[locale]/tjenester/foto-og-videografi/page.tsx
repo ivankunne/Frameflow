@@ -40,7 +40,7 @@ export default async function FotoOgVideografiPage({ params }: Props) {
   const breadcrumbSchema = buildBreadcrumbSchema(locale, [
     HOME_CRUMB,
     SERVICES_CRUMB,
-    { name: 'Foto og videografi', nameEn: 'Photo & Video', noPath: '/tjenester/foto-og-videografi', enPath: '/services/photo-video' },
+    { name: 'Foto og video', nameEn: 'Photo and video', noPath: '/tjenester/foto-og-videografi', enPath: '/services/photo-video' },
   ])
 
   const serviceSchema = {

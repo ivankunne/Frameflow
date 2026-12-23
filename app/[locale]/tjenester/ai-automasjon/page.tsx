@@ -40,7 +40,7 @@ export default async function AIAutomasjonPage({ params }: Props) {
   const breadcrumbSchema = buildBreadcrumbSchema(locale, [
     HOME_CRUMB,
     SERVICES_CRUMB,
-    { name: 'AI Automasjon', nameEn: 'AI Automation', noPath: '/tjenester/ai-automasjon', enPath: '/services/ai-automation' },
+    { name: 'AI-automasjon', nameEn: 'AI automation', noPath: '/tjenester/ai-automasjon', enPath: '/services/ai-automation' },
   ])
 
   const serviceSchema = {

@@ -33,9 +33,9 @@ export const tannlege: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på lokale søk og henvendelser, slik at dere ser at nettsiden faktisk gir nye pasienter.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -77,9 +77,9 @@ export const tannlege: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on local searches and enquiries, so you can see the website is actually bringing in new patients.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Photo & video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -124,9 +124,9 @@ export const eiendomsmegler: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på henvendelser og lokale rangeringer, slik at dere ser hvilke søk som faktisk gir nye oppdrag.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -168,9 +168,9 @@ export const eiendomsmegler: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on enquiries and local rankings, so you can see which searches are actually bringing in new assignments.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Photo & video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -215,9 +215,9 @@ export const advokat: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på henvendelser og rangeringer, slik at dere ser hvilke rettsområder som faktisk gir nye klienter.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Branding', href: '/tjenester/branding' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/branding' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -259,9 +259,9 @@ export const advokat: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on enquiries and rankings, so you can see which practice areas are actually bringing in new clients.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Branding', href: '/tjenester/branding' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/branding' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -306,10 +306,10 @@ export const restaurant: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på bestillinger og lokale søk, slik at dere ser hva som faktisk fyller bordene.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
-      { title: 'Sosiale medier', href: '/tjenester/sosiale-medier' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/sosiale-medier' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -351,10 +351,10 @@ export const restaurant: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on bookings and local searches, so you can see what is actually filling the tables.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Photo & video', href: '/tjenester/foto-og-videografi' },
-      { title: 'Social media', href: '/tjenester/sosiale-medier' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/sosiale-medier' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -399,10 +399,10 @@ export const frisor: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på bestillinger og lokale søk, slik at dere ser hva som faktisk fyller timeboken.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
-      { title: 'Sosiale medier', href: '/tjenester/sosiale-medier' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/sosiale-medier' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -444,10 +444,10 @@ export const frisor: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on bookings and local searches, so you can see what is actually filling the calendar.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Photo & video', href: '/tjenester/foto-og-videografi' },
-      { title: 'Social media', href: '/tjenester/sosiale-medier' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/sosiale-medier' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -492,9 +492,9 @@ export const fysioterapeut: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på henvendelser og lokale søk.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -536,9 +536,9 @@ export const fysioterapeut: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on enquiries and local searches.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Photo & video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -583,9 +583,9 @@ export const handverker: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på henvendelser og lokale søk.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -627,9 +627,9 @@ export const handverker: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on enquiries and local searches.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Photo & video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -674,9 +674,9 @@ export const regnskapsforer: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på henvendelser og rangeringer.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Branding', href: '/tjenester/branding' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/branding' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -718,9 +718,9 @@ export const regnskapsforer: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on enquiries and rankings.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Branding', href: '/tjenester/branding' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/branding' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -765,10 +765,10 @@ export const treningssenter: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på innmeldinger og lokale søk.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Sosiale medier', href: '/tjenester/sosiale-medier' },
-      { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/sosiale-medier' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -810,10 +810,10 @@ export const treningssenter: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on sign-ups and local searches.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Social media', href: '/tjenester/sosiale-medier' },
-      { title: 'Photo & video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/sosiale-medier' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -858,8 +858,8 @@ export const bilverksted: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på bestillinger og lokale søk.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -901,8 +901,8 @@ export const bilverksted: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on bookings and local searches.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -947,9 +947,9 @@ export const veterinaer: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på henvendelser og lokale søk.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -991,9 +991,9 @@ export const veterinaer: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on enquiries and local searches.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Photo & video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
@@ -1038,9 +1038,9 @@ export const optiker: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Lansering og oppfølging', description: 'Etter lansering følger vi opp med rapportering på bestillinger og lokale søk.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Foto og video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: '15 000 kr',
     faqs: [
@@ -1082,9 +1082,9 @@ export const optiker: Record<'no' | 'en', ServiceContent> = {
       { step: '03', title: 'Launch and follow-up', description: 'After launch we follow up with reporting on bookings and local searches.' },
     ],
     relatedServices: [
-      { title: 'Web design', href: '/tjenester/webdesign' },
-      { title: 'SEO', href: '/tjenester/seo' },
-      { title: 'Photo & video', href: '/tjenester/foto-og-videografi' },
+      { href: '/tjenester/webdesign' },
+      { href: '/tjenester/seo' },
+      { href: '/tjenester/foto-og-videografi' },
     ],
     pricingFrom: 'NOK 15,000',
     faqs: [
