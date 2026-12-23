@@ -24,7 +24,7 @@ const PHONE = 'right-[2%] bottom-0 w-[27%] md:right-[1%] md:bottom-[-2%] md:w-[2
 
 const worlds: World[] = [
   {
-    slug: 'bara-eiendom', name: 'Bara', key: 'bara', tone: 'bg-client-bara text-ink', nav: 'light', button: 'bg-ink text-white',
+    slug: 'bara-eiendom', name: 'Bara Eiendom', key: 'bara', tone: 'bg-client-bara text-ink', nav: 'light', button: 'bg-ink text-white',
     shots: [
       { src: 'bara-hjem', w: 1800, h: 986, className: SCREEN, depth: 0.6 },
       { src: 'bara-lokaler', w: 1800, h: 1070, className: DETAIL, depth: 1.1 },
