@@ -37,8 +37,10 @@ export default function HomeProjects() {
     location: string
     result: string
     color: string
+    featured?: boolean
     Preview?: ComponentType<{ visible: boolean }>
   }[] = [
+    { slug: 'bara-eiendom', title: 'Bara Eiendom', description: t('baraDesc'), tags: ['Web design', 'SEO', 'Webflow'], location: 'Bergen, Norge', result: t('baraStat'), color: '#3e503c', featured: true },
     { slug: 'h-orbit', title: 'h-orbit', description: t('horbitDesc'), tags: ['App utvikling', 'Branding', 'Full-stack'], location: 'Bergen, Norge', result: t('horbitStat'), color: '#155e75', Preview: HoOrbitPreview },
     { slug: 'betlehem', title: 'Betlehem, Bergens Indremisjon', description: t('betlehemDesc'), tags: ['Webflow', 'SEO', 'Vedlikehold'], location: 'Bergen, Norge', result: t('betlehemStat'), color: '#2172b5' },
   ]
@@ -59,19 +61,19 @@ export default function HomeProjects() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {projects.map(({ slug, title, description, tags, result, color, Preview }, i) => {
+          {projects.map(({ slug, title, description, tags, result, color, featured, Preview }, i) => {
             const image = getProject(slug)?.image
             return (
-            <motion.div key={slug} initial={{ opacity: 0, y: 30 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}>
+            <motion.div key={slug} className={featured ? 'md:col-span-2' : ''} initial={{ opacity: 0, y: 30 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}>
               <Link href={{ pathname: '/prosjekter/[slug]', params: { slug } }} className="group block bg-white border border-border rounded-2xl p-6 hover:border-accent transition-all duration-250 hover:shadow-blue-sm h-full">
                 <div className="mb-6">
                   {image ? (
-                    <div className="relative h-56 sm:h-64 lg:h-72 w-full rounded-xl overflow-hidden">
+                    <div className={`relative w-full rounded-xl overflow-hidden ${featured ? 'h-56 sm:h-80 lg:h-[34rem]' : 'h-56 sm:h-64 lg:h-72'}`}>
                       <Image
                         src={image.src}
                         alt={image.alt}
                         fill
-                        sizes="(min-width: 1024px) 620px, 100vw"
+                        sizes={featured ? '(min-width: 1280px) 1170px, 100vw' : '(min-width: 1024px) 620px, 100vw'}
                         className="object-cover object-left-top"
                       />
                     </div>
