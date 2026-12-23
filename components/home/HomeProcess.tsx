@@ -1,26 +1,49 @@
+'use client'
+
+import { useRef } from 'react'
 import { useTranslations } from 'next-intl'
+import { gsap, useGSAP, MOTION_OK } from './motion'
 
 const steps = ['1', '2', '3', '4'] as const
 
 export default function HomeProcess() {
+  const root = useRef<HTMLElement>(null)
   const t = useTranslations('home.process')
-  const v2 = useTranslations('homeV2.process')
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      const q = gsap.utils.selector(root)
+      // The ribbon only ever travels downwards, so uncovering it from the top reads as drawing
+      gsap.fromTo(q('[data-ribbon]'), { '--b': '100%' }, {
+        '--b': '-40%', ease: 'none',
+        scrollTrigger: { trigger: q('[data-track]'), start: 'top 70%', end: 'bottom 45%', scrub: true },
+      })
+      q('[data-step]').forEach((step) => {
+        gsap.from(step, { y: 90, rotation: Number(step.dataset.step) % 2 ? -4 : 4, scale: 0.92, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: step, start: 'top 88%' } })
+      })
+    })
+    return () => mm.revert()
+  }, { scope: root })
 
   return (
-    <section className="bg-bg py-section">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-x-8 gap-y-10">
-        <h2 className="display-text text-fluid-title text-fg lg:col-span-5 lg:sticky lg:top-28 self-start">{v2('title')}</h2>
-        <ol className="lg:col-start-6 lg:col-span-7">
-          {steps.map((n) => (
-            <li key={n} className="grid grid-cols-[3rem_1fr] lg:grid-cols-[5rem_1fr] pb-10 lg:pb-14 last:pb-0">
-              <span className="display-text text-3xl lg:text-4xl text-accent" aria-hidden="true">{n}</span>
-              <div>
-                <h3 className="display-text text-2xl lg:text-3xl text-fg">{t(`step${n}Title`)}</h3>
-                <p className="mt-3 text-lg leading-relaxed text-fg-muted max-w-[54ch]">{t(`step${n}Desc`)}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+    <section ref={root} data-nav="dark" className="relative overflow-hidden bg-flow text-white py-section">
+      <div className="mx-auto max-w-[100rem] px-6 md:px-10">
+        <h2 className="display-text text-fluid-title !font-semibold">{t('title')}</h2>
+        <div data-track className="relative mt-14 md:mt-20">
+          <svg data-ribbon aria-hidden="true" viewBox="0 0 1000 1600" preserveAspectRatio="none" className="ribbon-draw absolute inset-0 hidden h-full w-full overflow-visible md:block">
+            <path d="M210 0C210 180 780 170 780 430S230 640 230 830S790 1000 790 1230S500 1480 500 2400" fill="none" stroke="rgb(var(--color-ink))" strokeWidth="64" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <ol className="relative grid gap-5 md:gap-0">
+            {steps.map((n, i) => (
+              <li key={n} data-step={i} className={`rounded-[1.75rem] bg-white p-7 text-ink md:w-[46%] md:p-11 ${i % 2 ? 'md:ml-auto' : ''} ${i ? 'md:-mt-16' : ''}`}>
+                <span aria-hidden="true" className="display-text text-6xl !font-semibold text-flow md:text-8xl">{n}</span>
+                <h3 className="display-text mt-5 text-2xl !font-semibold md:text-4xl">{t(`step${n}Title`)}</h3>
+                <p className="mt-3 text-lg leading-relaxed">{t(`step${n}Desc`)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   )

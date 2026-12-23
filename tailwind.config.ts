@@ -27,6 +27,9 @@ const config: Config = {
         // Client brand fields used behind project images on the homepage
         'client-sportsbytte': 'rgb(var(--color-client-sportsbytte) / <alpha-value>)',
         'client-horbit': 'rgb(var(--color-client-horbit) / <alpha-value>)',
+        'client-betlehem': 'rgb(var(--color-client-betlehem) / <alpha-value>)',
+        ink:          'rgb(var(--color-ink) / <alpha-value>)',
+        flow:         'rgb(var(--color-flow) / <alpha-value>)',
         amber:        'rgb(var(--color-amber) / <alpha-value>)',
         'amber-light': 'rgb(var(--color-amber-light) / <alpha-value>)',
         'border-dark': '#2a2a2a',
@@ -36,11 +39,12 @@ const config: Config = {
         body:    ['var(--font-figtree)', 'system-ui', 'sans-serif'],
         sans:    ['var(--font-figtree)', 'system-ui', 'sans-serif'],
         mono:    ['var(--font-mono)', 'monospace'],
-        pen:     ['var(--font-pen)', 'cursive'],
       },
       fontSize: {
         'fluid-hero':  'var(--text-hero)',
+        'fluid-world': 'var(--text-world)',
         'fluid-title': 'var(--text-title)',
+        'fluid-lead':  'var(--text-lead)',
         'fluid-row':   'var(--text-row)',
       },
       spacing: {

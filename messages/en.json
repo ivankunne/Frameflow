@@ -546,24 +546,18 @@
   "homeV2": {
     "hero": {
       "photoAlt": "Ivan Kunne, who runs Frameflow, sitting on a swing by a canal",
-      "photoNote": "Ivan. The whole agency.",
-      "terms": "Fixed price. Reply within 24 hours.",
       "quote": "Get a quote",
       "call": "Book a free call"
     },
     "work": {
       "title": "Some of what I've made",
-      "all": "All projects",
       "view": "See the project",
       "sportsbytteKind": "Website and visual identity",
       "sportsbytteDesc": "A Norwegian marketplace for used sports gear. The skis in your storage room should be someone else's.",
-      "sportsbytteAlt": "Listing for used cross-country skis on Sportsbytte, with price and buy button",
       "horbitKind": "App and branding",
       "horbitDesc": "A music platform where artists share tracks, find people to make music with and discover events.",
-      "horbitAlt": "The music player in the h-orbit app",
       "betlehemKind": "Webflow, maintenance and SEO",
-      "betlehemDesc": "I keep the calendar, events and content up to date, and have cleaned up the site's SEO.",
-      "betlehemAlt": "Homepage of Betlehem, Bergens Indremisjon, showing upcoming events"
+      "betlehemDesc": "I keep the calendar, events and content up to date, and have cleaned up the site's SEO."
     },
     "services": {
       "title": "Services and prices",
@@ -589,14 +583,8 @@
       "aiDesc": "Routine tasks that do themselves"
     },
     "about": {
-      "before": "You always talk to",
-      "struck": "an account manager",
-      "after": "me.",
       "more": "More about me",
       "vestland": "Marketing in Vestland"
-    },
-    "process": {
-      "title": "How we work"
     },
     "clients": {
       "title": "From clients"

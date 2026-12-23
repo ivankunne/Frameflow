@@ -23,12 +23,17 @@
   --color-client-sportsbytte: 18 79 73;
   --color-client-horbit:      221 210 250;
 
+  --color-client-betlehem:    78 33 36;
+  --color-ink:                8 18 40;
+  --color-flow:               27 92 214;
+
   /* Fluid type and rhythm (homepage) */
-  --text-hero:     clamp(2.9rem, 10.4vw, 9.25rem);
-  --text-title:    clamp(2.25rem, 5.2vw, 4.75rem);
-  --text-row:      clamp(1.4rem, 2.5vw, 2.1rem);
-  --space-section: clamp(4.5rem, 10vw, 9rem);
-  --duration-pen:  900ms;
+  --text-hero:     clamp(2.3rem, max(8.6vw, min(11.8vw, 2.9rem)), 9rem);
+  --text-world:    clamp(2.8rem, 6.8vw, 7.25rem);
+  --text-title:    clamp(2.5rem, 5.6vw, 5.5rem);
+  --text-lead:     clamp(1.6rem, 3.3vw, 3.25rem);
+  --text-row:      clamp(1.6rem, 3.2vw, 3rem);
+  --space-section: clamp(5rem, 10vw, 10rem);
   --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
 
   --font-bricolage: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -138,32 +143,77 @@ body {
 
 
 /* ─────────────────────────────────────────────────────────
-   Pen marks — hand-drawn strokes (homepage)
-   Fully drawn by default; the drawing motion is an enhancement.
+   Homepage: frames that flow
 ───────────────────────────────────────────────────────── */
-.pen-mark {
-  fill: none;
-  stroke: rgb(var(--color-accent));
-  stroke-width: 7;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
+/* A frame that opens. --o runs 1 (closed) to 0 (full); animating one number keeps
+   the four sides in step, which interpolating clip-path strings does not. */
+.frame-open {
+  --o: 0;
+  clip-path: inset(calc(var(--iy, 36%) * var(--o)) calc(var(--ix, 38%) * var(--o)) round calc(1.75rem * var(--o)));
+}
+/* The page transition opens from any point, so each side moves on its own */
+.frame-cover { clip-path: inset(var(--t, 0%) var(--r, 0%) var(--b, 0%) var(--l, 0%) round var(--c, 0px)); }
+.ribbon-draw { clip-path: inset(0 -20% var(--b, -40%) -20%); }
+
+.btn-flow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  transition: border-radius 400ms var(--ease-out), transform 400ms var(--ease-out);
+}
+.btn-flow:hover { border-radius: 2rem; }
+.btn-flow:active { transform: scale(0.96); }
+
+.link-flow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 100% 2px no-repeat;
+  transition: background-size 450ms var(--ease-out);
+}
+.link-flow:hover { background-size: 0% 2px; background-position-x: 100%; }
+
+/* Service rows flood with colour from below */
+.row-flow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--color-flow));
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 450ms var(--ease-out);
+}
+@media (hover: hover) {
+  .row-flow:hover { color: #fff; }
+  .row-flow:hover::before { transform: scaleY(1); transform-origin: 50% 100%; }
 }
 
-/* Revealed left to right with a clip; dashes would break with non-scaling strokes */
+.faq-flow { interpolate-size: allow-keywords; }
+.faq-flow::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 450ms var(--ease-out), content-visibility 450ms allow-discrete;
+}
+.faq-flow[open]::details-content { height: auto; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .pen-mark {
-    animation: penDraw var(--duration-pen) var(--ease-out) 350ms both;
-  }
-  @supports (animation-timeline: view()) {
-    .pen-mark-scroll {
-      animation: penDraw linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 45%;
-    }
-  }
+  .line-in { animation: lineIn 900ms var(--ease-out) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-flow, .link-flow, .row-flow::before, .faq-flow::details-content { transition: none; }
+}
+@keyframes lineIn {
+  from { transform: translateY(105%) rotate(4deg); }
+  to   { transform: none; }
 }
 
-@keyframes penDraw {
-  from { clip-path: inset(-40px 100% -40px -20px); }
-  to   { clip-path: inset(-40px -20px -40px -20px); }
-}
+/* Focus rings that hold up on the coloured sections */
+[data-nav="dark"] :focus-visible, footer :focus-visible { outline-color: #fff; }
+[data-world-nav="light"] :focus-visible { outline-color: rgb(var(--color-ink)); }
+
+/* Lenis owns the scroll position while it runs */
+html.lenis { scroll-behavior: auto; }

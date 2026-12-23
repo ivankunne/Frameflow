@@ -1,0 +1,189 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import Image from 'next/image'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
+import { gsap, useGSAP, MOTION_OK } from './motion'
+import type { FlowScene } from './flowScene'
+
+/*
+ * One continuous shot: the coil of frames unrolls, a frame opens into the first
+ * project, and each project opens into the next. With reduced motion the same
+ * markup is a plain stack of sections.
+ */
+
+type Shot = { src: string; w: number; h: number; className: string; depth: number; alt?: string }
+type World = { slug: string; name: string; key: 'sportsbytte' | 'horbit' | 'betlehem'; tone: string; nav: 'dark' | 'light'; button: string; shots: Shot[] }
+
+const worlds: World[] = [
+  {
+    slug: 'sportsbytte', name: 'Sportsbytte', key: 'sportsbytte', tone: 'bg-client-sportsbytte text-white', nav: 'dark', button: 'bg-white text-ink',
+    shots: [
+      { src: 'sportsbytte-b', w: 720, h: 763, className: 'left-0 top-[4%] w-[46%]', depth: 0.5 },
+      { src: 'sportsbytte-d', w: 720, h: 762, className: 'left-[4%] bottom-[2%] w-[42%]', depth: 1.5 },
+      { src: 'sportsbytte-a', w: 900, h: 1264, className: 'right-0 top-[8%] w-[62%]', depth: 1 },
+    ],
+  },
+  {
+    slug: 'h-orbit', name: 'h-orbit', key: 'horbit', tone: 'bg-client-horbit text-ink', nav: 'light', button: 'bg-ink text-white',
+    shots: [
+      { src: 'h-orbit-c', w: 720, h: 765, className: 'right-0 top-[2%] w-[45%]', depth: 0.5 },
+      { src: 'h-orbit-a', w: 900, h: 1264, className: 'left-[4%] top-[8%] w-[60%]', depth: 1 },
+      { src: 'h-orbit-e', w: 720, h: 764, className: 'right-0 bottom-[3%] w-[45%]', depth: 1.6 },
+    ],
+  },
+  {
+    slug: 'betlehem', name: 'Betlehem', key: 'betlehem', tone: 'bg-client-betlehem text-white', nav: 'dark', button: 'bg-white text-ink',
+    shots: [
+      { src: 'betlehem-c', w: 800, h: 398, className: 'right-0 top-[8%] w-[62%]', depth: 0.5 },
+      { src: 'betlehem-a', w: 1600, h: 747, className: 'left-[-8%] top-[32%] w-[116%] max-w-none', depth: 1 },
+      { src: 'betlehem-b', w: 800, h: 398, className: 'left-[2%] bottom-[6%] w-[58%]', depth: 1.7 },
+    ],
+  },
+]
+
+export default function HomeStage() {
+  const root = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const scene = useRef<FlowScene | null>(null)
+  const t = useTranslations('home.hero')
+  const v2 = useTranslations('homeV2')
+
+  // The 3D stream loads after first paint; the headline never waits for it
+  useEffect(() => {
+    if (!window.matchMedia(MOTION_OK).matches || !canvas.current) return
+    let cancelled = false
+    const el = canvas.current
+    const onVelocity = (e: Event) => scene.current?.push((e as CustomEvent<number>).detail * 0.0035)
+    import('./flowScene')
+      .then(({ createFlowScene }) => (cancelled ? null : createFlowScene(el, () => { el.style.opacity = '1' })))
+      .then((s) => {
+        if (!s) return
+        if (cancelled) s.destroy()
+        else scene.current = s
+      })
+      .catch(() => { /* No WebGL: the hero stands on its own */ })
+    window.addEventListener('flowvelocity', onVelocity)
+    return () => {
+      cancelled = true
+      window.removeEventListener('flowvelocity', onVelocity)
+      scene.current?.destroy()
+      scene.current = null
+    }
+  }, [])
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      const q = gsap.utils.selector(root)
+      const flow = { p: 0 }
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true },
+        onUpdate: () => {
+          scene.current?.setProgress(flow.p)
+          scene.current?.setActive(tl.time() < 1.95)
+        },
+      })
+      const lines = q('[data-line]')
+      tl.to(flow, { p: 1, duration: 1.2, ease: 'power1.inOut' }, 0)
+        .to(lines[0], { xPercent: -110, duration: 0.95, ease: 'power2.in' }, 0)
+        .to(lines[1], { xPercent: 110, duration: 0.95, ease: 'power2.in' }, 0)
+        .to(lines[2], { xPercent: -110, duration: 0.95, ease: 'power2.in' }, 0)
+        .to(q('[data-hero-text]'), { autoAlpha: 0, duration: 0.45 }, 0.3)
+
+      const panels = q('[data-world]')
+      panels.forEach((panel, i) => {
+        const at = 1.05 + i * 1.35
+        const shots = panel.querySelectorAll<HTMLElement>('[data-shot]')
+        // Opacity, not visibility: links in unopened projects must stay reachable by keyboard
+        tl.fromTo(panel, { opacity: 0 }, { opacity: 1, duration: 0.1 }, at)
+          .fromTo(panel, { '--o': 1 }, { '--o': 0, duration: 0.75, ease: 'power2.inOut' }, at)
+          .set(panel, { pointerEvents: 'auto' }, at + 0.4)
+          .fromTo(panel.querySelector('[data-late]'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, at + 0.68)
+          .fromTo(panel.querySelector('[data-inner]'), { scale: 1.35 }, { scale: 1, duration: 0.9, ease: 'power2.out' }, at)
+          .fromTo(panel.querySelectorAll('[data-rise]'), { yPercent: 110 }, { yPercent: 0, duration: 0.4, stagger: 0.07, ease: 'power3.out' }, at + 0.45)
+        shots.forEach((shot) => {
+          const depth = Number(shot.dataset.depth)
+          tl.fromTo(shot,
+            { yPercent: 46 * depth, rotationX: -22 * depth, rotationY: 16 * depth, z: 120 * depth },
+            { yPercent: -7 * depth, rotationX: 0, rotationY: -5 * depth, z: 0, duration: 1.35, ease: 'power2.out' }, at + 0.1)
+        })
+        if (i > 0) tl.to(panels[i - 1].querySelector('[data-inner]'), { scale: 0.86, duration: 0.75, ease: 'power2.inOut' }, at)
+      })
+      tl.to({}, { duration: 0.35 })
+    })
+    return () => mm.revert()
+  }, { scope: root })
+
+  // Keyboard users: bring a project on stage when its link gets focus
+  const showWorld = (i: number) => {
+    const el = root.current
+    if (!el || !window.matchMedia(MOTION_OK).matches) return
+    const total = 1.05 + 2 * 1.35 + 1.45 + 0.35
+    const at = (1.05 + i * 1.35 + 1.1) / total
+    window.scrollTo({ top: el.offsetTop + at * (el.offsetHeight - window.innerHeight), behavior: 'instant' })
+  }
+
+  return (
+    <div ref={root} className="relative bg-ink motion-safe:h-[560svh]" data-nav="dark">
+      <div className="motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-hidden">
+        <section className="relative h-svh min-h-[34rem] overflow-hidden text-white">
+          <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 motion-reduce:hidden" />
+          <div className="relative mx-auto flex h-full max-w-[100rem] flex-col justify-end px-6 pb-28 md:justify-center md:px-10 md:pb-0 pointer-events-none">
+            <h1 className="display-text text-fluid-hero !font-semibold !leading-[0.95] !tracking-[-0.045em]">
+              {[t('h1Line1'), t('h1Line2'), t('h1Line3')].map((line, i) => (
+                <span key={line} data-line className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+                  <span className="line-in block" style={{ animationDelay: `${i * 90}ms` }}>{line}</span>
+                </span>
+              ))}
+            </h1>
+            <div data-hero-text className="mt-7 md:mt-10 max-w-[27rem] pointer-events-auto">
+              <p className="text-lg md:text-xl leading-snug text-white/85">{t('description')}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+                <Link href="/tilbud" className="btn-flow bg-white text-ink">{v2('hero.quote')}</Link>
+                <Link href="/kontakt" className="link-flow">{v2('hero.call')}</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <h2 className="sr-only">{v2('work.title')}</h2>
+        {worlds.map((world, i) => (
+          <section
+            key={world.slug}
+            data-world
+            data-world-nav={world.nav}
+            className={`${world.tone} frame-open relative overflow-hidden motion-safe:absolute motion-safe:inset-0 motion-safe:pointer-events-none motion-safe:opacity-0`}
+          >
+            <div data-inner className="mx-auto grid h-full max-w-[100rem] gap-8 px-6 pt-20 pb-24 md:grid-cols-2 md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
+              <div>
+                <div className="overflow-hidden pb-2"><h3 data-rise className="display-text text-fluid-world !font-semibold !leading-[0.95]">{world.name}</h3></div>
+                <div className="overflow-hidden"><p data-rise className="mt-2 md:mt-4 text-lg md:text-xl font-semibold">{v2(`work.${world.key}Kind`)}</p></div>
+                <div className="overflow-hidden"><p data-rise className="mt-3 md:mt-6 text-lg md:text-xl leading-snug max-w-[34ch]">{v2(`work.${world.key}Desc`)}</p></div>
+                <div data-late>
+                <Link
+                  href={{ pathname: '/prosjekter/[slug]', params: { slug: world.slug } }}
+                  onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) showWorld(i) }}
+                  aria-label={`${v2('work.view')}: ${world.name}`}
+                  className={`btn-flow mt-6 md:mt-10 ${world.button}`}
+                >
+                  {v2('work.view')}
+                </Link>
+                </div>
+              </div>
+              <div className="relative min-h-[20rem] md:h-[min(80svh,58vw)] [perspective:1200px]" aria-hidden="true">
+                {world.shots.map((shot) => (
+                  <div key={shot.src} data-shot data-depth={shot.depth} className={`absolute overflow-hidden rounded-[clamp(0.75rem,1.6vw,1.5rem)] ring-1 ring-white/10 shadow-[0_2rem_5rem_-1rem_rgb(var(--color-ink)/0.45)] ${shot.className}`}>
+                    <Image src={`/frames/${shot.src}.webp`} alt="" width={shot.w} height={shot.h} sizes="(min-width: 768px) 32vw, 62vw" className="block h-auto w-full" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  )
+}

@@ -3,14 +3,16 @@
 import { usePathname } from '@/i18n/navigation'
 import AvailabilityPill from '@/components/AvailabilityPill'
 import CursorFollower from '@/components/CursorFollower'
+import RouteTransition from '@/components/RouteTransition'
 
-/** Floating extras. The redesigned homepage does without them. */
+/** Page transitions everywhere; the floating extras only off the redesigned homepage. */
 export default function SiteExtras() {
-  if (usePathname() === '/') return null
+  const isHome = usePathname() === '/'
   return (
     <>
-      <AvailabilityPill />
-      <CursorFollower />
+      <RouteTransition />
+      {!isHome && <AvailabilityPill />}
+      {!isHome && <CursorFollower />}
     </>
   )
 }

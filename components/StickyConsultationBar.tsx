@@ -37,12 +37,12 @@ export default function StickyConsultationBar() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-bg border-t border-border shadow-lg px-4 py-3 flex items-center justify-between"
+          className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-ink text-white px-4 py-3 flex items-center justify-between"
         >
-          <p className="text-sm font-semibold text-fg">{t('cta')}</p>
+          <p className="text-sm font-semibold">{t('cta')}</p>
           <Link
             href="/kontakt"
-            className="text-sm font-semibold bg-accent hover:bg-accent-hover text-white px-5 py-2.5 rounded-lg transition-colors min-h-[44px] flex items-center shadow-blue-sm"
+            className="text-sm font-semibold bg-white text-ink px-5 py-2.5 rounded-xl min-h-[44px] flex items-center"
           >
             {t('btn')}
           </Link>

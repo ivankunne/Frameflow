@@ -1,18 +1,18 @@
 import type { Metadata } from 'next'
-import { Caveat } from 'next/font/google'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { JsonLd, personSchema } from '@/components/JsonLd'
 import { buildAlternates, buildBreadcrumbSchema, HOME_CRUMB, ogLocale, schemaLanguage } from '@/lib/seo'
 
-import HomeHero from '@/components/home/HomeHero'
-import HomeWork from '@/components/home/HomeWork'
+import {
+  webdesign, seo, branding, fotoOgVideografi, sosialeMedier, appUtvikling, markedsforing, aiAutomasjon,
+} from '@/lib/serviceContent'
+import SmoothScroll from '@/components/home/SmoothScroll'
+import HomeStage from '@/components/home/HomeStage'
 import HomeServices from '@/components/home/HomeServices'
 import HomeAbout from '@/components/home/HomeAbout'
 import HomeProcess from '@/components/home/HomeProcess'
 import HomeClients from '@/components/home/HomeClients'
 import HomeFAQ from '@/components/home/HomeFAQ'
-
-const pen = Caveat({ subsets: ['latin'], weight: '600', variable: '--font-pen', display: 'swap', preload: false })
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -78,20 +78,26 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale)
   const breadcrumbSchema = buildBreadcrumbSchema(locale, [HOME_CRUMB])
   const faqSchema = await buildHomeFaqSchema(locale)
+  // Same source as the service pages, so the homepage prices can't drift from them
+  const lang = locale === 'en' ? 'en' : 'no'
+  const price = (content: { no: { pricingFrom: string }; en: { pricingFrom: string } }) =>
+    content[lang].pricingFrom.replace(' / ', '/')
+  const prices = {
+    webdesign: price(webdesign), seo: price(seo), branding: price(branding), foto: price(fotoOgVideografi),
+    sosiale: price(sosialeMedier), markedsforing: price(markedsforing), app: price(appUtvikling), ai: price(aiAutomasjon),
+  }
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={personSchema} />
       <JsonLd data={faqSchema} />
-      <div className={pen.variable}>
-        <HomeHero />
-        <HomeWork />
-        <HomeServices />
-        <HomeAbout />
-        <HomeProcess />
-        <HomeClients />
-        <HomeFAQ />
-      </div>
+      <SmoothScroll />
+      <HomeStage />
+      <HomeServices prices={prices} />
+      <HomeAbout />
+      <HomeProcess />
+      <HomeClients />
+      <HomeFAQ />
     </>
   )
 }
