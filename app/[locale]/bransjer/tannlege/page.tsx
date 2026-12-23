@@ -84,7 +84,8 @@ export default async function TannlegePage({ params }: Props) {
         includes={c.includes}
         process={c.process}
         relatedServices={c.relatedServices}
-        mockupType="web"
+        mockupType="industry"
+        tone="lavender"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
         breadcrumbLabel={lang === 'en' ? 'Industries' : 'Bransjer'}

@@ -50,6 +50,7 @@ const config: Config = {
         'fluid-hero':  'var(--text-hero)',
         'fluid-world': 'var(--text-world)',
         'fluid-title': 'var(--text-title)',
+        'fluid-page':  'var(--text-page)',
         'fluid-lead':  'var(--text-lead)',
         'fluid-row':   'var(--text-row)',
       },

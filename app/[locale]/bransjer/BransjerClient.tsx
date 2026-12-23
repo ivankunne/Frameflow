@@ -1,143 +1,54 @@
-'use client'
-
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
 import { useTranslations, useLocale } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import ObjectStage from '@/components/ui/ObjectStage'
+import { CtaPanel, PageHero, primaryButton, rowStyle, type Tone } from '@/components/ui/kit'
 import { industryList, industries } from '@/lib/industryContent'
+
+const rowTones: Tone[] = ['flow', 'butter', 'coral', 'mint', 'lavender', 'sky']
 
 export default function BransjerClient() {
   const t = useTranslations('industries.index')
-  const locale = useLocale()
-  const isEn = locale === 'en'
-  const lang = isEn ? 'en' : 'no'
-
-  const heroRef = useRef(null)
-  const heroInView = useInView(heroRef, { once: true })
-  const gridRef = useRef(null)
-  const gridInView = useInView(gridRef, { once: true, margin: '-60px' })
+  const lang = useLocale() === 'en' ? 'en' : 'no'
 
   return (
     <>
-      {/* Hero */}
-      <section ref={heroRef} className="relative pt-28 sm:pt-32 pb-16 sm:pb-20 px-6 lg:px-8 bg-white overflow-hidden">
-        <div
-          className="absolute top-0 right-0 w-[600px] h-[500px] pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse at top right, rgba(33,114,181,0.07) 0%, transparent 65%)' }}
-        />
-        <div className="max-w-7xl mx-auto relative">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 bg-accent-light border border-accent/20 text-accent-hover text-xs font-semibold px-3 py-1.5 rounded-full mb-6"
-          >
-            {t('label')}
-          </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', damping: 20, stiffness: 150, delay: 0.08 }}
-            className="display-text text-4xl sm:text-5xl lg:text-7xl text-fg max-w-3xl mb-6 leading-[1.08]"
-          >
-            {t('h1Part1')}{' '}
-            <span className="gradient-text">{t('h1Part2')}</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-fg-muted text-lg max-w-2xl leading-relaxed mb-10"
-          >
-            {t('description')}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.4, delay: 0.3 }}
-            className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-fg-muted"
-          >
-            {[t('stat1'), t('stat2'), t('stat3'), t('stat4')].map((s) => (
-              <span key={s} className="flex items-center gap-2">
-                <span className="w-1 h-1 rounded-full bg-accent inline-block" />
-                {s}
-              </span>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      <ObjectStage>
+        <PageHero tone="butter" label={t('label')} title={`${t('h1Part1')} ${t('h1Part2')}`} lead={t('description')} object="butikk">
+          <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-2 text-lg font-semibold">
+            {[t('stat1'), t('stat2'), t('stat3'), t('stat4')].map((s) => <li key={s}>{s}</li>)}
+          </ul>
+        </PageHero>
+      </ObjectStage>
 
-      {/* Grid */}
-      <section ref={gridRef} className="py-16 md:py-24 px-6 lg:px-8 bg-bg-2">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section data-nav="light" className="overflow-clip bg-bg py-section text-ink">
+        <ul className="border-t border-ink/15">
           {industryList.map((item, i) => {
             const content = industries[item.slug][lang]
+            const label = lang === 'en' ? item.labelEn : item.labelNo
             return (
-              <motion.div
-                key={item.slug}
-                initial={{ opacity: 0, y: 24 }}
-                animate={gridInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-              >
-                <Link
-                  href={item.href as any}
-                  className="group flex flex-col bg-white border border-border rounded-2xl p-8 hover:border-accent hover:shadow-blue-sm transition-all duration-200 h-full shadow-card"
-                >
-                  <div className="flex items-center justify-between gap-4 mb-4">
-                    <span className="text-xs font-semibold text-accent-hover bg-accent-light border border-accent/20 px-3 py-1 rounded-full">
-                      {isEn ? item.labelEn : item.labelNo}
+              <li key={item.slug} className="border-b border-ink/15">
+                <Link href={item.href as any} style={rowStyle(rowTones[i % rowTones.length])} className="row-flow group relative block overflow-hidden focus-visible:outline-offset-[-4px]">
+                  <span className="rise relative mx-auto grid max-w-[100rem] gap-x-12 gap-y-3 px-6 py-7 md:px-10 lg:grid-cols-[1fr_1fr] lg:py-10">
+                    <span className="block">
+                      <span className="flex gap-x-6 text-lg font-semibold"><span>{label}</span><span className="tabular-nums">{content.pricingFrom}</span></span>
+                      <h2 className="display-text mt-2 text-fluid-row !font-semibold hyphens-auto transition-transform duration-500 ease-out motion-safe:lg:group-hover:translate-x-5">{content.title}</h2>
                     </span>
-                    <span className="text-xs font-semibold text-fg-muted bg-bg-2 border border-border px-2.5 py-1 rounded-full">
-                      {content.pricingFrom}
+                    <span className="block">
+                      <span className="block max-w-[58ch] text-lg leading-relaxed">{content.description}</span>
+                      <span className="mt-3 block font-semibold underline underline-offset-4">{t('ctaLabel')} {label.toLowerCase()}</span>
                     </span>
-                  </div>
-                  <h2 className="display-text text-2xl sm:text-3xl text-fg mb-3 group-hover:text-accent transition-colors duration-200 leading-tight">
-                    {content.title}
-                  </h2>
-                  <p className="text-fg-muted text-sm leading-relaxed mb-6 flex-1">
-                    {content.description}
-                  </p>
-                  <div className="flex items-center justify-between border-t border-border pt-4">
-                    <span className="text-sm font-semibold text-accent">
-                      {t('ctaLabel')} {(isEn ? item.labelEn : item.labelNo).toLowerCase()}
-                    </span>
-                    <span
-                      aria-hidden
-                      className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-fg-muted group-hover:border-accent group-hover:text-accent group-hover:translate-x-1 transition-all duration-200 text-sm"
-                    >
-                      →
-                    </span>
-                  </div>
+                  </span>
                 </Link>
-              </motion.div>
+              </li>
             )
           })}
-        </div>
+        </ul>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 md:py-20 px-6 lg:px-8 bg-white border-t border-border">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div>
-            <h2 className="display-text text-3xl sm:text-4xl text-fg mb-2">{t('ctaH2')}</h2>
-            <p className="text-fg-muted max-w-xl">{t('ctaDesc')}</p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              href="/tilbud"
-              className="text-sm font-semibold bg-accent hover:bg-accent-hover text-white px-8 py-4 rounded-lg transition-colors min-h-[44px] inline-flex items-center gap-2 shadow-blue-sm"
-            >
-              {t('ctaQuote')}
-            </Link>
-            <Link
-              href="/kontakt"
-              className="text-sm font-semibold text-fg border border-border hover:border-accent hover:text-accent px-8 py-4 rounded-lg transition-all duration-200 min-h-[44px] inline-flex items-center gap-2 bg-white shadow-card"
-            >
-              {t('ctaContact')}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CtaPanel tone="ink" title={t('ctaH2')} text={t('ctaDesc')}>
+        <Link href="/tilbud" className={primaryButton('ink')}>{t('ctaQuote')}</Link>
+        <Link href="/kontakt" className="link-flow">{t('ctaContact')}</Link>
+      </CtaPanel>
     </>
   )
 }

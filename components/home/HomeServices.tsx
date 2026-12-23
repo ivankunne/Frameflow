@@ -1,21 +1,22 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import ObjectStage from '@/components/ui/ObjectStage'
+import { objectTone, rowStyle } from '@/components/ui/kit'
 import { gsap, useGSAP, MOTION_OK } from './motion'
 
-// `span` is the tile's place in the grid: two large, then two rows of three
 const services = [
-  { key: 'webdesign', href: '/tjenester/webdesign', tone: 'bg-flow text-white', span: 'md:col-span-2 lg:col-span-7', wide: true },
-  { key: 'seo', href: '/tjenester/seo', tone: 'bg-butter text-ink', span: 'lg:col-span-5' },
-  { key: 'branding', href: '/tjenester/branding', tone: 'bg-client-horbit text-ink', span: 'lg:col-span-4' },
-  { key: 'foto', href: '/tjenester/foto-og-videografi', tone: 'bg-sky text-ink', span: 'lg:col-span-4' },
-  { key: 'sosiale', href: '/tjenester/sosiale-medier', tone: 'bg-coral text-ink', span: 'lg:col-span-4' },
-  { key: 'markedsforing', href: '/tjenester/markedsforing', tone: 'bg-ink text-white', span: 'lg:col-span-4' },
-  { key: 'app', href: '/tjenester/app-utvikling', tone: 'bg-mint text-ink', span: 'lg:col-span-4' },
-  { key: 'ai', href: '/tjenester/ai-automasjon', tone: 'bg-blush text-ink', span: 'md:col-span-2 lg:col-span-4' },
+  { key: 'webdesign', href: '/tjenester/webdesign' },
+  { key: 'seo', href: '/tjenester/seo' },
+  { key: 'branding', href: '/tjenester/branding' },
+  { key: 'foto', href: '/tjenester/foto-og-videografi' },
+  { key: 'sosiale', href: '/tjenester/sosiale-medier' },
+  { key: 'markedsforing', href: '/tjenester/markedsforing' },
+  { key: 'app', href: '/tjenester/app-utvikling' },
+  { key: 'ai', href: '/tjenester/ai-automasjon' },
 ] as const
 
 export type ServiceKey = (typeof services)[number]['key']
@@ -24,81 +25,113 @@ export default function HomeServices({ prices }: { prices: Record<ServiceKey, st
   const root = useRef<HTMLElement>(null)
   const t = useTranslations('homeV2.services')
 
-  // The still images are there from the start; the live objects take over close to the section
-  useEffect(() => {
-    const el = root.current
-    if (!el || !window.matchMedia(MOTION_OK).matches) return
-    let cancelled = false
-    let destroy: (() => void) | undefined
-    const near = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      near.disconnect()
-      import('./serviceStage')
-        .then(({ createServiceStage }) => {
-          if (!cancelled) destroy = createServiceStage([...el.querySelectorAll<HTMLCanvasElement>('canvas[data-object]')])
-        })
-        .catch(() => { /* No WebGL: the stills stay */ })
-    }, { rootMargin: '100% 0px' })
-    near.observe(el)
-    return () => { cancelled = true; near.disconnect(); destroy?.() }
-  }, [])
-
   useGSAP(() => {
     const mm = gsap.matchMedia()
     mm.add(MOTION_OK, () => {
-      gsap.utils.toArray<HTMLElement>('[data-rise-tile]').forEach((tile, i) => {
-        gsap.from(tile, {
-          y: 110, rotation: i % 2 ? 3 : -3, scale: 0.94, duration: 1, ease: 'power3.out', clearProps: 'transform',
-          scrollTrigger: { trigger: tile, start: 'top 96%' },
+      gsap.utils.toArray<HTMLElement>('[data-row]').forEach((row) => {
+        gsap.from(row.querySelector('[data-row-in]'), {
+          yPercent: 70, rotationX: -50, transformOrigin: '50% 0%', duration: 0.9, ease: 'power3.out',
+          scrollTrigger: { trigger: row, start: 'top 94%' },
         })
       })
+    })
+    // The service's object trails the cursor and leans into the movement. Sideways it
+    // stays in the free lane left of the descriptions, so it never covers the text.
+    mm.add(`${MOTION_OK} and (hover: hover) and (min-width: 1024px)`, () => {
+      const list = root.current!.querySelector<HTMLElement>('[data-list]')!
+      const peek = root.current!.querySelector<HTMLElement>('[data-peek]')!
+      const objects = gsap.utils.toArray<HTMLElement>('[data-peek-object]')
+      gsap.set(peek, { xPercent: -50, yPercent: -50, scale: 0.3, autoAlpha: 0 })
+      gsap.set(objects, { scale: 0 })
+      const x = gsap.quickTo(peek, 'x', { duration: 0.6, ease: 'power3' })
+      const y = gsap.quickTo(peek, 'y', { duration: 0.6, ease: 'power3' })
+      const lean = gsap.quickTo(peek, 'rotation', { duration: 0.5, ease: 'power3' })
+      const text = list.querySelector<HTMLElement>('[data-text]')!
+      const laneX = (cursor: number) => {
+        const centre = text.getBoundingClientRect().left - innerWidth * 0.105
+        return centre + (cursor - centre) * 0.06
+      }
+      let lastX = 0
+      let shown = -1
+      const show = (i: number) => {
+        if (i === shown) return
+        shown = i
+        objects.forEach((el, j) => {
+          const canvas = el.querySelector('canvas')!
+          if (j === i) canvas.dataset.on = 'true'
+          else delete canvas.dataset.on
+          gsap.to(el, { scale: j === i ? 1 : 0, rotation: j === i ? 0 : 25, duration: j === i ? 0.6 : 0.25, ease: j === i ? 'back.out(1.6)' : 'power2.in', overwrite: true })
+        })
+      }
+      const move = (e: PointerEvent) => {
+        x(laneX(e.clientX)); y(e.clientY)
+        lean(gsap.utils.clamp(-16, 16, (e.clientX - lastX) * 0.9))
+        lastX = e.clientX
+      }
+      const enter = (e: PointerEvent) => {
+        lastX = e.clientX
+        gsap.set(peek, { x: laneX(e.clientX), y: e.clientY })
+        gsap.to(peek, { scale: 1, autoAlpha: 1, duration: 0.45, ease: 'power3.out' })
+      }
+      const leave = () => {
+        show(-1)
+        gsap.to(peek, { scale: 0.3, autoAlpha: 0, duration: 0.3, ease: 'power2.in' })
+      }
+      const over = (e: PointerEvent) => {
+        const row = (e.target as Element).closest<HTMLElement>('[data-row]')
+        if (row) show(Number(row.dataset.row))
+      }
+      list.addEventListener('pointermove', move)
+      list.addEventListener('pointerenter', enter)
+      list.addEventListener('pointerleave', leave)
+      list.addEventListener('pointerover', over)
+      return () => {
+        list.removeEventListener('pointermove', move)
+        list.removeEventListener('pointerenter', enter)
+        list.removeEventListener('pointerleave', leave)
+        list.removeEventListener('pointerover', over)
+      }
     })
     return () => mm.revert()
   }, { scope: root })
 
   return (
-    <section ref={root} data-nav="light" className="overflow-hidden bg-bg text-ink py-section">
-      <div className="mx-auto max-w-[100rem] px-4 md:px-10">
-        <div className="mb-10 md:mb-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-5 max-md:px-2">
+    <section ref={root} data-nav="light" className="bg-bg text-ink py-section">
+      <div className="mx-auto max-w-[100rem] px-6 md:px-10">
+        <div className="mb-12 md:mb-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
           <h2 className="display-text text-fluid-title !font-semibold">{t('title')}</h2>
           <p className="max-w-[36ch] text-lg text-fg-muted">{t('intro')}</p>
         </div>
-        <ul className="grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-12">
-          {services.map((service) => {
-            const { key, href, tone, span } = service
-            const wide = 'wide' in service
-            return (
-              <li key={key} data-rise-tile className={span}>
-                <Link
-                  href={href}
-                  data-tile
-                  className={`${tone} group grid h-full grid-cols-[1fr_36%] grid-rows-[1fr_auto] gap-x-2 overflow-hidden rounded-[1.75rem] p-5 md:p-8 focus-visible:outline-offset-4 ${
-                    wide ? 'md:grid-cols-[2fr_3fr]' : 'md:grid-cols-1 md:grid-rows-[auto_1fr_auto]'
-                  }`}
-                >
-                  <div className="relative z-10">
-                    <h3 className={`display-text !font-semibold hyphens-auto text-[1.4rem] ${wide ? 'md:text-fluid-lead' : 'md:text-[1.75rem] xl:text-[2.1rem]'}`}>{t(key)}</h3>
-                    <p className={`mt-2 leading-snug md:text-lg ${wide ? 'md:mt-4 md:text-xl' : ''}`}>{t(`${key}Desc`)}</p>
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className={`relative col-start-2 row-span-2 row-start-1 aspect-square w-[118%] self-center justify-self-center ${
-                      wide ? 'md:w-full' : 'md:col-start-1 md:row-span-1 md:row-start-2 md:w-full md:max-w-[26rem]'
-                    }`}
-                  >
+      </div>
+      <ObjectStage>
+        <ul data-list className="border-t border-ink/15">
+          {services.map(({ key, href }, i) => (
+            <li key={key} data-row={i} className="border-b border-ink/15 [perspective:900px]">
+              <Link href={href} data-tile style={rowStyle(objectTone[key])} className="row-flow group relative block overflow-hidden focus-visible:outline-offset-[-4px]">
+                <span data-row-in className="relative mx-auto grid max-w-[100rem] grid-cols-[1fr_6.5rem] items-center gap-x-5 gap-y-1 px-6 py-5 md:grid-cols-[1fr_9rem] md:px-10 lg:grid-cols-[1.1fr_14vw_1fr_10rem] lg:gap-x-8 min-[1600px]:grid-cols-[1.1fr_15rem_1fr_10rem] lg:py-7">
+                  <h3 className="display-text text-fluid-row !font-semibold hyphens-auto transition-transform duration-500 ease-out motion-safe:lg:group-hover:translate-x-5">{t(key)}</h3>
+                  <span data-text className="text-lg leading-snug max-lg:col-start-1 lg:col-start-3">{t(`${key}Desc`)}</span>
+                  <span className="text-lg font-semibold whitespace-nowrap tabular-nums max-lg:col-start-1 lg:text-right">{t('from')} {prices[key]}</span>
+                  <span aria-hidden="true" className="relative col-start-2 row-span-3 row-start-1 aspect-square w-full lg:hidden">
                     <canvas data-object={key} className="peer absolute inset-0 h-full w-full opacity-0 data-[ready]:opacity-100" />
-                    <Image src={`/objects/${key}.webp`} alt="" fill sizes="(min-width: 1024px) 34vw, (min-width: 768px) 45vw, 40vw" className="object-contain peer-data-[ready]:opacity-0" />
-                  </div>
-                  <span className="relative z-10 mt-4 text-lg font-semibold whitespace-nowrap tabular-nums md:text-xl">{t('from')} {prices[key]}</span>
-                </Link>
-              </li>
-            )
-          })}
+                    <Image src={`/objects/${key}.webp`} alt="" fill sizes="144px" className="object-contain peer-data-[ready]:opacity-0" />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
-        <div className="mt-8 flex flex-wrap gap-x-8 max-md:px-2">
-          <Link href="/tjenester" className="link-flow">{t('all')}</Link>
-          <Link href="/bransjer" className="link-flow">{t('industries')}</Link>
+        <div data-peek aria-hidden="true" className="invisible fixed left-0 top-0 z-30 hidden aspect-square w-[21vw] max-w-[21rem] pointer-events-none lg:block motion-reduce:!hidden">
+          {services.map(({ key }) => (
+            <div key={key} data-peek-object className="absolute inset-0">
+              <canvas data-object={key} data-solo="" className="h-full w-full" />
+            </div>
+          ))}
         </div>
+      </ObjectStage>
+      <div className="mx-auto mt-8 flex max-w-[100rem] flex-wrap gap-x-8 px-6 md:px-10">
+        <Link href="/tjenester" className="link-flow">{t('all')}</Link>
+        <Link href="/bransjer" className="link-flow">{t('industries')}</Link>
       </div>
     </section>
   )

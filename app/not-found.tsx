@@ -22,8 +22,8 @@ export default function NotFound() {
         </p>
 
         <div style={{ position: 'relative', zIndex: 1, maxWidth: '28rem' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#e8f0f9', border: '1px solid rgba(33,114,181,0.2)', color: '#2172b5', fontSize: '0.75rem', fontWeight: 600, padding: '0.375rem 0.75rem', borderRadius: '9999px', marginBottom: '1.75rem' }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#2172b5', flexShrink: 0 }} />
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#e8effd', border: '1px solid rgba(27,92,214,0.2)', color: '#1b5cd6', fontSize: '0.75rem', fontWeight: 600, padding: '0.375rem 0.75rem', borderRadius: '9999px', marginBottom: '1.75rem' }}>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#1b5cd6', flexShrink: 0 }} />
             Side ikke funnet
           </span>
 
@@ -36,7 +36,7 @@ export default function NotFound() {
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', marginBottom: '3rem' }}>
-            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', background: '#2172b5', color: '#fff', fontWeight: 600, fontSize: '0.875rem', padding: '0.75rem 1.5rem', borderRadius: '0.5rem', textDecoration: 'none', minHeight: 44 }}>
+            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', background: '#1b5cd6', color: '#fff', fontWeight: 600, fontSize: '0.875rem', padding: '0.75rem 1.5rem', borderRadius: '0.5rem', textDecoration: 'none', minHeight: 44 }}>
               ← Til forsiden
             </Link>
             <Link href="/kontakt" style={{ display: 'inline-flex', alignItems: 'center', background: '#f8f8f8', color: '#171717', fontWeight: 600, fontSize: '0.875rem', padding: '0.75rem 1.5rem', borderRadius: '0.5rem', border: '1px solid #e5e5e5', textDecoration: 'none', minHeight: 44 }}>

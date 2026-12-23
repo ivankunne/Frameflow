@@ -1,6 +1,6 @@
 import { AmbientLight, DirectionalLight, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, WebGLRenderer } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { disposeObjects, serviceObjects, type ServiceKey } from './serviceObjects'
+import { disposeObjects, serviceObjects, type ObjectKey, type ServiceObject } from './serviceObjects'
 
 /**
  * One renderer draws every service object and copies each into its tile's own
@@ -19,21 +19,31 @@ export function createServiceStage(canvases: HTMLCanvasElement[]) {
   const on = { signal: listeners.signal }
   const hovers = window.matchMedia('(hover: hover)').matches
 
-  const tiles = canvases.map((canvas) => {
-    const object = serviceObjects[canvas.dataset.object as ServiceKey]()
+  const build = (key: ObjectKey) => {
+    const object = serviceObjects[key]()
     const scene = new Scene()
     scene.environment = env.texture
     scene.environmentIntensity = 0.42
-    const key = new DirectionalLight(0xffffff, 1.9)
-    key.position.set(-3.5, 5, 6)
-    key.castShadow = true
-    key.shadow.mapSize.set(1024, 1024)
-    key.shadow.radius = 5
-    key.shadow.normalBias = 0.03
-    Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 16 })
-    scene.add(key, new AmbientLight(0xffffff, 0.35), object.group)
-    const area = canvas.closest<HTMLElement>('[data-tile]')!
-    const tile = { canvas, ctx: canvas.getContext('2d')!, object, scene, area, visible: false, target: 0, hover: 0, px: 0, py: 0, x: 0, y: 0, size: 0 }
+    const light = new DirectionalLight(0xffffff, 1.9)
+    light.position.set(-3.5, 5, 6)
+    light.castShadow = true
+    light.shadow.mapSize.set(1024, 1024)
+    light.shadow.radius = 5
+    light.shadow.normalBias = 0.03
+    Object.assign(light.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 16 })
+    scene.add(light, new AmbientLight(0xffffff, 0.35), object.group)
+    return { object, scene }
+  }
+
+  const tiles = canvases.map((canvas) => {
+    const tile = {
+      canvas, ctx: canvas.getContext('2d')!, built: null as { object: ServiceObject; scene: Scene } | null,
+      // A solo canvas is shown one at a time and comes alive when data-on is set
+      solo: canvas.dataset.solo !== undefined,
+      visible: canvas.dataset.solo !== undefined, target: 0, hover: 0, px: 0, py: 0, x: 0, y: 0, size: 0,
+    }
+    const area = canvas.closest<HTMLElement>('[data-tile]')
+    if (!area || tile.solo) return tile
     area.addEventListener('pointerenter', () => { tile.target = 1 }, on)
     area.addEventListener('pointerleave', () => { tile.target = 0; tile.px = tile.py = 0 }, on)
     area.addEventListener('pointermove', (e) => {
@@ -69,22 +79,28 @@ export function createServiceStage(canvases: HTMLCanvasElement[]) {
     time += dt
     for (const t of tiles) {
       if (!t.visible || !t.size) continue
+      if (t.solo) {
+        t.target = t.canvas.dataset.on ? 1 : 0
+        if (!t.target && t.hover < 0.02) { t.hover = 0; continue }
+      }
+      t.built ??= build(t.canvas.dataset.object as ObjectKey)
+      const { object, scene } = t.built
       const k = Math.min(1, dt * 6)
       // Without a mouse, a tile comes alive while it passes the middle of the screen
-      if (!hovers) {
+      if (!hovers && !t.solo) {
         const r = t.canvas.getBoundingClientRect()
         t.target = Math.abs(r.top + r.height / 2 - window.innerHeight / 2) < window.innerHeight * 0.2 ? 1 : 0
       }
       t.hover += (t.target - t.hover) * k
       t.x += (t.px - t.x) * k
       t.y += (t.py - t.y) * k
-      t.object.update(time, t.hover)
-      t.object.group.rotation.y += t.x * 0.7
-      t.object.group.rotation.x += t.y * 0.5
+      object.update(time, t.hover)
+      object.group.rotation.y += t.x * 0.7
+      object.group.rotation.x += t.y * 0.5
       renderer.setViewport(0, 0, t.size, t.size)
       renderer.setScissor(0, 0, t.size, t.size)
       renderer.clear()
-      renderer.render(t.scene, camera)
+      renderer.render(scene, camera)
       t.ctx.clearRect(0, 0, t.size, t.size)
       // WebGL counts from the bottom left, 2D from the top left
       t.ctx.drawImage(renderer.domElement, 0, buffer - t.size, t.size, t.size, 0, 0, t.size, t.size)
@@ -97,7 +113,7 @@ export function createServiceStage(canvases: HTMLCanvasElement[]) {
     const tile = tiles.find((t) => t.canvas === e.target)
     if (tile) tile.visible = e.isIntersecting
   }), { rootMargin: '80px' })
-  tiles.forEach((t) => io.observe(t.canvas))
+  tiles.forEach((t) => { if (!t.solo) io.observe(t.canvas) })
   const ro = new ResizeObserver(resize)
   tiles.forEach((t) => ro.observe(t.canvas))
 
@@ -106,7 +122,7 @@ export function createServiceStage(canvases: HTMLCanvasElement[]) {
     listeners.abort()
     io.disconnect()
     ro.disconnect()
-    disposeObjects(tiles.map((t) => t.object))
+    disposeObjects(tiles.flatMap((t) => (t.built ? [t.built.object] : [])))
     env.dispose()
     pmrem.dispose()
     renderer.dispose()

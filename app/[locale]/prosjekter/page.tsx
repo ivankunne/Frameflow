@@ -66,7 +66,9 @@ export default async function ProsjekterPage({ params }: Props) {
     <>
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={portfolioSchema} />
-      <ProsjekterClient />
+      <ProsjekterClient
+        projects={projects.map(({ slug, title, tags, description, image, location, results }) => ({ slug, title, tags, description, image, location, result: results?.[0] }))}
+      />
     </>
   )
 }

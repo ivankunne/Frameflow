@@ -1,5 +1,5 @@
 import {
-  BufferGeometry, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Material, Mesh,
+  BufferGeometry, ConeGeometry, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Material, Mesh,
   MeshPhysicalMaterial, Shape, SphereGeometry, TorusGeometry, Path, Vector2,
 } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
@@ -312,8 +312,204 @@ function ai(): ServiceObject {
   }
 }
 
-export const serviceObjects = { webdesign, seo, branding, foto, sosiale, markedsforing, app, ai }
-export type ServiceKey = keyof typeof serviceObjects
+/** Four-point star */
+function starShape(r: number) {
+  const s = new Shape()
+  const q = r * 0.16
+  s.moveTo(0, r).quadraticCurveTo(q, q, r, 0).quadraticCurveTo(q, -q, 0, -r).quadraticCurveTo(-q, -q, -r, 0).quadraticCurveTo(-q, q, 0, r)
+  return s
+}
+
+/** The answer from an AI search: a speech bubble with a star */
+function aiseo(): ServiceObject {
+  const group = new Group()
+  add(group, extrude(roundedShape(3, 2.1, 0.5), 0.3, 0.08), paint('white'), 0, 0.2)
+  const tail = new Shape()
+  tail.moveTo(-0.3, 0.1).lineTo(0.35, 0.1).lineTo(-0.4, -0.55).closePath()
+  add(group, extrude(tail, 0.24, 0.05), paint('white'), -0.75, -1.05)
+  const big = add(group, extrude(starShape(0.82), 0.22, 0.05), paint('coral', 0.3), -0.35, 0.2, 0.45)
+  const minis = [add(group, extrude(starShape(0.4), 0.16, 0.04), paint('butter', 0.3), 0.75, 0.62, 0.42), add(group, extrude(starShape(0.28), 0.14, 0.03), paint('blue', 0.3), 0.72, -0.28, 0.42)]
+  return {
+    group,
+    update: (t, h) => {
+      big.rotation.y = Math.sin(t * 0.9) * 0.35 + h * 3.14
+      big.position.z = 0.45 + h * 0.4
+      minis.forEach((m, i) => { m.scale.setScalar(1 + 0.18 * Math.sin(t * 2.4 + i * 2) + h * 0.35); m.position.z = 0.42 + h * 0.5 })
+      group.rotation.set(0.14, -0.38 + 0.08 * Math.sin(t * 0.6), 0.04)
+    },
+  }
+}
+
+/** A shop with a striped awning, for the industry pages */
+function butikk(): ServiceObject {
+  const group = new Group()
+  add(group, box(3, 2, 1.3, 0.1), paint('white'), 0, -0.35)
+  add(group, box(3.4, 0.2, 1.7, 0.08), paint('ink'), 0, -1.42)
+  add(group, box(1.35, 1.0, 0.12, 0.05), paint('blue', 0.12), 0.62, -0.42, 0.65)
+  add(group, box(1.5, 0.14, 0.3, 0.05), paint('butter'), 0.62, -0.99, 0.7)
+  const door = new Group()
+  add(door, box(0.8, 1.35, 0.1, 0.05), paint('coral'), 0.4, 0)
+  add(door, new SphereGeometry(0.06, 20, 14), paint('butter'), 0.66, 0, 0.09)
+  door.position.set(-1.22, -0.65, 0.68)
+  group.add(door)
+  const awning = new Group()
+  for (let i = 0; i < 7; i++) add(awning, box(0.47, 0.14, 1.0, 0.06), paint(i % 2 ? 'white' : 'coral'), -1.41 + i * 0.47, 0, 0.45)
+  awning.position.set(0, 0.68, 0.5)
+  group.add(awning)
+  const sign = add(group, box(1.9, 0.56, 0.2, 0.09), paint('butter'), 0, 1.1, 0.45)
+  add(group, box(1.2, 0.12, 0.1, 0.05), paint('ink'), 0, 1.1, 0.58)
+  return {
+    group,
+    update: (t, h) => {
+      door.rotation.y = -h * 1.15
+      awning.rotation.x = 0.5 + 0.04 * Math.sin(t * 1.5) - h * 0.22
+      sign.rotation.z = 0.02 * Math.sin(t * 1.7) * (1 + h * 2)
+      group.rotation.set(0.24, -0.5 + 0.08 * Math.sin(t * 0.6), 0)
+      group.scale.setScalar(0.9)
+    },
+  }
+}
+
+/** An envelope with a letter on its way out */
+function brev(): ServiceObject {
+  const group = new Group()
+  add(group, box(3.1, 2.05, 0.1, 0.05), paint('butter'), 0, -0.35, -0.16)
+  const letter = new Group()
+  add(letter, box(2.6, 1.8, 0.07, 0.03), paint('white'))
+  add(letter, box(1.3, 0.14, 0.05, 0.02), paint('ink'), -0.45, 0.6, 0.05)
+  ;[0.3, 0.08].forEach((y, i) => add(letter, box(i ? 1.7 : 2.1, 0.09, 0.04, 0.02), paint('grey'), i ? -0.25 : -0.05, y, 0.05))
+  group.add(letter)
+  const front = new Shape()
+  front.moveTo(-1.5, 0.98).lineTo(0, -0.12).lineTo(1.5, 0.98).lineTo(1.5, -0.98).lineTo(-1.5, -0.98).closePath()
+  add(group, extrude(front, 0.08, 0.04), paint('butter'), 0, -0.35, 0.16)
+  const heart = add(group, extrude(heartShape(0.34), 0.12, 0.05), paint('coral', 0.28), 0, -0.55, 0.32)
+  return {
+    group,
+    update: (t, h) => {
+      letter.position.y = mix(0.18 + 0.05 * Math.sin(t * 1.3), 1.05, h)
+      heart.scale.setScalar(1 + 0.05 * Math.sin(t * 3) + h * 0.2)
+      group.position.y = -0.1 - h * 0.25
+      group.rotation.set(0.12, -0.4 + 0.08 * Math.sin(t * 0.6), 0.08)
+    },
+  }
+}
+
+/** Mountains and a pin: Vestland */
+function fjell(): ServiceObject {
+  const group = new Group()
+  add(group, new CylinderGeometry(2, 2.1, 0.28, 64), paint('mint'), 0, -1.25)
+  const peak = (r: number, y: number, x: number, z: number, tone: Tone) => {
+    add(group, new ConeGeometry(r, y, 5), paint(tone, 0.6), x, -1.12 + y / 2, z).rotation.y = 0.4
+    const cap = 0.36
+    add(group, new ConeGeometry(r * cap * 1.06, y * cap, 5), paint('white'), x, -1.1 + y - (y * cap) / 2 + 0.02, z).rotation.y = 0.4
+  }
+  peak(1.15, 2.7, -0.5, -0.3, 'blue')
+  peak(0.8, 1.8, 0.75, -0.35, 'ink')
+  peak(0.55, 1.1, -1.25, 0.55, 'lavender')
+  const pin = new Group()
+  add(pin, new SphereGeometry(0.36, 40, 28), paint('coral', 0.25), 0, 0.72)
+  add(pin, new ConeGeometry(0.3, 0.72, 40).rotateX(Math.PI), paint('coral', 0.25), 0, 0.26)
+  add(pin, new SphereGeometry(0.15, 28, 20), paint('white'), 0, 0.75, 0.28)
+  group.add(pin)
+  return {
+    group,
+    update: (t, h) => {
+      pin.position.set(0.72, -1.05 + 0.08 * (1 + Math.sin(t * 1.8)) + h * 0.45 * Math.abs(Math.sin(t * 4)), 0.95)
+      group.rotation.set(0.3, 0.12 + 0.16 * Math.sin(t * 0.4) + h * 0.5, 0)
+      group.position.y = 0.2
+      group.scale.setScalar(0.86)
+    },
+  }
+}
+
+/** An open book whose page turns */
+function bok(): ServiceObject {
+  const group = new Group()
+  const half = (side: 1 | -1) => {
+    const g = new Group()
+    add(g, box(1.75, 2.4, 0.12, 0.05), paint('blue'), side * 0.86, 0, -0.12)
+    add(g, box(1.6, 2.2, 0.18, 0.04), paint('white'), side * 0.82, 0, 0.02)
+    g.rotation.y = side * -0.28
+    group.add(g)
+    return g
+  }
+  const left = half(-1)
+  const right = half(1)
+  add(left, box(1.15, 0.72, 0.06, 0.03), paint('coral'), -0.85, 0.55, 0.13)
+  ;[-0.1, -0.35, -0.6].forEach((y, i) => add(left, box(i === 2 ? 0.7 : 1.15, 0.09, 0.04, 0.02), paint('grey'), i === 2 ? -1.07 : -0.85, y, 0.13))
+  add(right, box(0.95, 0.16, 0.04, 0.02), paint('ink'), 0.72, 0.75, 0.13)
+  ;[0.42, 0.18, -0.06, -0.3].forEach((y) => add(right, box(1.15, 0.09, 0.04, 0.02), paint('grey'), 0.82, y, 0.13))
+  add(right, box(0.6, 0.24, 0.07, 0.03), paint('butter'), 0.55, -0.72, 0.13)
+  const page = new Group()
+  add(page, box(1.55, 2.12, 0.03, 0.01), paint('white'), 0.8, 0)
+  page.position.z = 0.16
+  group.add(page)
+  return {
+    group,
+    update: (t, h) => {
+      page.rotation.y = mix(-0.42 + 0.06 * Math.sin(t * 1.4), -2.65, h * h * (3 - 2 * h))
+      group.rotation.set(-0.42, 0.28 + 0.08 * Math.sin(t * 0.6), 0.08)
+      group.scale.setScalar(0.92)
+    },
+  }
+}
+
+/** Finished screens fanning out */
+function prosjekter(): ServiceObject {
+  const group = new Group()
+  const screen = (tone: Tone, accent: Tone) => {
+    const g = new Group()
+    add(g, box(2.7, 1.8, 0.12, 0.05), paint('white'))
+    add(g, box(2.5, 1.35, 0.06, 0.03), paint(tone), 0, -0.1, 0.06)
+    add(g, box(1.1, 0.18, 0.06, 0.03), paint('white'), -0.5, 0.12, 0.11)
+    add(g, box(0.6, 0.2, 0.08, 0.04), paint(accent), -0.75, -0.3, 0.11)
+    add(g, disc(0.32, 0.08), paint(accent), 0.7, -0.05, 0.11)
+    group.add(g)
+    return g
+  }
+  const screens = [screen('lavender', 'ink'), screen('ink', 'coral'), screen('mint', 'blue')]
+  return {
+    group,
+    update: (t, h) => {
+      screens.forEach((g, i) => {
+        const k = i - 1
+        g.position.set(k * mix(0.3, 0.42, h), k * -mix(0.42, 0.78, h) + 0.04 * Math.sin(t * 1.2 + i), k * mix(0.62, 0.95, h))
+        g.rotation.z = -k * mix(0.05, 0.12, h)
+      })
+      group.rotation.set(0.2, -0.52 + 0.08 * Math.sin(t * 0.6), 0.04)
+      group.scale.setScalar(0.78)
+    },
+  }
+}
+
+/** A brief being ticked off */
+function tilbud(): ServiceObject {
+  const group = new Group()
+  add(group, box(2.4, 3.1, 0.16, 0.07), paint('coral'))
+  add(group, box(2.05, 2.65, 0.08, 0.03), paint('white'), 0, -0.1, 0.1)
+  add(group, box(1.0, 0.34, 0.24, 0.1), paint('ink'), 0, 1.48, 0.12)
+  const ticks = [0.65, -0.02, -0.69].map((y, i) => {
+    add(group, box(0.42, 0.42, 0.08, 0.03), paint('grey'), -0.66, y, 0.15)
+    add(group, box(i === 1 ? 0.8 : 1.05, 0.13, 0.05, 0.02), paint('ink'), i === 1 ? 0.12 : 0.25, y, 0.15)
+    const tick = new Group()
+    add(tick, box(0.12, 0.3, 0.1, 0.04), paint('blue'), -0.12, -0.04).rotation.z = 0.75
+    add(tick, box(0.12, 0.56, 0.1, 0.04), paint('blue'), 0.12, 0.06).rotation.z = -0.65
+    tick.position.set(-0.64, y + 0.04, 0.28)
+    group.add(tick)
+    return tick
+  })
+  return {
+    group,
+    update: (t, h) => {
+      ticks.forEach((m, i) => { m.scale.setScalar(Math.max(0.001, i === 0 ? 1 : Math.min(1, Math.max(0, h * 2.4 - (i - 1) * 0.9)))) })
+      group.rotation.set(0.14, -0.46 + 0.08 * Math.sin(t * 0.6), 0.09)
+      group.scale.setScalar(0.94)
+    },
+  }
+}
+
+export const serviceObjects = { webdesign, seo, branding, foto, sosiale, markedsforing, app, ai, aiseo, butikk, brev, fjell, bok, prosjekter, tilbud }
+export type ObjectKey = keyof typeof serviceObjects
 
 export function disposeObjects(objects: ServiceObject[]) {
   objects.forEach(({ group }) => group.traverse((o) => { if (o instanceof Mesh) o.geometry.dispose() }))

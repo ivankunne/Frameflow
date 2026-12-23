@@ -222,7 +222,7 @@
       "label": "Hva vi gjør",
       "h1Part1": "Tjenester som",
       "h1Part2": "faktisk virker",
-      "stat1": "07 tjenester",
+      "stat1": "10 tjenester",
       "stat2": "5+ års erfaring",
       "stat3": "Bergen, Norge",
       "stat4": "Svar innen 24 timer",
@@ -568,21 +568,21 @@
       "all": "Se alle tjenester",
       "industries": "Se etter bransje",
       "webdesign": "Webdesign i Bergen",
-      "webdesignDesc": "Raske nettsider med SEO innebygd fra dag én",
+      "webdesignDesc": "Raske, konverteringsfokuserte nettsider for Bergen-bedrifter med SEO innebygd fra dag én",
       "seo": "SEO",
-      "seoDesc": "Bli funnet av folk som allerede leter etter det du selger",
+      "seoDesc": "Søkemotoroptimalisering som gjør at du blir funnet av folk i Bergen som allerede leter etter det du selger",
       "branding": "Branding",
-      "brandingDesc": "Logo, farger, skrift og tone som henger sammen",
+      "brandingDesc": "Logo, farger, skrift og tone som henger sammen, samlet i en merkevare folk kjenner igjen",
       "foto": "Foto og videografi",
-      "fotoDesc": "Bilder av folkene og arbeidet, ikke fra en bildebank",
+      "fotoDesc": "Autentisk foto- og videoproduksjon i Bergen som forteller din historie og fungerer på alle flater",
       "sosiale": "Sosiale medier",
-      "sosialeDesc": "Innhold, publisering og rapportering hver måned",
+      "sosialeDesc": "Innhold, publisering og rapportering hver måned, på Instagram, TikTok og LinkedIn",
       "app": "App utvikling",
-      "appDesc": "Fra første testversjon til ferdig app",
+      "appDesc": "Skreddersydde apper som løser reelle problemer, fra første testversjon til fullskala",
       "markedsforing": "Markedsføringsbyrå i Bergen",
-      "markedsforingDesc": "Nettside, SEO, innhold og annonser samlet på ett sted",
+      "markedsforingDesc": "Helhetlig digital markedsføring under ett tak: SEO, webdesign, sosiale medier og branding",
       "ai": "AI-automasjon",
-      "aiDesc": "Faste oppgaver som gjør seg selv"
+      "aiDesc": "Automatisering av faste oppgaver som henvendelser, oppfølging og CRM, så de gjør seg selv"
     },
     "clients": {
       "title": "Fra kundene"
@@ -590,6 +590,14 @@
     "faq": {
       "title": "Ofte stilte spørsmål",
       "contact": "Spør om noe annet"
+    },
+    "agency": {
+      "title": "Et markedsførings- og webdesignbyrå i Bergen",
+      "p1": "Frameflow er et markedsførings- og webdesignbyrå i Bergen, grunnlagt i 2025 av Ivan Kunne. Vi hjelper bedrifter i Bergen, Vestland og internasjonalt med å bygge en digital tilstedeværelse som faktisk konverterer, ikke bare ser bra ut.",
+      "p2": "Med over 5 års erfaring innen digital markedsføring og webdesign får du nettside, SEO, foto, sosiale medier og branding fra samme sted. Du har én kontaktperson fra idé til lansering, svar innen 24 timer, og alle filer og tilganger er alltid dine.",
+      "about": "Om Frameflow",
+      "vestland": "Markedsføring i Vestland",
+      "projects": "Se alle prosjekter"
     }
   }
 }

@@ -84,7 +84,8 @@ export default async function BilverkstedPage({ params }: Props) {
         includes={c.includes}
         process={c.process}
         relatedServices={c.relatedServices}
-        mockupType="web"
+        mockupType="industry"
+        tone="butter"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
         breadcrumbLabel={lang === 'en' ? 'Industries' : 'Bransjer'}

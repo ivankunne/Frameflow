@@ -85,7 +85,7 @@ export default async function MarkedsforingPage({ params }: Props) {
         process={c.process}
         relatedServices={c.relatedServices}
         relatedBlogSlug={c.relatedBlogSlug}
-        mockupType="seo"
+        mockupType="marketing"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
       />

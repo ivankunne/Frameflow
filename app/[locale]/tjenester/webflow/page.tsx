@@ -88,6 +88,7 @@ export default async function WebflowPage({ params }: Props) {
         relatedProjectSlug={c.relatedProjectSlug}
         relatedBlogSlug={c.relatedBlogSlug}
         mockupType="web"
+        tone="sky"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
       />

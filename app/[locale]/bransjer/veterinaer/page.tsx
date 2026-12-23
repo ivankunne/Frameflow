@@ -84,7 +84,8 @@ export default async function VeterinaerPage({ params }: Props) {
         includes={c.includes}
         process={c.process}
         relatedServices={c.relatedServices}
-        mockupType="web"
+        mockupType="industry"
+        tone="blush"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
         breadcrumbLabel={lang === 'en' ? 'Industries' : 'Bransjer'}

@@ -222,7 +222,7 @@
       "label": "What we do",
       "h1Part1": "Services that",
       "h1Part2": "actually work",
-      "stat1": "07 services",
+      "stat1": "10 services",
       "stat2": "5+ years experience",
       "stat3": "Bergen, Norway",
       "stat4": "Reply within 24 hours",
@@ -568,21 +568,21 @@
       "all": "See all services",
       "industries": "Browse by industry",
       "webdesign": "Web design in Bergen",
-      "webdesignDesc": "Fast websites with SEO built in from day one",
+      "webdesignDesc": "Fast, conversion-focused websites for Bergen businesses with SEO built in from day one",
       "seo": "SEO",
-      "seoDesc": "Get found by people already looking for what you sell",
+      "seoDesc": "Search engine optimisation that gets you found by people in Bergen already looking for what you sell",
       "branding": "Branding",
-      "brandingDesc": "Logo, colours, type and tone that belong together",
+      "brandingDesc": "Logo, colours, type and tone that belong together, in a brand people recognise",
       "foto": "Photo and videography",
-      "fotoDesc": "Pictures of your people and work, not a stock library",
+      "fotoDesc": "Authentic photo and video production in Bergen that tells your story and works on every platform",
       "sosiale": "Social media",
-      "sosialeDesc": "Content, publishing and reporting every month",
+      "sosialeDesc": "Content, publishing and reporting every month, on Instagram, TikTok and LinkedIn",
       "app": "App development",
-      "appDesc": "From first test version to finished app",
+      "appDesc": "Custom apps that solve real problems, from first prototype to full scale",
       "markedsforing": "Marketing agency in Bergen",
-      "markedsforingDesc": "Website, SEO, content and ads in one place",
+      "markedsforingDesc": "Full-service digital marketing under one roof: SEO, web design, social media and branding",
       "ai": "AI automation",
-      "aiDesc": "Routine tasks that do themselves"
+      "aiDesc": "Automation of routine work such as enquiries, follow-up and CRM, so it takes care of itself"
     },
     "clients": {
       "title": "From clients"
@@ -590,6 +590,14 @@
     "faq": {
       "title": "Frequently asked questions",
       "contact": "Ask something else"
+    },
+    "agency": {
+      "title": "A marketing and web design agency in Bergen",
+      "p1": "Frameflow is a marketing and web design agency in Bergen, Norway, founded in 2025 by Ivan Kunne. We help businesses in Bergen, Vestland and internationally build a digital presence that actually converts, not just looks good.",
+      "p2": "With 5+ years of experience in digital marketing and web design, you get website, SEO, photo, social media and branding from the same place. You have one point of contact from idea to launch, replies within 24 hours, and all files and access are always yours.",
+      "about": "About Frameflow",
+      "vestland": "Marketing in Vestland",
+      "projects": "See all projects"
     }
   }
 }
