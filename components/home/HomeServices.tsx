@@ -41,7 +41,7 @@ export default function HomeServices({ prices }: { prices: Record<ServiceKey, st
   }, { scope: root })
 
   return (
-    <section ref={root} data-mood data-nav="light" className="bg-bg text-ink py-section">
+    <section ref={root} data-nav="light" className="bg-bg text-ink py-section">
       <div className="mx-auto max-w-[100rem] px-6 md:px-10">
         <div className="mb-12 md:mb-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
           <h2 className="display-text text-fluid-title !font-semibold">{t('title')}</h2>

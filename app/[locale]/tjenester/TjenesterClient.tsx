@@ -173,13 +173,16 @@ export default function TjenesterClient() {
 
   return (
     <>
-      <PageHero tone="ink" label={t('label')} title={`${t('h1Part1')} ${t('h1Part2')}`} lead={t('description')}>
+      <ObjectStage>
+      <PageHero tone="ink" object="markedsforing" label={t('label')} title={`${t('h1Part1')} ${t('h1Part2')}`} lead={t('description')}>
         <ul className="mt-10 flex flex-wrap gap-x-10 gap-y-2 text-lg font-semibold">
           {[t('stat1'), t('stat2'), t('stat3'), t('stat4')].map((s) => <li key={s}>{s}</li>)}
         </ul>
       </PageHero>
+      </ObjectStage>
 
-      <ObjectStage className="bg-bg px-3 py-section md:px-10">
+      <div data-nav="light" className="bg-bg px-3 py-section md:px-10">
+      <ObjectStage>
         <Deck>
         {services.map((service, i) => {
           const tone = objectTone[service.visual]
@@ -209,6 +212,7 @@ export default function TjenesterClient() {
         })}
         </Deck>
       </ObjectStage>
+      </div>
 
       <CtaPanel tone="flow" title={t('ctaH2')} text={t('ctaDesc')}>
         <Link href="/tilbud" className={primaryButton('flow')}>{t('ctaQuote')}</Link>

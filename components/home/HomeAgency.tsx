@@ -7,7 +7,7 @@ import { h2Class, ObjectFigure } from '@/components/ui/kit'
 export default function HomeAgency() {
   const t = useTranslations('homeV2.agency')
   return (
-    <section data-mood data-nav="light" className="overflow-clip bg-mint py-section text-ink">
+    <section data-nav="light" className="overflow-clip bg-mint py-section text-ink">
       <ObjectStage>
         <div data-tile className="mx-auto grid max-w-[100rem] items-center gap-x-16 gap-y-8 px-6 md:px-10 lg:grid-cols-[1.5fr_1fr]">
           <div>

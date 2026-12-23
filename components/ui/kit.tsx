@@ -39,7 +39,7 @@ export const industryTone = {
   handverker: 'sky', regnskapsforer: 'lavender', treningssenter: 'coral', bilverksted: 'butter', veterinaer: 'mint', optiker: 'blush',
 } as const satisfies Record<IndustrySlug, Tone>
 
-/** The colour each client's cover image is shot on, so the image melts into the field */
+/** The colour each client's cut-out cover stands on */
 export const clientTone = (slug: string): Tone =>
   ({ 'bara-eiendom': 'sage', pawtraits: 'sun', betlehem: 'wine', 'h-orbit': 'lavender', sportsbytte: 'pine' } as Record<string, Tone>)[slug] ?? 'sky'
 
@@ -86,8 +86,8 @@ export function PageHero({ tone, label, title, lead, object, crumbs, children }:
   tone: Tone; label?: string; title: React.ReactNode; lead?: React.ReactNode; object?: ObjectKey; crumbs?: React.ReactNode; children?: React.ReactNode
 }) {
   return (
-    <section data-nav={tones[tone].nav} data-tile className={`${tones[tone].field} overflow-clip pb-16 pt-28 md:pb-24 md:pt-36`}>
-      <div className={`${shell} ${object ? 'grid items-center gap-x-12 gap-y-6 lg:grid-cols-[1.5fr_1fr]' : ''}`}>
+    <section data-nav={tones[tone].nav} data-tile className={`${tones[tone].field} flex min-h-svh flex-col justify-center overflow-clip pb-16 pt-28 md:pb-24 md:pt-36`}>
+      <div className={`${shell} w-full ${object ? 'grid items-center gap-x-12 gap-y-6 lg:grid-cols-[1.5fr_1fr]' : ''}`}>
         <div className="min-w-0">
           {crumbs}
           {label && <p className="mb-4 text-lg font-semibold">{label}</p>}

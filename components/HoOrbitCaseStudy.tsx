@@ -15,7 +15,7 @@ export function HoOrbitCaseStudy() {
       <h2 className={`${h2Class} mt-2`}>h-orbit</h2>
       <p className="mt-4 max-w-[46ch] text-xl leading-snug md:text-2xl md:leading-snug">{project.description}</p>
       {project.image && (
-        <Image src={project.image.src} alt={project.image.alt} width={2720} height={1616} sizes="(min-width: 1600px) 95rem, 95vw" className="h-auto w-full" />
+        <Image src={project.image.src} alt={project.image.alt} width={2720} height={1616} sizes="(min-width: 1600px) 95rem, 95vw" className="melt-edge h-auto w-full" />
       )}
       <div className="grid gap-x-12 gap-y-10 md:grid-cols-3">
         <div>

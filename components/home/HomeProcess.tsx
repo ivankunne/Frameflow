@@ -27,7 +27,7 @@ export default function HomeProcess() {
   }, { scope: root })
 
   return (
-    <section ref={root} data-mood data-nav="dark" className="relative overflow-hidden bg-flow text-white py-section">
+    <section ref={root} data-nav="dark" className="relative overflow-hidden bg-flow text-white py-section">
       <div className="mx-auto max-w-[100rem] px-6 md:px-10">
         <h2 className="display-text text-fluid-title !font-semibold">{t('title')}</h2>
         <div data-track className="relative mt-14 md:mt-20">

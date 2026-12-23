@@ -10,7 +10,7 @@ import Footer from '@/components/Footer'
 import CookieBanner from '@/components/CookieBanner'
 import GoogleTagManager from '@/components/GoogleTagManager'
 import StickyConsultationBar from '@/components/StickyConsultationBar'
-import PageTransition from '@/components/PageTransition'
+import Flow from '@/components/Flow'
 import SiteExtras from '@/components/SiteExtras'
 import Providers from '@/components/Providers'
 import { JsonLd, organizationSchema, websiteSchema } from '@/components/JsonLd'
@@ -132,7 +132,7 @@ export default async function LocaleLayout({
           <Providers>
             <Navigation />
             <main>
-              <PageTransition>{children}</PageTransition>
+              <Flow>{children}</Flow>
             </main>
             <Footer />
             <CookieBanner />

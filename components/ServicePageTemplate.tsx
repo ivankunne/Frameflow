@@ -2,7 +2,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
-import { Accordion, chipClass, Crumbs, Faq, h2Class, industryTone, objectTone, PageHero, primaryButton, Section, Ticks, type Tone } from '@/components/ui/kit'
+import { Accordion, chipClass, clientTone, Crumbs, Faq, h2Class, industryTone, objectTone, PageHero, primaryButton, Section, Ticks, tones, type Tone } from '@/components/ui/kit'
 import type { ObjectKey } from '@/components/home/serviceObjects'
 import type { IndustrySlug } from '@/lib/industryContent'
 import { getProject, getBlogPost } from '@/lib/data'
@@ -71,8 +71,8 @@ export default function ServicePageTemplate({
   const field = tone ?? (industry ? industryTone[industry] : objectTone[objects[mockupType]])
 
   const related = [
-    relatedProject && { label: t('caseStudy'), title: relatedProject.title, text: relatedProject.description, image: relatedProject.image, href: { pathname: '/prosjekter/[slug]' as const, params: { slug: relatedProject.slug } } },
-    relatedBlog && { label: t('relatedGuide'), title: relatedBlog.title, text: relatedBlog.excerpt, image: relatedBlog.image, href: { pathname: '/blogg/[slug]' as const, params: { slug: relatedBlog.slug } } },
+    relatedProject && { label: t('caseStudy'), title: relatedProject.title, text: relatedProject.description, image: relatedProject.image, field: tones[clientTone(relatedProject.slug)].field, href: { pathname: '/prosjekter/[slug]' as const, params: { slug: relatedProject.slug } } },
+    relatedBlog && { label: t('relatedGuide'), title: relatedBlog.title, text: relatedBlog.excerpt, image: relatedBlog.image, field: '', href: { pathname: '/blogg/[slug]' as const, params: { slug: relatedBlog.slug } } },
   ].filter((r) => !!r)
 
   return (
@@ -167,7 +167,7 @@ export default function ServicePageTemplate({
               <Link key={r.title} href={r.href} className="rise group block">
                 <p className="mb-4 text-lg font-semibold text-flow">{r.label}</p>
                 {r.image && (
-                  <span className="relative block aspect-[16/9.5] overflow-hidden rounded-[1.75rem]">
+                  <span className={`${r.field} relative block aspect-[16/9.5] overflow-hidden rounded-[1.75rem]`}>
                     <Image src={r.image.src} alt={r.image.alt} fill sizes="(min-width: 768px) 46vw, 92vw" className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]" />
                   </span>
                 )}

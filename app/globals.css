@@ -174,8 +174,10 @@ body {
     will-change: transform;
   }
 }
+/* A project cover is cut out, so the page can melt behind it; its lower edge dissolves */
+.melt-edge { mask-image: linear-gradient(to top, transparent, #000 14%); }
 /* Never dim a section that someone is using with the keyboard */
-.home-flow [data-mood]:has(:focus-visible) { opacity: 1 !important; translate: none !important; }
+[data-flow]:has(:focus-visible) { opacity: 1 !important; translate: none !important; }
 /* A phone held sideways: little height, so everything sits tighter and side by side */
 @media (max-height: 30rem) and (orientation: landscape) {
   .hero-copy.hero-copy { justify-content: flex-end; padding-bottom: 1.25rem; }

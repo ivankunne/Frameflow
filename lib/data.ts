@@ -1828,7 +1828,7 @@ export const projects: Project[] = [
       'Egne sider for eiendommer, fasiliteter og beliggenhet',
     ],
     image: {
-      src: '/cover-bara.webp',
+      src: '/project-bara.webp',
       alt: 'Nettsiden til Bara Eiendom på skjerm og mobil, med et kontorbygg i Bergen og ledige lokaler',
     },
     seo: {
@@ -1871,7 +1871,7 @@ export const projects: Project[] = [
       'Egen side for butikker som vil ha en fotodag',
     ],
     image: {
-      src: '/cover-pawtraits.webp',
+      src: '/project-pawtraits.webp',
       alt: 'Nettsiden til Pawtraits på skjerm og mobil, med dyreportretter og kalender over fotodager',
     },
     seo: {
@@ -1917,7 +1917,7 @@ export const projects: Project[] = [
       'Stabil, sikker og oppdatert nettsideplattform',
     ],
     image: {
-      src: '/cover-betlehem.webp',
+      src: '/project-betlehem.webp',
       alt: 'Nettsiden til Betlehem, Bergens Indremisjon på skjerm og mobil',
     },
     seo: {
@@ -1963,7 +1963,7 @@ export const projects: Project[] = [
       'Egen visuell identitet, på mobil og skjerm',
     ],
     image: {
-      src: '/cover-h-orbit.webp',
+      src: '/project-h-orbit.webp',
       alt: 'h-orbit på skjerm og mobil, med forsiden og innloggingen',
     },
     seo: {
@@ -2003,7 +2003,7 @@ export const projects: Project[] = [
       'Tydelig visuell identitet og brand guidelines levert',
     ],
     image: {
-      src: '/projects-sportsbytte.webp',
+      src: '/project-sportsbytte.webp',
       alt: 'Sportsbytte på skjerm og mobil, med oversikt over idrettsklubbene på markedsplassen',
     },
     seo: {

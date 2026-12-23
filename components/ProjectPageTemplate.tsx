@@ -23,8 +23,8 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
 
   return (
     <>
-      <section data-nav={tones[tone].nav} className={`${tones[tone].field} overflow-clip pt-28 md:pt-36`}>
-        <div className={shell}>
+      <section data-nav={tones[tone].nav} className={`${tones[tone].field} flex min-h-svh flex-col justify-between overflow-clip pt-28 md:pt-36`}>
+        <div className={`${shell} w-full`}>
           <Crumbs label={locale === 'en' ? 'Breadcrumbs' : 'Brødsmuler'} items={[{ name: t('breadcrumbHome'), href: '/' }, { name: t('breadcrumbProjects'), href: '/prosjekter' }, { name: project.title }]} />
           <div className="grid items-end gap-x-16 gap-y-10 lg:grid-cols-[1.7fr_1fr]">
             <div>
@@ -52,7 +52,7 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
           </div>
         </div>
         {project.image && (
-          <Image data-morph-to="" src={project.image.src} alt={project.image.alt} width={2720} height={1616} sizes="100vw" priority className="mx-auto mt-6 h-auto w-full max-w-[120rem] md:mt-10" />
+          <Image data-morph-to="" src={project.image.src} alt={project.image.alt} width={2720} height={1616} sizes="100vw" priority className="melt-edge mx-auto mt-6 h-auto w-full max-w-[120rem] md:mt-10" />
         )}
       </section>
 

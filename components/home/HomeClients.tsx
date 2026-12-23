@@ -31,7 +31,7 @@ export default function HomeClients() {
   }, { scope: root })
 
   return (
-    <section ref={root} data-mood data-nav="light" className="overflow-x-clip bg-bg px-3 py-section md:px-10">
+    <section ref={root} data-nav="light" className="overflow-x-clip bg-bg px-3 py-section md:px-10">
       <h2 className="display-text mx-auto mb-10 max-w-[95rem] px-3 text-fluid-title !font-semibold text-ink md:mb-14 md:px-0">{v2('title')}</h2>
       <div className="mx-auto max-w-[95rem]">
         {quotes.map(({ id, tone, google }) => (
