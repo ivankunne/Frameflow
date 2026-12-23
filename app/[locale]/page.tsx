@@ -1,19 +1,18 @@
 import type { Metadata } from 'next'
-import dynamic from 'next/dynamic'
+import { Caveat } from 'next/font/google'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { JsonLd, personSchema } from '@/components/JsonLd'
 import { buildAlternates, buildBreadcrumbSchema, HOME_CRUMB, ogLocale, schemaLanguage } from '@/lib/seo'
 
-import HomeHero from '@/components/sections/HomeHero'
+import HomeHero from '@/components/home/HomeHero'
+import HomeWork from '@/components/home/HomeWork'
+import HomeServices from '@/components/home/HomeServices'
+import HomeAbout from '@/components/home/HomeAbout'
+import HomeProcess from '@/components/home/HomeProcess'
+import HomeClients from '@/components/home/HomeClients'
+import HomeFAQ from '@/components/home/HomeFAQ'
 
-const HomeStats = dynamic(() => import('@/components/sections/HomeStats'))
-const HomeServices = dynamic(() => import('@/components/sections/HomeServices'))
-const HomeAbout = dynamic(() => import('@/components/sections/HomeAbout'))
-const HomeProcess = dynamic(() => import('@/components/sections/HomeProcess'))
-const HomeProjects = dynamic(() => import('@/components/sections/HomeProjects'))
-const HomeTestimonials = dynamic(() => import('@/components/sections/HomeTestimonials'))
-const HomeFAQ = dynamic(() => import('@/components/sections/HomeFAQ'))
-const HomeCTA = dynamic(() => import('@/components/sections/HomeCTA'))
+const pen = Caveat({ subsets: ['latin'], weight: '600', variable: '--font-pen', display: 'swap', preload: false })
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -84,15 +83,15 @@ export default async function HomePage({ params }: Props) {
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={personSchema} />
       <JsonLd data={faqSchema} />
-      <HomeHero />
-      <HomeStats />
-      <HomeServices />
-      <HomeAbout />
-      <HomeProcess />
-      <HomeProjects />
-      <HomeTestimonials />
-      <HomeFAQ />
-      <HomeCTA />
+      <div className={pen.variable}>
+        <HomeHero />
+        <HomeWork />
+        <HomeServices />
+        <HomeAbout />
+        <HomeProcess />
+        <HomeClients />
+        <HomeFAQ />
+      </div>
     </>
   )
 }

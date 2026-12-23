@@ -20,6 +20,17 @@
   --color-amber:        245 158 11;
   --color-amber-light:  255 251 235;
 
+  --color-client-sportsbytte: 18 79 73;
+  --color-client-horbit:      221 210 250;
+
+  /* Fluid type and rhythm (homepage) */
+  --text-hero:     clamp(2.9rem, 10.4vw, 9.25rem);
+  --text-title:    clamp(2.25rem, 5.2vw, 4.75rem);
+  --text-row:      clamp(1.4rem, 2.5vw, 2.1rem);
+  --space-section: clamp(4.5rem, 10vw, 9rem);
+  --duration-pen:  900ms;
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+
   --font-bricolage: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-figtree:   'Figtree', system-ui, sans-serif;
   --font-mono:      'JetBrains Mono', 'Fira Code', monospace;
@@ -125,3 +136,34 @@ body {
   box-shadow: 0 0 40px rgba(33, 114, 181, 0.15);
 }
 
+
+/* ─────────────────────────────────────────────────────────
+   Pen marks — hand-drawn strokes (homepage)
+   Fully drawn by default; the drawing motion is an enhancement.
+───────────────────────────────────────────────────────── */
+.pen-mark {
+  fill: none;
+  stroke: rgb(var(--color-accent));
+  stroke-width: 7;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Revealed left to right with a clip; dashes would break with non-scaling strokes */
+@media (prefers-reduced-motion: no-preference) {
+  .pen-mark {
+    animation: penDraw var(--duration-pen) var(--ease-out) 350ms both;
+  }
+  @supports (animation-timeline: view()) {
+    .pen-mark-scroll {
+      animation: penDraw linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 45%;
+    }
+  }
+}
+
+@keyframes penDraw {
+  from { clip-path: inset(-40px 100% -40px -20px); }
+  to   { clip-path: inset(-40px -20px -40px -20px); }
+}

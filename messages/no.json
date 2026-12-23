@@ -542,5 +542,68 @@
     "readMore": "Les mer",
     "backToTop": "Tilbake til toppen",
     "home": "Hjem"
+  },
+  "homeV2": {
+    "hero": {
+      "photoAlt": "Ivan Kunne, som driver Frameflow, sitter på en huske ved en kanal",
+      "photoNote": "Ivan. Hele byrået.",
+      "terms": "Fast pris. Svar innen 24 timer.",
+      "quote": "Be om tilbud",
+      "call": "Book en gratis samtale"
+    },
+    "work": {
+      "title": "Noe av det jeg har laget",
+      "all": "Alle prosjekter",
+      "view": "Se prosjektet",
+      "sportsbytteKind": "Nettside og visuell identitet",
+      "sportsbytteDesc": "En norsk markedsplass for brukt sportsutstyr. Skiene som står i boden, skal bli noen andres.",
+      "sportsbytteAlt": "Annonse for brukte langrennsski på Sportsbytte, med pris og kjøpsknapp",
+      "horbitKind": "App og merkevare",
+      "horbitDesc": "Musikkplattform der artister deler låter, finner folk å lage musikk med og oppdager arrangementer.",
+      "horbitAlt": "Musikkspilleren i h-orbit-appen",
+      "betlehemKind": "Webflow, vedlikehold og SEO",
+      "betlehemDesc": "Jeg holder kalender, arrangementer og innhold oppdatert, og har ryddet i nettsidens SEO.",
+      "betlehemAlt": "Forsiden til Betlehem, Bergens Indremisjon, med kommende arrangementer"
+    },
+    "services": {
+      "title": "Tjenester og priser",
+      "intro": "Prisene er startpriser uten mva. Du får en fast pris før vi begynner.",
+      "from": "fra",
+      "all": "Se alle tjenester",
+      "industries": "Se etter bransje",
+      "webdesign": "Webdesign i Bergen",
+      "webdesignDesc": "Raske nettsider med SEO innebygd fra dag én",
+      "seo": "SEO",
+      "seoDesc": "Bli funnet av folk som allerede leter etter det du selger",
+      "branding": "Branding",
+      "brandingDesc": "Logo, farger, skrift og tone som henger sammen",
+      "foto": "Foto og videografi",
+      "fotoDesc": "Bilder av folkene og arbeidet, ikke fra en bildebank",
+      "sosiale": "Sosiale medier",
+      "sosialeDesc": "Innhold, publisering og rapportering hver måned",
+      "app": "App utvikling",
+      "appDesc": "Fra første testversjon til ferdig app",
+      "markedsforing": "Markedsføringsbyrå i Bergen",
+      "markedsforingDesc": "Nettside, SEO, innhold og annonser samlet hos én person",
+      "ai": "AI-automasjon",
+      "aiDesc": "Faste oppgaver som gjør seg selv"
+    },
+    "about": {
+      "before": "Du snakker alltid med",
+      "struck": "en kundeansvarlig",
+      "after": "meg.",
+      "more": "Mer om meg",
+      "vestland": "Markedsføring i Vestland"
+    },
+    "process": {
+      "title": "Slik jobber vi"
+    },
+    "clients": {
+      "title": "Fra kundene"
+    },
+    "faq": {
+      "title": "Ofte stilte spørsmål",
+      "contact": "Spør om noe annet"
+    }
   }
 }

@@ -24,6 +24,9 @@ const config: Config = {
         'accent-hover': 'rgb(var(--color-accent-hover) / <alpha-value>)',
         'accent-light': 'rgb(var(--color-accent-light) / <alpha-value>)',
         border:       'rgb(var(--color-border) / <alpha-value>)',
+        // Client brand fields used behind project images on the homepage
+        'client-sportsbytte': 'rgb(var(--color-client-sportsbytte) / <alpha-value>)',
+        'client-horbit': 'rgb(var(--color-client-horbit) / <alpha-value>)',
         amber:        'rgb(var(--color-amber) / <alpha-value>)',
         'amber-light': 'rgb(var(--color-amber-light) / <alpha-value>)',
         'border-dark': '#2a2a2a',
@@ -33,6 +36,15 @@ const config: Config = {
         body:    ['var(--font-figtree)', 'system-ui', 'sans-serif'],
         sans:    ['var(--font-figtree)', 'system-ui', 'sans-serif'],
         mono:    ['var(--font-mono)', 'monospace'],
+        pen:     ['var(--font-pen)', 'cursive'],
+      },
+      fontSize: {
+        'fluid-hero':  'var(--text-hero)',
+        'fluid-title': 'var(--text-title)',
+        'fluid-row':   'var(--text-row)',
+      },
+      spacing: {
+        section: 'var(--space-section)',
       },
       boxShadow: {
         'blue-sm':    '0 0 0 1px rgba(33,114,181,0.2), 0 4px 16px rgba(33,114,181,0.1)',

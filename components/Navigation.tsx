@@ -104,6 +104,8 @@ export default function Navigation() {
   const router = useRouter()
   const locale = useLocale()
   const t = useTranslations('nav')
+  // The redesigned homepage uses flat, square buttons; other pages keep the current style
+  const isHome = pathname === '/'
 
   const links = [
     { href: '/om-oss' as const, label: t('about') },
@@ -174,13 +176,17 @@ export default function Navigation() {
             <LangDropdown locale={locale} onSwitch={switchLocale} />
             <Link
               href="/kontakt"
-              className="text-sm font-semibold text-fg hover:text-accent border border-fg/15 hover:border-accent/50 bg-bg-2 px-5 py-2 rounded-lg transition-all min-h-[44px] flex items-center shadow-card"
+              className={`text-sm font-semibold text-fg hover:text-accent transition-all min-h-[44px] flex items-center ${
+                isHome ? 'px-3' : 'border border-fg/15 hover:border-accent/50 bg-bg-2 px-5 py-2 rounded-lg shadow-card'
+              }`}
             >
               {t('bookCall')}
             </Link>
             <Link
               href="/tilbud"
-              className="text-sm font-semibold bg-accent hover:bg-accent-hover text-white px-5 py-2 rounded-lg transition-colors shadow-blue-sm min-h-[44px] flex items-center"
+              className={`text-sm font-semibold text-white px-5 py-2 transition-colors min-h-[44px] flex items-center ${
+                isHome ? 'bg-fg hover:bg-accent' : 'bg-accent hover:bg-accent-hover rounded-lg shadow-blue-sm'
+              }`}
             >
               {t('getQuote')}
             </Link>

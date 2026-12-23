@@ -74,7 +74,7 @@ export default function Footer() {
             >
               {t('cta').split('\n').map((line, i, arr) => (
                 <span key={i}>
-                  {line}{i < arr.length - 1 && <br />}
+                  {i === arr.length - 1 ? line.replace(/\.$/, '') : line}{i < arr.length - 1 && <br />}
                   {i === arr.length - 1 && <span className="text-accent">.</span>}
                 </span>
               ))}

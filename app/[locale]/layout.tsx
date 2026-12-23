@@ -10,9 +10,8 @@ import Footer from '@/components/Footer'
 import CookieBanner from '@/components/CookieBanner'
 import GoogleTagManager from '@/components/GoogleTagManager'
 import StickyConsultationBar from '@/components/StickyConsultationBar'
-import AvailabilityPill from '@/components/AvailabilityPill'
 import PageTransition from '@/components/PageTransition'
-import CursorFollower from '@/components/CursorFollower'
+import SiteExtras from '@/components/SiteExtras'
 import Providers from '@/components/Providers'
 import { JsonLd, organizationSchema, websiteSchema } from '@/components/JsonLd'
 
@@ -138,8 +137,7 @@ export default async function LocaleLayout({
             <Footer />
             <CookieBanner />
             <StickyConsultationBar />
-            <AvailabilityPill />
-            <CursorFollower />
+            <SiteExtras />
           </Providers>
         </NextIntlClientProvider>
       </body>
