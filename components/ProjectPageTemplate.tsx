@@ -1,16 +1,18 @@
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { clientTone, Crumbs, CtaPanel, Faq, h2Class, isDark, primaryButton, Section, shell, Ticks, tones } from '@/components/ui/kit'
 import BaraCaseStudy from '@/components/BaraCaseStudy'
 import PawtraitsCaseStudy from '@/components/PawtraitsCaseStudy'
 import type { Project } from '@/lib/data'
+import { tagLabel } from '@/lib/projectTags'
 
 /** Projects with a story of their own; the rest get the short version */
 const stories: Record<string, () => React.JSX.Element> = { 'bara-eiendom': BaraCaseStudy, pawtraits: PawtraitsCaseStudy }
 
 export default function ProjectPageTemplate({ project }: { project: Project }) {
   const t = useTranslations('projectTemplate')
+  const locale = useLocale()
   const tone = clientTone(project.slug)
   const Story = stories[project.slug]
   const facts = [
@@ -23,10 +25,10 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
     <>
       <section data-nav={tones[tone].nav} className={`${tones[tone].field} overflow-clip pt-28 md:pt-36`}>
         <div className={shell}>
-          <Crumbs label="Brødsmuler" items={[{ name: t('breadcrumbHome'), href: '/' }, { name: t('breadcrumbProjects'), href: '/prosjekter' }, { name: project.title }]} />
+          <Crumbs label={locale === 'en' ? 'Breadcrumbs' : 'Brødsmuler'} items={[{ name: t('breadcrumbHome'), href: '/' }, { name: t('breadcrumbProjects'), href: '/prosjekter' }, { name: project.title }]} />
           <div className="grid items-end gap-x-16 gap-y-10 lg:grid-cols-[1.7fr_1fr]">
             <div>
-              <p className="text-lg font-semibold md:text-xl">{project.tags.join(', ')}</p>
+              <p className="text-lg font-semibold md:text-xl">{project.tags.map((tag) => tagLabel(tag, locale)).join(', ')}</p>
               <h1 className="display-text mt-2 overflow-hidden pb-[0.12em] text-fluid-world !font-semibold !leading-[0.98] !tracking-[-0.04em] [overflow-wrap:anywhere]">
                 <span className="line-in block">{project.title}</span>
               </h1>

@@ -142,6 +142,6 @@ export const personSchema = {
     'Foto og videografi',
     'Branding',
     'SEO',
-    'App utvikling',
+    'Apputvikling',
   ],
 }

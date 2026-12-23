@@ -1,30 +1,34 @@
 import Image from 'next/image'
+import { useLocale, useTranslations } from 'next-intl'
 import { h2Class, Section, Ticks } from '@/components/ui/kit'
 import { getProject } from '@/lib/data'
+import { localizeProject } from '@/lib/projectsEn'
 
 export function HoOrbitCaseStudy() {
-  const project = getProject('h-orbit')
+  const locale = useLocale()
+  const t = useTranslations('projectTemplate')
+  const project = localizeProject(getProject('h-orbit')!, locale)
 
   return (
     <Section tone="lavender">
-      <p className="text-lg font-semibold">Case Study</p>
+      <p className="text-lg font-semibold">{locale === 'en' ? 'Case study' : 'Kundehistorie'}</p>
       <h2 className={`${h2Class} mt-2`}>h-orbit</h2>
-      <p className="mt-4 max-w-[46ch] text-xl leading-snug md:text-2xl md:leading-snug">Musikk-plattform som kobler artister, muliggjør samarbeid og åpner dører til nye muligheter</p>
-      {project?.image && (
+      <p className="mt-4 max-w-[46ch] text-xl leading-snug md:text-2xl md:leading-snug">{project.description}</p>
+      {project.image && (
         <Image src={project.image.src} alt={project.image.alt} width={2720} height={1616} sizes="(min-width: 1600px) 95rem, 95vw" className="h-auto w-full" />
       )}
       <div className="grid gap-x-12 gap-y-10 md:grid-cols-3">
         <div>
-          <p className="text-xl font-semibold">Utfordring</p>
-          <p className="mt-3 text-lg leading-relaxed">Unge artister manglet en plass for å dele musikk, finne andre artister å samarbeide med og oppdage relevante events. De spredte seg over SoundCloud, Instagram og Discord – og mistet ofte muligheter.</p>
+          <p className="text-xl font-semibold">{t('labelChallenge')}</p>
+          <p className="mt-3 text-lg leading-relaxed">{project.challenge}</p>
         </div>
         <div>
-          <p className="text-xl font-semibold">Løsning</p>
-          <p className="mt-3 text-lg leading-relaxed">Vi bygde h-orbit – en musikk-plattform som lar artister dele musikk, finne samarbeidsmuligheter, følge andre artister og oppdage events. Alt på ett sted, designet for musikeres arbeidsflyt.</p>
+          <p className="text-xl font-semibold">{t('labelSolution')}</p>
+          <p className="mt-3 text-lg leading-relaxed">{project.fullDescription}</p>
         </div>
         <div>
-          <p className="mb-3 text-xl font-semibold">Resultat</p>
-          <Ticks items={['2000+ artister på plattformen', '500+ samarbeidsprosjekter startet', '98% app uptime og stabilitet', '1000+ events oppdaget per måned']} />
+          <p className="mb-3 text-xl font-semibold">{t('labelResults')}</p>
+          <Ticks items={project.results ?? []} />
         </div>
       </div>
     </Section>

@@ -35,7 +35,7 @@ const serviceListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Tjenester – Frameflow Bergen',
-  description: 'Digitale tjenester for bedrifter i Bergen: webdesign, SEO, AI automasjon, app utvikling, foto og videografi, sosiale medier og branding.',
+  description: 'Digitale tjenester for bedrifter i Bergen: webdesign, SEO, AI-automasjon, apputvikling, foto og videografi, sosiale medier og branding.',
   numberOfItems: 10,
   itemListElement: [
     {
@@ -69,7 +69,7 @@ const serviceListSchema = {
       position: 3,
       item: {
         '@type': 'Service',
-        name: 'App utvikling i Bergen',
+        name: 'Apputvikling i Bergen',
         description: 'Skreddersydde mobilapper og webapplikasjoner – fra MVP klar på 2–4 uker til fullskala løsninger.',
         url: 'https://www.frameflow.no/tjenester/app-utvikling',
         provider: { '@id': 'https://www.frameflow.no/#organization' },
@@ -134,7 +134,7 @@ const serviceListSchema = {
       position: 8,
       item: {
         '@type': 'Service',
-        name: 'AI Automasjon for bedrifter i Bergen',
+        name: 'AI-automasjon for bedrifter i Bergen',
         description: 'AI-drevne automatiseringer som håndterer henvendelser, kvalifiserer leads og oppdaterer CRM automatisk – slik at Bergen-bedrifter kan bruke tiden på det som vokser virksomheten.',
         url: 'https://www.frameflow.no/tjenester/ai-automasjon',
         provider: { '@id': 'https://www.frameflow.no/#organization' },

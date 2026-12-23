@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { JsonLd } from '@/components/JsonLd'
 import { projects } from '@/lib/data'
+import { localizeProject } from '@/lib/projectsEn'
 import ProsjekterClient from './ProsjekterClient'
 import { buildAlternates, buildBreadcrumbSchema, HOME_CRUMB, ogLocale } from '@/lib/seo'
 
@@ -36,7 +37,7 @@ const portfolioSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Prosjekter – Frameflow Bergen',
-  description: 'Utvalgte prosjekter innen webdesign, app utvikling og branding levert av Frameflow for bedrifter i Bergen og internasjonalt.',
+  description: 'Utvalgte prosjekter innen webdesign, apputvikling og branding levert av Frameflow for bedrifter i Bergen og internasjonalt.',
   numberOfItems: projects.length,
   itemListElement: projects.map((project, index) => ({
     '@type': 'ListItem',
@@ -67,7 +68,7 @@ export default async function ProsjekterPage({ params }: Props) {
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={portfolioSchema} />
       <ProsjekterClient
-        projects={projects.map(({ slug, title, tags, description, image, location, results }) => ({ slug, title, tags, description, image, location, result: results?.[0] }))}
+        projects={projects.map((p) => localizeProject(p, locale)).map(({ slug, title, tags, description, image, location, results }) => ({ slug, title, tags, description, image, location, result: results?.[0] }))}
       />
     </>
   )

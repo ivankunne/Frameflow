@@ -184,10 +184,10 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost;
           <div data-nav="dark" className="rise mt-6 rounded-[2rem] bg-flow p-7 text-white md:p-10">
             <p className="text-lg font-semibold">Trenger du hjelp?</p>
             <h3 className="display-text mt-2 text-3xl !font-semibold md:text-4xl">La Frameflow ta seg av det.</h3>
-            <p className="mt-4 text-lg leading-relaxed">Kontakt oss for en gratis konsultasjon og finn ut hvordan vi kan hjelpe din bedrift i Bergen.</p>
+            <p className="mt-4 text-lg leading-relaxed">Kontakt meg for en gratis konsultasjon og finn ut hvordan jeg kan hjelpe din bedrift i Bergen.</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Link href="/tilbud" className={primaryButton('flow')}>Be om tilbud</Link>
-              <Link href="/kontakt" className="link-flow">Ta kontakt</Link>
+              <Link href="/kontakt" className="link-flow">Book gratis samtale</Link>
             </div>
           </div>
 

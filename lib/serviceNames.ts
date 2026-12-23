@@ -4,7 +4,7 @@ export const serviceNames = {
   '/tjenester/webflow': { no: 'Webflow', en: 'Webflow' },
   '/tjenester/seo': { no: 'SEO', en: 'SEO' },
   '/tjenester/markedsforing': { no: 'Markedsføring', en: 'Marketing' },
-  '/tjenester/app-utvikling': { no: 'App utvikling', en: 'App development' },
+  '/tjenester/app-utvikling': { no: 'Apputvikling', en: 'App development' },
   '/tjenester/foto-og-videografi': { no: 'Foto og video', en: 'Photo and video' },
   '/tjenester/sosiale-medier': { no: 'Sosiale medier', en: 'Social media' },
   '/tjenester/branding': { no: 'Branding', en: 'Branding' },

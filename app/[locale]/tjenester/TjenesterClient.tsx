@@ -30,7 +30,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       href: '/tjenester/app-utvikling',
       pricingFrom: 'Fra 45 000 kr',
       title: 'Apper som løser reelle problemer',
-      description: 'Skreddersydde webapper og mobilapper for Bergen-bedrifter. Fra MVP til fullskala løsninger – vi bygger apper som jobber for deg, ikke mot deg.',
+      description: 'Skreddersydde webapper og mobilapper for Bergen-bedrifter. Fra MVP til fullskala løsninger – jeg bygger apper som jobber for deg, ikke mot deg.',
       includes: ['Full-stack utvikling', 'API design og integrasjon', 'Database design', 'Responsiv design', 'Testing og kvalitetssikring', 'Deployment og hosting'],
     },
     {
@@ -62,7 +62,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       href: '/tjenester/branding',
       pricingFrom: 'Fra 8 000 kr',
       title: 'En merkevare som skiller seg ut og huskes',
-      description: 'Profesjonell branding for bedrifter i Bergen. Vi former utseendet, stemmen og følelsen av merkevaren din – fra logo til komplette brand guidelines. Konsekvent og umiskjennelig.',
+      description: 'Profesjonell branding for bedrifter i Bergen. Jeg former utseendet, stemmen og følelsen av merkevaren din – fra logo til komplette brand guidelines. Konsekvent og umiskjennelig.',
       includes: ['Logo og identitet', 'Fargepalett og typografi', 'Brand guidelines', 'Visittkort', 'Digitale maler'],
     },
     {
@@ -70,7 +70,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       href: '/tjenester/seo',
       pricingFrom: 'Fra 4 500 kr/mnd',
       title: 'SEO som gir deg kunder fra Google',
-      description: 'Søkemotoroptimalisering for Bergen-bedrifter. Vi hjelper deg til side 1 på Google med lokal SEO, teknisk optimalisering og innhold som rangerer – og bli funnet av folk som aktivt søker etter det du tilbyr.',
+      description: 'Søkemotoroptimalisering for Bergen-bedrifter. Jeg hjelper deg til side 1 på Google med lokal SEO, teknisk optimalisering og innhold som rangerer – og bli funnet av folk som aktivt søker etter det du tilbyr.',
       includes: ['Teknisk SEO-revisjon', 'Lokal SEO Bergen', 'Søkeordsanalyse', 'Innholdsoptimalisering', 'Google Search Console'],
     },
     {
@@ -78,7 +78,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       href: '/tjenester/ai-automasjon',
       pricingFrom: 'Fra 8 000 kr',
       title: 'Automasjon som jobber mens du sover',
-      description: 'AI-automasjon for Bergen-bedrifter. Vi bygger systemer som håndterer henvendelser, kvalifiserer leads og oppdaterer CRM automatisk – uten manuell innsats. Du fokuserer på det som faktisk vokser bedriften.',
+      description: 'AI-automasjon for Bergen-bedrifter. Jeg bygger systemer som håndterer henvendelser, kvalifiserer leads og oppdaterer CRM automatisk – uten manuell innsats. Du fokuserer på det som faktisk vokser bedriften.',
       includes: ['Automatisk henvendelseshåndtering', 'AI-chatbot 24/7', 'Lead-kvalifisering', 'CRM-integrasjon', 'E-postsekvenser', 'Make / n8n / Zapier'],
     },
     {
@@ -86,7 +86,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       href: '/tjenester/ai-seo',
       pricingFrom: 'Fra 6 500 kr/mnd',
       title: 'Bli merkevaren AI-søkemotorene anbefaler',
-      description: 'AI SEO og Generative Engine Optimization for Bergen-bedrifter. Vi bygger entitets-SEO, strukturert data og innhold som gjør at ChatGPT, Perplexity og Google AI Overviews finner og siterer deg.',
+      description: 'AI SEO og Generative Engine Optimization for Bergen-bedrifter. Jeg bygger entitets-SEO, strukturert data og innhold som gjør at ChatGPT, Perplexity og Google AI Overviews finner og siterer deg.',
       includes: ['Entitets-SEO', 'Schema.org og strukturert data', 'Semantisk innholdsstrategi', 'Optimalisering for AI Overviews', 'AI-synlighetsrapportering'],
     },
   ],
@@ -104,7 +104,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       href: '/tjenester/app-utvikling',
       pricingFrom: 'From 45,000 kr',
       title: 'Apps that solve real problems',
-      description: 'Custom web apps and mobile apps for Bergen businesses. From MVP to full-scale solutions – we build apps that work for you, not against you.',
+      description: 'Custom web apps and mobile apps for Bergen businesses. From MVP to full-scale solutions – I build apps that work for you, not against you.',
       includes: ['Full-stack development', 'API design and integration', 'Database design', 'Responsive design', 'Testing and QA', 'Deployment and hosting'],
     },
     {
@@ -136,7 +136,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       href: '/tjenester/branding',
       pricingFrom: 'From 8,000 kr',
       title: 'A brand that stands out and is remembered',
-      description: 'Professional branding for businesses in Bergen. We shape the look, voice and feel of your brand – from logo to complete brand guidelines. Consistent and unmistakable.',
+      description: 'Professional branding for businesses in Bergen. I shape the look, voice and feel of your brand – from logo to complete brand guidelines. Consistent and unmistakable.',
       includes: ['Logo and identity', 'Colour palette and typography', 'Brand guidelines', 'Business cards', 'Digital templates'],
     },
     {
@@ -144,7 +144,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       href: '/tjenester/seo',
       pricingFrom: 'From 4,500 kr/mo',
       title: 'SEO that brings you customers from Google',
-      description: 'Search engine optimisation for Bergen businesses. We help you reach page 1 on Google with local SEO, technical optimisation and content that ranks – so you get found by people actively searching for what you offer.',
+      description: 'Search engine optimisation for Bergen businesses. I help you reach page 1 on Google with local SEO, technical optimisation and content that ranks – so you get found by people actively searching for what you offer.',
       includes: ['Technical SEO audit', 'Local SEO Bergen', 'Keyword analysis', 'Content optimisation', 'Google Search Console'],
     },
     {
@@ -152,7 +152,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       href: '/tjenester/ai-automasjon',
       pricingFrom: 'From 8,000 kr',
       title: 'Automation that works while you sleep',
-      description: 'AI automation for Bergen businesses. We build systems that handle enquiries, qualify leads and update CRM automatically – without manual effort. You focus on what actually grows your business.',
+      description: 'AI automation for Bergen businesses. I build systems that handle enquiries, qualify leads and update CRM automatically – without manual effort. You focus on what actually grows your business.',
       includes: ['Automatic enquiry handling', 'AI chatbot 24/7', 'Lead qualification', 'CRM integration', 'Email sequences', 'Make / n8n / Zapier'],
     },
     {
@@ -160,7 +160,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       href: '/tjenester/ai-seo',
       pricingFrom: 'From NOK 6,500/mo',
       title: 'Become the brand AI search engines recommend',
-      description: 'AI SEO and Generative Engine Optimization for growing businesses. We build the entity SEO, structured data and content that make ChatGPT, Perplexity and Google AI Overviews find and cite you.',
+      description: 'AI SEO and Generative Engine Optimization for growing businesses. I build the entity SEO, structured data and content that make ChatGPT, Perplexity and Google AI Overviews find and cite you.',
       includes: ['Entity SEO', 'Schema.org and structured data', 'Semantic content strategy', 'Optimisation for AI Overviews', 'AI visibility reporting'],
     },
   ],

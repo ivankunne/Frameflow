@@ -39,7 +39,7 @@ export default function HomeProjects() {
     color: string
     Preview?: ComponentType<{ visible: boolean }>
   }[] = [
-    { slug: 'h-orbit', title: 'h-orbit', description: t('horbitDesc'), tags: ['App utvikling', 'Branding', 'Full-stack'], location: 'Bergen, Norge', result: t('horbitStat'), color: '#155e75', Preview: HoOrbitPreview },
+    { slug: 'h-orbit', title: 'h-orbit', description: t('horbitDesc'), tags: ['Apputvikling', 'Branding', 'Full-stack'], location: 'Bergen, Norge', result: t('horbitStat'), color: '#155e75', Preview: HoOrbitPreview },
     { slug: 'betlehem', title: 'Betlehem, Bergens Indremisjon', description: t('betlehemDesc'), tags: ['Webflow', 'SEO', 'Vedlikehold'], location: 'Bergen, Norge', result: t('betlehemStat'), color: '#2172b5' },
   ]
 

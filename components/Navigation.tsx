@@ -223,7 +223,7 @@ export default function Navigation() {
                   href="/kontakt"
                   className="text-sm font-semibold text-fg border border-border hover:border-accent hover:text-accent bg-white px-6 py-3.5 rounded-lg text-center shadow-card transition-all"
                 >
-                  {t('contact')}
+                  {t('bookCall')}
                 </Link>
                 <LangDropdown locale={locale} onSwitch={switchLocale} up />
               </motion.div>

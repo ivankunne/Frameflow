@@ -20,12 +20,12 @@ type Props = { params: Promise<{ locale: string }> }
 const metaByLocale = {
   no: {
     title: 'Frameflow – Markedsføringsbyrå og webbyrå i Bergen',
-    description: 'Frameflow er markedsføringsbyrå og webbyrå i Bergen. Vi lager nettside, design, foto & video og branding. Ingen oppstartsgebyr – svar innen 24 timer.',
+    description: 'Frameflow er markedsføringsbyrå og webbyrå i Bergen. Jeg lager nettside, design, foto & video og branding. Ingen oppstartsgebyr – svar innen 24 timer.',
     keywords: ['markedsføringsbyrå Bergen', 'webbyrå Bergen', 'webdesign Bergen', 'digital markedsføring Bergen', 'Frameflow Bergen'],
   },
   en: {
     title: 'Frameflow – Digital agency in Bergen, Norway',
-    description: 'Frameflow is a digital agency in Bergen. We build websites, branding, photo & video and social media. No setup fee — reply within 24 hours.',
+    description: 'Frameflow is a digital agency in Bergen. I build websites, branding, photo & video and social media. No setup fee — reply within 24 hours.',
     keywords: ['marketing agency Bergen', 'web agency Bergen Norway', 'web design Bergen', 'digital marketing Bergen', 'Frameflow'],
   },
 }

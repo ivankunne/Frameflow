@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/JsonLd'
 import ProjectPageTemplate from '@/components/ProjectPageTemplate'
 import { getProject, projects } from '@/lib/data'
-import { buildAlternates, buildBreadcrumbSchema, HOME_CRUMB, ogLocale } from '@/lib/seo'
+import { localizeProject } from '@/lib/projectsEn'
+import { buildAlternates, buildBreadcrumbSchema, HOME_CRUMB, ogLocale, schemaLanguage } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
@@ -48,8 +49,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const project = getProject(slug)
-  if (!project) notFound()
+  const source = getProject(slug)
+  if (!source) notFound()
+  const project = localizeProject(source, locale)
 
   const s = project.seo
   const creativeWorkSchema = s && {
@@ -71,12 +73,10 @@ export default async function ProjectPage({ params }: Props) {
     { name: project.title, nameEn: s?.titleEn ?? project.title, noPath: `/prosjekter/${slug}`, enPath: `/projects/${slug}` },
   ])
 
-  // Project body content (like blog posts) is deliberately NO-only, so — same as
-  // creativeWorkSchema above — this doesn't branch by locale or reference the /en path.
   const faqSchema = project.faqs && project.faqs.length > 0 && {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    inLanguage: 'nb-NO',
+    inLanguage: schemaLanguage(locale),
     mainEntity: project.faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.q,

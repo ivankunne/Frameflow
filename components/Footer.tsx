@@ -125,10 +125,10 @@ export default function Footer() {
             transition={{ duration: 0.5, delay: 0.22 }}
           >
             <p className="font-semibold text-white mb-5">{t('navTitle')}</p>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col md:gap-1.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-base text-white/70 hover:text-white transition-colors">
+                  <Link href={link.href} className="inline-flex min-h-[2.75rem] items-center text-base text-white/70 hover:text-white transition-colors md:min-h-[1.75rem]">
                     {link.label}
                   </Link>
                 </li>
@@ -143,10 +143,10 @@ export default function Footer() {
             transition={{ duration: 0.5, delay: 0.29 }}
           >
             <p className="font-semibold text-white mb-5">{t('servicesTitle')}</p>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col md:gap-1.5">
               {serviceLinks.map((href) => (
                 <li key={href}>
-                  <Link href={href} className="text-base text-white/70 hover:text-white transition-colors">
+                  <Link href={href} className="inline-flex min-h-[2.75rem] items-center text-base text-white/70 hover:text-white transition-colors md:min-h-[1.75rem]">
                     {serviceName(href, locale)}
                   </Link>
                 </li>
@@ -163,12 +163,12 @@ export default function Footer() {
             <p className="font-semibold text-white mb-5">{t('contactTitle')}</p>
             <ul className="flex flex-col gap-3" data-nosnippet>
               <li>
-                <a href={PHONE_HREF} className="text-base text-white/70 hover:text-white transition-colors">
+                <a href={PHONE_HREF} className="inline-flex min-h-[2.75rem] items-center text-base text-white/70 hover:text-white transition-colors md:min-h-[1.75rem]">
                   {PHONE}
                 </a>
               </li>
               <li>
-                <a href={EMAIL_HREF} className="text-base text-white/70 hover:text-white transition-colors">
+                <a href={EMAIL_HREF} className="inline-flex min-h-[2.75rem] items-center text-base text-white/70 hover:text-white transition-colors md:min-h-[1.75rem]">
                   {EMAIL}
                 </a>
               </li>
@@ -199,7 +199,7 @@ export default function Footer() {
               <p className="text-xs text-white/70">{t('orgNr')}</p>
             </div>
             <div className="flex items-center gap-4 flex-wrap">
-              <Link href="/personvern" className="text-xs text-white/70 hover:text-white transition-colors">{t('privacy')}</Link>
+              <Link href="/personvern" className="inline-flex min-h-[2.75rem] items-center text-xs text-white/70 hover:text-white transition-colors md:min-h-0">{t('privacy')}</Link>
               <span className="text-xs text-white/20">·</span>
               <p className="text-xs text-white/70">{t('location')}</p>
             </div>

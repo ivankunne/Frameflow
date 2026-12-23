@@ -32,7 +32,7 @@ export const webdesign: Record<'no' | 'en', ServiceContent> = {
   no: {
     meta: {
       title: 'Webdesign Bergen – nettside som konverterer | Frameflow',
-      description: 'Webdesign i Bergen: vi lager raske nettsider i Webflow og Next.js med SEO innebygd fra dag én – bygd for å konvertere. Fast pris, svar innen 24 timer.',
+      description: 'Webdesign i Bergen: jeg lager raske nettsider i Webflow og Next.js med SEO innebygd fra dag én – bygd for å konvertere. Fast pris, svar innen 24 timer.',
       ogTitle: 'Webdesign Bergen – nettside som konverterer | Frameflow',
       ogImageTitle: 'Webdesign i Bergen',
       ogImageLabel: 'Webdesign',
@@ -42,10 +42,10 @@ export const webdesign: Record<'no' | 'en', ServiceContent> = {
     label: 'Tjeneste',
     title: 'Webdesign i Bergen – nettsider som rangerer og konverterer',
     description: 'Frameflow er et webbyrå i Bergen som lager raske nettsider i Webflow og Next.js – med SEO innebygd fra dag én, fast pris og svar innen 24 timer.',
-    longDescription: 'En god nettside er mer enn pen design. Den skal laste raskt, rangere på Google, og guide besøkende mot handling. Hos Frameflow – et webbyrå i Bergen – lager vi nettsider i Webflow og Next.js med SEO, hastighet og konvertering innebygd fra dag én, ikke som ettertanke. Jobber du helst i et fleksibelt CMS du kan oppdatere selv, bygger vi i Webflow. Trenger du noe skreddersydd og lynraskt, bruker vi Next.js. Uansett får du en nettside som er bygd for å bli funnet i Bergen og gjøre besøkende til kunder.',
+    longDescription: 'En god nettside er mer enn pen design. Den skal laste raskt, rangere på Google, og guide besøkende mot handling. Hos Frameflow – et webbyrå i Bergen – lager jeg nettsider i Webflow og Next.js med SEO, hastighet og konvertering innebygd fra dag én, ikke som ettertanke. Jobber du helst i et fleksibelt CMS du kan oppdatere selv, bygger jeg i Webflow. Trenger du noe skreddersydd og lynraskt, bruker jeg Next.js. Uansett får du en nettside som er bygd for å bli funnet i Bergen og gjøre besøkende til kunder.',
     includes: [
       'Responsivt design optimalisert for mobil, nettbrett og desktop',
-      'Bygget i Webflow eller Next.js – vi anbefaler riktig verktøy for deg',
+      'Bygget i Webflow eller Next.js – jeg anbefaler riktig verktøy for deg',
       'SEO-grunnmur: metadata, strukturert data, sitemap',
       'Rask lastetid – Core Web Vitals i grønt',
       'CMS for enkel oppdatering uten utvikler',
@@ -54,10 +54,10 @@ export const webdesign: Record<'no' | 'en', ServiceContent> = {
       '30 dagers support etter lansering',
     ],
     process: [
-      { step: '01', title: 'Gratis samtale og behov', description: 'Vi kartlegger hva nettsiden skal oppnå, hvem kundene dine er og hva de søker etter på Google – og anbefaler Webflow eller Next.js.' },
-      { step: '02', title: 'Struktur og design', description: 'Du får et sidekart bygget rundt søkene kundene dine bruker, og designforslag tilpasset merkevaren din. Vi justerer underveis sammen med deg.' },
-      { step: '03', title: 'Utvikling og SEO-oppsett', description: 'Vi bygger mobil-først, setter opp metadata, strukturert data, sitemap og Search Console, og tester hastigheten før lansering.' },
-      { step: '04', title: 'Lansering og 30 dagers oppfølging', description: 'Vi lanserer, gir deg opplæring i CMS-et og følger opp i 30 dager, så alt fungerer og du vet hvordan du oppdaterer siden.' },
+      { step: '01', title: 'Gratis samtale og behov', description: 'Jeg kartlegger hva nettsiden skal oppnå, hvem kundene dine er og hva de søker etter på Google – og anbefaler Webflow eller Next.js.' },
+      { step: '02', title: 'Struktur og design', description: 'Du får et sidekart bygget rundt søkene kundene dine bruker, og designforslag tilpasset merkevaren din. Jeg justerer underveis sammen med deg.' },
+      { step: '03', title: 'Utvikling og SEO-oppsett', description: 'Jeg bygger mobil-først, setter opp metadata, strukturert data, sitemap og Search Console, og tester hastigheten før lansering.' },
+      { step: '04', title: 'Lansering og 30 dagers oppfølging', description: 'Jeg lanserer, gir deg opplæring i CMS-et og følger opp i 30 dager, så alt fungerer og du vet hvordan du oppdaterer siden.' },
     ],
     relatedServices: [
       { href: '/tjenester/webflow' },
@@ -68,19 +68,19 @@ export const webdesign: Record<'no' | 'en', ServiceContent> = {
     relatedBlogSlug: 'webdesign-bergen-nettside-som-konverterer',
     pricingFrom: '15 000 kr',
     faqs: [
-      { q: 'Hva koster en nettside i Bergen?', a: 'Nettsider fra Frameflow starter fra 15 000 kr eks. mva. Prisen avhenger av antall sider, funksjoner og designkompleksitet. Vi gir alltid et fast tilbud uten skjulte kostnader.' },
+      { q: 'Hva koster en nettside i Bergen?', a: 'Nettsider fra Frameflow starter fra 15 000 kr eks. mva. Prisen avhenger av antall sider, funksjoner og designkompleksitet. Jeg gir alltid et fast tilbud uten skjulte kostnader.' },
       { q: 'Hvor lang tid tar det å lage en nettside?', a: 'De fleste prosjekter tar 3–6 uker fra første samtale til lansering, avhengig av størrelse og innholdsleveranse fra deg.' },
-      { q: 'Er nettsiden SEO-optimalisert?', a: 'Ja, SEO er innebygd fra dag én. Vi setter opp metadata, strukturert data, sitemap og Google Search Console som standard – uten ekstra kostnad.' },
-      { q: 'Lager dere nettsider i Webflow?', a: 'Ja. Vi er et Webflow-byrå i Bergen og bygger gjerne nettsiden din i Webflow når du vil ha et fleksibelt CMS du enkelt oppdaterer selv. Trenger du noe mer skreddersydd, bygger vi i Next.js. Les mer på siden vår om Webflow-utvikling.' },
+      { q: 'Er nettsiden SEO-optimalisert?', a: 'Ja, SEO er innebygd fra dag én. Jeg setter opp metadata, strukturert data, sitemap og Google Search Console som standard – uten ekstra kostnad.' },
+      { q: 'Lager du nettsider i Webflow?', a: 'Ja. Frameflow er et Webflow-byrå i Bergen og bygger gjerne nettsiden din i Webflow når du vil ha et fleksibelt CMS du enkelt oppdaterer selv. Trenger du noe mer skreddersydd, bygger jeg i Next.js. Les mer på siden min om Webflow-utvikling.' },
       { q: 'Kan jeg oppdatere nettsiden selv?', a: 'Ja, alle nettsider leveres med et brukervennlig CMS slik at du kan endre tekst, bilder og innhold uten teknisk kunnskap.' },
-      { q: 'Hva trenger dere fra meg for å komme i gang?', a: 'Logo og eventuelle merkevareelementer, en kort beskrivelse av tjenestene dine og hvem kundene er, og bilder hvis du har dem. Mangler du noe, kan vi hjelpe med både branding og foto. Det viktigste er én beslutningstaker som kan gi raske tilbakemeldinger – det er det som oftest avgjør hvor fort prosjektet går.' },
+      { q: 'Hva trenger du fra meg for å komme i gang?', a: 'Logo og eventuelle merkevareelementer, en kort beskrivelse av tjenestene dine og hvem kundene er, og bilder hvis du har dem. Mangler du noe, kan jeg hjelpe med både branding og foto. Det viktigste er én beslutningstaker som kan gi raske tilbakemeldinger – det er det som oftest avgjør hvor fort prosjektet går.' },
       { q: 'Hva skiller Frameflow fra andre webbyråer i Bergen?', a: 'Du jobber alltid direkte med Ivan – personen som faktisk designer og bygger nettsiden. Ingen mellomledd og ingen juniorleveranser. Fast pris og fornøydgaranti på alle prosjekter.' },
     ],
   },
   en: {
     meta: {
       title: 'Web Design Bergen — websites that convert | Frameflow',
-      description: 'Web design in Bergen: we build fast websites in Webflow and Next.js with SEO baked in from day one — built to convert. Fixed price, reply within 24 hours.',
+      description: 'Web design in Bergen: I build fast websites in Webflow and Next.js with SEO baked in from day one — built to convert. Fixed price, reply within 24 hours.',
       ogTitle: 'Web Design Bergen — websites that convert | Frameflow',
       ogImageTitle: 'Web design in Bergen',
       ogImageLabel: 'Web design',
@@ -90,10 +90,10 @@ export const webdesign: Record<'no' | 'en', ServiceContent> = {
     label: 'Service',
     title: 'Web design in Bergen — websites that rank and convert',
     description: 'Frameflow is a web agency in Bergen building fast websites in Webflow and Next.js — with SEO built in from day one, a fixed price and a reply within 24 hours.',
-    longDescription: 'A great website is more than pretty design. It needs to load fast, rank on Google, and guide visitors towards action. At Frameflow we build websites in Webflow and Next.js with SEO, speed and conversion built in from day one — not as an afterthought. Prefer a flexible CMS you can update yourself? We build in Webflow. Need something fully custom and lightning fast? We use Next.js. Either way you get a site built to be found in Bergen and turn visitors into customers.',
+    longDescription: 'A great website is more than pretty design. It needs to load fast, rank on Google, and guide visitors towards action. At Frameflow I build websites in Webflow and Next.js with SEO, speed and conversion built in from day one — not as an afterthought. Prefer a flexible CMS you can update yourself? I build in Webflow. Need something fully custom and lightning fast? I use Next.js. Either way you get a site built to be found in Bergen and turn visitors into customers.',
     includes: [
       'Responsive design optimised for mobile, tablet and desktop',
-      'Built in Webflow or Next.js — we recommend the right tool for you',
+      'Built in Webflow or Next.js — I recommend the right tool for you',
       'SEO foundation: metadata, structured data, sitemap',
       'Fast load times — Core Web Vitals in the green',
       'CMS for easy updates without a developer',
@@ -102,10 +102,10 @@ export const webdesign: Record<'no' | 'en', ServiceContent> = {
       '30 days support after launch',
     ],
     process: [
-      { step: '01', title: 'Free call and needs', description: 'We map what the website needs to achieve, who your customers are and what they search for on Google — and recommend Webflow or Next.js.' },
-      { step: '02', title: 'Structure and design', description: 'You get a sitemap built around the searches your customers use, and design proposals tailored to your brand. We adjust along the way together with you.' },
-      { step: '03', title: 'Development and SEO setup', description: 'We build mobile-first, set up metadata, structured data, sitemap and Search Console, and test speed before launch.' },
-      { step: '04', title: 'Launch and 30 days of follow-up', description: 'We launch, train you in the CMS and follow up for 30 days, so everything works and you know how to update the site.' },
+      { step: '01', title: 'Free call and needs', description: 'I map what the website needs to achieve, who your customers are and what they search for on Google — and recommend Webflow or Next.js.' },
+      { step: '02', title: 'Structure and design', description: 'You get a sitemap built around the searches your customers use, and design proposals tailored to your brand. I adjust along the way together with you.' },
+      { step: '03', title: 'Development and SEO setup', description: 'I build mobile-first, set up metadata, structured data, sitemap and Search Console, and test speed before launch.' },
+      { step: '04', title: 'Launch and 30 days of follow-up', description: 'I launch, train you in the CMS and follow up for 30 days, so everything works and you know how to update the site.' },
     ],
     relatedServices: [
       { href: '/tjenester/webflow' },
@@ -116,12 +116,12 @@ export const webdesign: Record<'no' | 'en', ServiceContent> = {
     relatedBlogSlug: 'webdesign-bergen-nettside-som-konverterer',
     pricingFrom: 'NOK 15,000',
     faqs: [
-      { q: 'How much does a website cost?', a: 'Websites from Frameflow start from NOK 15,000 excl. VAT. The price depends on the number of pages, features and design complexity. We always give a fixed quote with no hidden costs.' },
+      { q: 'How much does a website cost?', a: 'Websites from Frameflow start from NOK 15,000 excl. VAT. The price depends on the number of pages, features and design complexity. I always give a fixed quote with no hidden costs.' },
       { q: 'How long does it take to build a website?', a: 'Most projects take 3–6 weeks from first call to launch, depending on size and your delivery of content.' },
-      { q: 'Is the website SEO-optimised?', a: 'Yes, SEO is built in from day one. We set up metadata, structured data, sitemap and Google Search Console as standard — at no extra cost.' },
-      { q: 'Do you build websites in Webflow?', a: 'Yes. We are a Webflow agency in Bergen and happily build your site in Webflow when you want a flexible CMS you can update yourself. Need something more custom? We build in Next.js. See our Webflow page for more.' },
+      { q: 'Is the website SEO-optimised?', a: 'Yes, SEO is built in from day one. I set up metadata, structured data, sitemap and Google Search Console as standard — at no extra cost.' },
+      { q: 'Do you build websites in Webflow?', a: 'Yes. Frameflow is a Webflow agency in Bergen and happily build your site in Webflow when you want a flexible CMS you can update yourself. Need something more custom? I build in Next.js. See my Webflow page for more.' },
       { q: 'Can I update the website myself?', a: 'Yes, all websites are delivered with a user-friendly CMS so you can change text, images and content without technical knowledge.' },
-      { q: 'What do you need from me to get started?', a: 'Your logo and any brand assets, a short description of your services and who your customers are, and photos if you have them. If something is missing, we can help with both branding and photography. Most important is one decision-maker who can give quick feedback — that is usually what decides how fast the project moves.' },
+      { q: 'What do you need from me to get started?', a: 'Your logo and any brand assets, a short description of your services and who your customers are, and photos if you have them. If something is missing, I can help with both branding and photography. Most important is one decision-maker who can give quick feedback — that is usually what decides how fast the project moves.' },
       { q: 'What makes Frameflow different from other web agencies?', a: 'You always work directly with Ivan — the person who actually does the work. No middlemen, no junior deliverables. Fixed price and a satisfaction guarantee on every project.' },
     ],
   },
@@ -131,7 +131,7 @@ export const webflow: Record<'no' | 'en', ServiceContent> = {
   no: {
     meta: {
       title: 'Webflow-byrå Bergen – design & utvikling | Frameflow',
-      description: 'Webflow-byrå i Bergen. Vi designer og bygger raske, SEO-optimaliserte Webflow-nettsider med et CMS du enkelt oppdaterer selv. Fast pris, svar innen 24 timer.',
+      description: 'Webflow-byrå i Bergen. Jeg designer og bygger raske, SEO-optimaliserte Webflow-nettsider med et CMS du enkelt oppdaterer selv. Fast pris, svar innen 24 timer.',
       ogTitle: 'Webflow-byrå Bergen – design & utvikling | Frameflow',
       ogImageTitle: 'Webflow-byrå i Bergen',
       ogImageLabel: 'Webflow',
@@ -140,8 +140,8 @@ export const webflow: Record<'no' | 'en', ServiceContent> = {
     },
     label: 'Tjeneste',
     title: 'Webflow-byrå i Bergen – nettsider du kan oppdatere selv',
-    description: 'Vil du ha en lynrask nettside i Webflow med et CMS du faktisk forstår? Vi er et Webflow-byrå i Bergen som designer, bygger og lanserer Webflow-nettsider med SEO innebygd.',
-    longDescription: 'Webflow gir deg det beste fra to verdener: profesjonell, skreddersydd design og et visuelt CMS du kan oppdatere selv uten utvikler. Som Webflow-byrå i Bergen tar vi prosjektet hele veien – fra design og oppbygging til CMS-struktur, SEO og lansering. Vi setter opp ren, semantisk kode, raske lastetider og en redigeringsopplevelse teamet ditt faktisk klarer å bruke. Skal nettsiden vokse med blogg, prosjekter eller produkter, bygger vi CMS-samlinger som gjør det enkelt å publisere nytt innhold uten å rote til designet.',
+    description: 'Vil du ha en lynrask nettside i Webflow med et CMS du faktisk forstår? Frameflow er et Webflow-byrå i Bergen som designer, bygger og lanserer Webflow-nettsider med SEO innebygd.',
+    longDescription: 'Webflow gir deg det beste fra to verdener: profesjonell, skreddersydd design og et visuelt CMS du kan oppdatere selv uten utvikler. Som Webflow-byrå i Bergen tar jeg prosjektet hele veien – fra design og oppbygging til CMS-struktur, SEO og lansering. Jeg setter opp ren, semantisk kode, raske lastetider og en redigeringsopplevelse teamet ditt faktisk klarer å bruke. Skal nettsiden vokse med blogg, prosjekter eller produkter, bygger jeg CMS-samlinger som gjør det enkelt å publisere nytt innhold uten å rote til designet.',
     includes: [
       'Skreddersydd Webflow-design tilpasset merkevaren din',
       'Webflow CMS satt opp for enkel redigering',
@@ -154,9 +154,9 @@ export const webflow: Record<'no' | 'en', ServiceContent> = {
       'Løpende vedlikehold og SEO-oppfølging for eksisterende Webflow-sider',
     ],
     process: [
-      { step: '01', title: 'Strategi og design', description: 'Vi kartlegger mål og målgruppe, og designer en nettside som matcher merkevaren din og guider besøkende mot handling.' },
-      { step: '02', title: 'Bygging i Webflow', description: 'Vi bygger designet i Webflow med ren struktur, CMS-samlinger og SEO på plass fra start.' },
-      { step: '03', title: 'Lansering og opplæring', description: 'Vi lanserer, kobler domene og analytics, og lærer deg å oppdatere innholdet selv. Du er aldri alene etter leveranse.' },
+      { step: '01', title: 'Strategi og design', description: 'Jeg kartlegger mål og målgruppe, og designer en nettside som matcher merkevaren din og guider besøkende mot handling.' },
+      { step: '02', title: 'Bygging i Webflow', description: 'Jeg bygger designet i Webflow med ren struktur, CMS-samlinger og SEO på plass fra start.' },
+      { step: '03', title: 'Lansering og opplæring', description: 'Jeg lanserer, kobler domene og analytics, og lærer deg å oppdatere innholdet selv. Du er aldri alene etter leveranse.' },
     ],
     relatedServices: [
       { href: '/tjenester/webdesign' },
@@ -168,17 +168,17 @@ export const webflow: Record<'no' | 'en', ServiceContent> = {
     pricingFrom: '15 000 kr',
     faqs: [
       { q: 'Hvorfor velge Webflow?', a: 'Webflow kombinerer skreddersydd design med et visuelt CMS du kan oppdatere selv. Du slipper plugins og oppdateringsmas som med WordPress, og får raskere, sikrere nettsider med ren kode – uten å være låst til en utvikler for hver lille endring.' },
-      { q: 'Kan jeg oppdatere Webflow-nettsiden selv?', a: 'Ja. Vi setter opp Webflow CMS og redigerer-modus slik at du enkelt kan endre tekst, bilder, blogginnlegg og produkter selv. Du får opplæring ved lansering, og kan alltid ta kontakt hvis du står fast.' },
-      { q: 'Kan dere migrere nettsiden min til Webflow?', a: 'Ja, vi migrerer gjerne fra WordPress, Squarespace eller andre plattformer. Vi flytter innhold, setter opp redirects så du ikke mister SEO-verdi, og bygger siden på nytt med bedre struktur og hastighet.' },
-      { q: 'Hva koster en Webflow-nettside i Bergen?', a: 'Webflow-prosjekter hos Frameflow starter fra 15 000 kr eks. mva. Prisen avhenger av antall sider, CMS-behov og designkompleksitet. Du får alltid fast pris før vi starter. Webflows egen lisens kommer i tillegg som en liten månedlig kostnad.' },
-      { q: 'Webflow eller WordPress – hva passer best?', a: 'Webflow passer best når du vil ha rask, sikker nettside med skreddersydd design og enkel redigering. WordPress kan passe ved svært spesifikke plugin-behov. Vi rådgir deg ærlig ut fra prosjektet ditt – ikke ut fra hva som er enklest for oss.' },
-      { q: 'Vedlikeholder dere eksisterende Webflow-nettsider?', a: 'Ja. Vi tar gjerne over løpende vedlikehold av Webflow-sider vi ikke har bygget selv – innholdsoppdateringer, tekniske endringer og SEO-oppfølging. Se hvordan vi gjør det for Betlehem, Bergens Indremisjon i våre prosjekter.' },
+      { q: 'Kan jeg oppdatere Webflow-nettsiden selv?', a: 'Ja. Jeg setter opp Webflow CMS og redigerer-modus slik at du enkelt kan endre tekst, bilder, blogginnlegg og produkter selv. Du får opplæring ved lansering, og kan alltid ta kontakt hvis du står fast.' },
+      { q: 'Kan du migrere nettsiden min til Webflow?', a: 'Ja, jeg migrerer gjerne fra WordPress, Squarespace eller andre plattformer. Jeg flytter innhold, setter opp redirects så du ikke mister SEO-verdi, og bygger siden på nytt med bedre struktur og hastighet.' },
+      { q: 'Hva koster en Webflow-nettside i Bergen?', a: 'Webflow-prosjekter hos Frameflow starter fra 15 000 kr eks. mva. Prisen avhenger av antall sider, CMS-behov og designkompleksitet. Du får alltid fast pris før jeg starter. Webflows egen lisens kommer i tillegg som en liten månedlig kostnad.' },
+      { q: 'Webflow eller WordPress – hva passer best?', a: 'Webflow passer best når du vil ha rask, sikker nettside med skreddersydd design og enkel redigering. WordPress kan passe ved svært spesifikke plugin-behov. Jeg rådgir deg ærlig ut fra prosjektet ditt – ikke ut fra hva som er enklest for meg.' },
+      { q: 'Vedlikeholder du eksisterende Webflow-nettsider?', a: 'Ja. Jeg tar gjerne over løpende vedlikehold av Webflow-sider jeg ikke har bygget selv – innholdsoppdateringer, tekniske endringer og SEO-oppfølging. Se hvordan jeg gjør det for Betlehem, Bergens Indremisjon i mine prosjekter.' },
     ],
   },
   en: {
     meta: {
       title: 'Webflow Agency Bergen — design & development | Frameflow',
-      description: 'Webflow agency in Bergen. We design and build fast, SEO-optimised Webflow websites with a CMS you can update yourself. Fixed price, reply within 24 hours.',
+      description: 'Webflow agency in Bergen. I design and build fast, SEO-optimised Webflow websites with a CMS you can update yourself. Fixed price, reply within 24 hours.',
       ogTitle: 'Webflow Agency Bergen — design & development | Frameflow',
       ogImageTitle: 'Webflow agency in Bergen',
       ogImageLabel: 'Webflow',
@@ -187,8 +187,8 @@ export const webflow: Record<'no' | 'en', ServiceContent> = {
     },
     label: 'Service',
     title: 'Webflow agency in Bergen — sites you can update yourself',
-    description: 'Want a lightning-fast Webflow site with a CMS you actually understand? We are a Webflow agency in Bergen that designs, builds and launches Webflow websites with SEO built in.',
-    longDescription: 'Webflow gives you the best of both worlds: professional, custom design and a visual CMS you can update yourself without a developer. As a Webflow agency in Bergen we take the project all the way — from design and build to CMS structure, SEO and launch. We set up clean, semantic code, fast load times and an editing experience your team can actually use. Need the site to grow with a blog, projects or products? We build CMS collections that make publishing easy without breaking the design.',
+    description: 'Want a lightning-fast Webflow site with a CMS you actually understand? Frameflow is a Webflow agency in Bergen that designs, builds and launches Webflow websites with SEO built in.',
+    longDescription: 'Webflow gives you the best of both worlds: professional, custom design and a visual CMS you can update yourself without a developer. As a Webflow agency in Bergen I take the project all the way — from design and build to CMS structure, SEO and launch. I set up clean, semantic code, fast load times and an editing experience your team can actually use. Need the site to grow with a blog, projects or products? I build CMS collections that make publishing easy without breaking the design.',
     includes: [
       'Custom Webflow design tailored to your brand',
       'Webflow CMS set up for easy editing',
@@ -201,9 +201,9 @@ export const webflow: Record<'no' | 'en', ServiceContent> = {
       'Ongoing maintenance and SEO follow-up for existing Webflow sites',
     ],
     process: [
-      { step: '01', title: 'Strategy and design', description: 'We map goals and audience, then design a site that matches your brand and guides visitors towards action.' },
-      { step: '02', title: 'Build in Webflow', description: 'We build the design in Webflow with clean structure, CMS collections and SEO in place from the start.' },
-      { step: '03', title: 'Launch and training', description: 'We launch, connect domain and analytics, and teach you to update content yourself. You are never alone after delivery.' },
+      { step: '01', title: 'Strategy and design', description: 'I map goals and audience, then design a site that matches your brand and guides visitors towards action.' },
+      { step: '02', title: 'Build in Webflow', description: 'I build the design in Webflow with clean structure, CMS collections and SEO in place from the start.' },
+      { step: '03', title: 'Launch and training', description: 'I launch, connect domain and analytics, and teach you to update content yourself. You are never alone after delivery.' },
     ],
     relatedServices: [
       { href: '/tjenester/webdesign' },
@@ -215,11 +215,11 @@ export const webflow: Record<'no' | 'en', ServiceContent> = {
     pricingFrom: 'NOK 15,000',
     faqs: [
       { q: 'Why choose Webflow?', a: 'Webflow combines custom design with a visual CMS you can update yourself. No plugins or constant updates like WordPress, and faster, more secure sites with clean code — without being tied to a developer for every small change.' },
-      { q: 'Can I update the Webflow site myself?', a: 'Yes. We set up Webflow CMS and editor mode so you can easily change text, images, blog posts and products yourself. You get training at launch and can always reach out if you get stuck.' },
-      { q: 'Can you migrate my site to Webflow?', a: 'Yes, we happily migrate from WordPress, Squarespace or other platforms. We move content, set up redirects so you do not lose SEO value, and rebuild the site with better structure and speed.' },
-      { q: 'How much does a Webflow website cost in Bergen?', a: 'Webflow projects at Frameflow start from NOK 15,000 excl. VAT. The price depends on the number of pages, CMS needs and design complexity. You always get a fixed price before we start. Webflow’s own licence is a small additional monthly cost.' },
-      { q: 'Webflow or WordPress — which is best?', a: 'Webflow is best when you want a fast, secure site with custom design and easy editing. WordPress can suit very specific plugin needs. We advise you honestly based on your project — not on what is easiest for us.' },
-      { q: 'Do you maintain existing Webflow websites?', a: "Yes. We're happy to take over ongoing maintenance of Webflow sites we didn't build ourselves — content updates, technical changes and SEO follow-up. See how we do this for Betlehem, Bergens Indremisjon in our projects." },
+      { q: 'Can I update the Webflow site myself?', a: 'Yes. I set up Webflow CMS and editor mode so you can easily change text, images, blog posts and products yourself. You get training at launch and can always reach out if you get stuck.' },
+      { q: 'Can you migrate my site to Webflow?', a: 'Yes, I happily migrate from WordPress, Squarespace or other platforms. I move content, set up redirects so you do not lose SEO value, and rebuild the site with better structure and speed.' },
+      { q: 'How much does a Webflow website cost in Bergen?', a: 'Webflow projects at Frameflow start from NOK 15,000 excl. VAT. The price depends on the number of pages, CMS needs and design complexity. You always get a fixed price before I start. Webflow’s own licence is a small additional monthly cost.' },
+      { q: 'Webflow or WordPress — which is best?', a: 'Webflow is best when you want a fast, secure site with custom design and easy editing. WordPress can suit very specific plugin needs. I advise you honestly based on your project — not on what is easiest for me.' },
+      { q: 'Do you maintain existing Webflow websites?', a: "Yes. I'm happy to take over ongoing maintenance of Webflow sites I didn't build myself — content updates, technical changes and SEO follow-up. See how I do this for Betlehem, Bergens Indremisjon in my projects." },
     ],
   },
 }
@@ -238,7 +238,7 @@ export const seo: Record<'no' | 'en', ServiceContent> = {
     label: 'Tjeneste',
     title: 'SEO-byrå i Bergen – søkemotoroptimalisering som gir kunder',
     description: 'Frameflow er et SEO-byrå i Bergen som hjelper lokale bedrifter å bli funnet på Google – med teknisk SEO, Google Business Profile og innhold som treffer det kundene dine faktisk søker etter.',
-    longDescription: 'Søkemotoroptimalisering er løpende arbeid, ikke en engangsjobb. Vi starter med en teknisk gjennomgang av nettstedet ditt, kartlegger hvilke søk kundene dine i Bergen bruker, og bygger deretter innhold og lokale signaler som gjør at Google forstår hva du tilbyr og hvor. For de fleste Bergen-bedrifter er lokal SEO den raskeste veien til flere henvendelser: en komplett Google Business Profile, konsistente kontaktopplysninger og sider som svarer på «[tjeneste] Bergen». Du får én fast kontaktperson, en månedlig rapport med faktiske rangeringer og trafikk, og ingen bindingstid.',
+    longDescription: 'Søkemotoroptimalisering er løpende arbeid, ikke en engangsjobb. Jeg starter med en teknisk gjennomgang av nettstedet ditt, kartlegger hvilke søk kundene dine i Bergen bruker, og bygger deretter innhold og lokale signaler som gjør at Google forstår hva du tilbyr og hvor. For de fleste Bergen-bedrifter er lokal SEO den raskeste veien til flere henvendelser: en komplett Google Business Profile, konsistente kontaktopplysninger og sider som svarer på «[tjeneste] Bergen». Du får én fast kontaktperson, en månedlig rapport med faktiske rangeringer og trafikk, og ingen bindingstid.',
     includes: [
       'Teknisk SEO-revisjon og feilretting',
       'Lokal SEO og Google Business Profile',
@@ -250,9 +250,9 @@ export const seo: Record<'no' | 'en', ServiceContent> = {
       'Månedlig rangeringsrapport',
     ],
     process: [
-      { step: '01', title: 'SEO-revisjon og analyse', description: 'Vi gjennomgår nettstedet ditt teknisk, kartlegger søkeordmuligheter i Bergen-markedet og analyserer hva konkurrentene gjør riktig.' },
-      { step: '02', title: 'Optimalisering og innhold', description: 'Vi retter tekniske feil, optimaliserer eksisterende sider og lager nytt innhold som treffer søkeintensjonene til dine fremtidige kunder.' },
-      { step: '03', title: 'Rapportering og forbedring', description: 'Hver måned får du en klar rapport over rangeringer, trafikk og resultater – og vi justerer strategien basert på hva dataene forteller oss.' },
+      { step: '01', title: 'SEO-revisjon og analyse', description: 'Jeg gjennomgår nettstedet ditt teknisk, kartlegger søkeordmuligheter i Bergen-markedet og analyserer hva konkurrentene gjør riktig.' },
+      { step: '02', title: 'Optimalisering og innhold', description: 'Jeg retter tekniske feil, optimaliserer eksisterende sider og lager nytt innhold som treffer søkeintensjonene til dine fremtidige kunder.' },
+      { step: '03', title: 'Rapportering og forbedring', description: 'Hver måned får du en klar rapport over rangeringer, trafikk og resultater – og jeg justerer strategien basert på hva dataene forteller meg.' },
     ],
     relatedServices: [
       { href: '/tjenester/webdesign' },
@@ -266,16 +266,16 @@ export const seo: Record<'no' | 'en', ServiceContent> = {
     pricingUnit: 'per måned, eks. mva · ingen bindingstid',
     pricingFactors: [
       { title: 'Konkurransen i bransjen', body: 'Å rangere som tannlege i Bergen krever mer arbeid enn i en nisje med få aktører. Jo hardere konkurranse, jo mer innhold og lenkearbeid trengs.' },
-      { title: 'Antall tjenester og søkeord', body: 'Én tjeneste i Bergen er en mindre jobb enn ti tjenester i hele Vestland. Vi prioriterer søkene som faktisk gir kunder.' },
-      { title: 'Utgangspunktet til nettsiden', body: 'En treg eller teknisk svak nettside må ryddes før innholdsarbeidet gir full effekt. Det avdekker vi i den første revisjonen.' },
+      { title: 'Antall tjenester og søkeord', body: 'Én tjeneste i Bergen er en mindre jobb enn ti tjenester i hele Vestland. Jeg prioriterer søkene som faktisk gir kunder.' },
+      { title: 'Utgangspunktet til nettsiden', body: 'En treg eller teknisk svak nettside må ryddes før innholdsarbeidet gir full effekt. Det avdekker jeg i den første revisjonen.' },
     ],
     faqs: [
-      { q: 'Hva koster SEO i Bergen?', a: 'SEO-tjenester fra Frameflow starter fra 4 500 kr/mnd eks. mva. Endelig pris avhenger av konkurransesituasjonen i din bransje, antall søkeord du vil rangere på og hva slags innholdsarbeid som kreves – vi ser på dette sammen i en gratis samtale og gir deg et fast månedlig tilbud uten skjulte kostnader før noe avtales.' },
+      { q: 'Hva koster SEO i Bergen?', a: 'SEO-tjenester fra Frameflow starter fra 4 500 kr/mnd eks. mva. Endelig pris avhenger av konkurransesituasjonen i din bransje, antall søkeord du vil rangere på og hva slags innholdsarbeid som kreves – vi ser på dette sammen i en gratis samtale, og du får et fast månedlig tilbud uten skjulte kostnader før noe avtales.' },
       { q: 'Hvor lang tid tar det å se resultater fra SEO?', a: 'De fleste Bergen-bedrifter ser målbare forbedringer i løpet av 3–6 måneder. Lokal SEO gir ofte raskere resultater enn nasjonal SEO fordi konkurransen er lavere. Tekniske forbedringer og Google Business Profile-oppsett kan gi synlige resultater innen noen uker.' },
-      { q: 'Hva er lokal SEO og trenger jeg det?', a: 'Lokal SEO handler om å rangere på Google når folk søker etter tjenester i Bergen og Vestland. Hvis du driver en lokal bedrift og ønsker kunder fra nærområdet, er lokal SEO langt mer effektivt enn generell SEO. Vi optimaliserer Google Business Profile, NAP-konsistens og lokale søkeord.' },
+      { q: 'Hva er lokal SEO og trenger jeg det?', a: 'Lokal SEO handler om å rangere på Google når folk søker etter tjenester i Bergen og Vestland. Hvis du driver en lokal bedrift og ønsker kunder fra nærområdet, er lokal SEO langt mer effektivt enn generell SEO. Jeg optimaliserer Google Business Profile, NAP-konsistens og lokale søkeord.' },
       { q: 'Er SEO fortsatt verdt det i 2026?', a: 'Ja – organisk søketrafikk er fortsatt den mest kostnadseffektive og varige kilden til nye kunder. Til forskjell fra annonsering stopper ikke trafikken den dagen du slutter å betale. Godt SEO-arbeid gir synlighet som varer i årevis.' },
       { q: 'Bør jeg ansette et SEO-byrå eller gjøre det selv?', a: 'Har du tid og vilje til å lære det tekniske, kan du komme langt selv med riktig Google Business Profile-oppsett og grunnleggende on-page SEO. Et byrå lønner seg når du vil ha kontinuerlig fremgang uten å bruke egne timer på det, eller når konkurransen i bransjen din krever mer avansert teknisk og innholdsmessig arbeid enn du har kapasitet til selv.' },
-      { q: 'Hvor lenge bør jeg binde meg til et SEO-byrå?', a: 'Hos Frameflow er det ingen bindingstid – du betaler måned for måned og kan avslutte når du vil. Vi anbefaler likevel å regne minst 3–6 måneder for å vurdere resultater reelt, siden SEO er langsiktig arbeid. Vær skeptisk til byråer som krever lange bindingstider uten å vise fremgang underveis.' },
+      { q: 'Hvor lenge bør jeg binde meg til et SEO-byrå?', a: 'Hos Frameflow er det ingen bindingstid – du betaler måned for måned og kan avslutte når du vil. Jeg anbefaler likevel å regne minst 3–6 måneder for å vurdere resultater reelt, siden SEO er langsiktig arbeid. Vær skeptisk til byråer som krever lange bindingstider uten å vise fremgang underveis.' },
     ],
   },
   en: {
@@ -291,7 +291,7 @@ export const seo: Record<'no' | 'en', ServiceContent> = {
     label: 'Service',
     title: 'SEO agency in Bergen – search engine optimisation that brings customers',
     description: 'Frameflow is an SEO agency in Bergen that helps local businesses get found on Google — with technical SEO, Google Business Profile and content that matches what your customers actually search for.',
-    longDescription: 'Search engine optimisation is ongoing work, not a one-off job. We start with a technical review of your site, map the searches your customers in Bergen use, and then build content and local signals that help Google understand what you offer and where. For most businesses in Bergen, local SEO is the fastest route to more enquiries: a complete Google Business Profile, consistent contact details and pages that answer "[service] Bergen". You get one fixed point of contact, a monthly report with actual rankings and traffic, and no lock-in.',
+    longDescription: 'Search engine optimisation is ongoing work, not a one-off job. I start with a technical review of your site, map the searches your customers in Bergen use, and then build content and local signals that help Google understand what you offer and where. For most businesses in Bergen, local SEO is the fastest route to more enquiries: a complete Google Business Profile, consistent contact details and pages that answer "[service] Bergen". You get one fixed point of contact, a monthly report with actual rankings and traffic, and no lock-in.',
     includes: [
       'Technical SEO audit and fixes',
       'Local SEO and Google Business Profile',
@@ -303,9 +303,9 @@ export const seo: Record<'no' | 'en', ServiceContent> = {
       'Monthly rankings report',
     ],
     process: [
-      { step: '01', title: 'SEO audit and analysis', description: 'We review your site technically, map keyword opportunities in the Bergen market and analyse what your competitors are doing right.' },
-      { step: '02', title: 'Optimisation and content', description: 'We fix technical issues, optimise existing pages and create new content that matches the search intent of your future customers.' },
-      { step: '03', title: 'Reporting and improvement', description: 'Each month you get a clear report on rankings, traffic and results — and we adjust the strategy based on what the data tells us.' },
+      { step: '01', title: 'SEO audit and analysis', description: 'I review your site technically, map keyword opportunities in the Bergen market and analyse what your competitors are doing right.' },
+      { step: '02', title: 'Optimisation and content', description: 'I fix technical issues, optimise existing pages and create new content that matches the search intent of your future customers.' },
+      { step: '03', title: 'Reporting and improvement', description: 'Each month you get a clear report on rankings, traffic and results — and I adjust the strategy based on what the data tells me.' },
     ],
     relatedServices: [
       { href: '/tjenester/webdesign' },
@@ -319,16 +319,16 @@ export const seo: Record<'no' | 'en', ServiceContent> = {
     pricingUnit: 'per month, excl. VAT · no lock-in',
     pricingFactors: [
       { title: 'Competition in your industry', body: 'Ranking as a dentist in Bergen takes more work than in a niche with few players. The tougher the competition, the more content and link work is needed.' },
-      { title: 'Number of services and keywords', body: 'One service in Bergen is a smaller job than ten services across Vestland. We prioritise the searches that actually bring customers.' },
-      { title: 'Your website’s starting point', body: 'A slow or technically weak site needs fixing before content work has full effect. We uncover this in the first audit.' },
+      { title: 'Number of services and keywords', body: 'One service in Bergen is a smaller job than ten services across Vestland. I prioritise the searches that actually bring customers.' },
+      { title: 'Your website’s starting point', body: 'A slow or technically weak site needs fixing before content work has full effect. I uncover this in the first audit.' },
     ],
     faqs: [
-      { q: 'How much does SEO cost?', a: 'SEO services from Frameflow start from NOK 4,500/mo excl. VAT. The final price depends on competition in your industry, the number of keywords you want to rank for and the amount of content work required — we work through this together in a free call and give you a fixed monthly quote with no hidden costs before anything is agreed.' },
+      { q: 'How much does SEO cost?', a: 'SEO services from Frameflow start from NOK 4,500/mo excl. VAT. The final price depends on competition in your industry, the number of keywords you want to rank for and the amount of content work required — I work through this together in a free call and give you a fixed monthly quote with no hidden costs before anything is agreed.' },
       { q: 'How long does it take to see results from SEO?', a: 'Most businesses see measurable improvements within 3–6 months. Local SEO often gives faster results than national SEO because competition is lower.' },
       { q: 'What is local SEO and do I need it?', a: 'Local SEO is about ranking on Google when people search for services near Bergen. If you run a local business and want customers from your area, local SEO is far more effective than generic SEO.' },
       { q: 'Is SEO still worth it in 2026?', a: 'Yes — organic search traffic is still the most cost-effective and lasting source of new customers. Unlike advertising, the traffic does not stop when you stop paying. Good SEO work gives visibility that lasts for years.' },
       { q: 'Should I hire an SEO agency or do it myself?', a: 'If you have the time and willingness to learn the technical side, you can get far on your own with a proper Google Business Profile setup and basic on-page SEO. An agency pays off when you want continuous progress without spending your own hours on it, or when competition in your industry demands more advanced technical and content work than you have capacity for.' },
-      { q: 'How long should I commit to an SEO agency?', a: 'At Frameflow there is no lock-in — you pay month to month and can stop whenever you want. We still recommend allowing at least 3–6 months to judge results fairly, since SEO is long-term work. Be wary of agencies that require long lock-in periods without showing progress along the way.' },
+      { q: 'How long should I commit to an SEO agency?', a: 'At Frameflow there is no lock-in — you pay month to month and can stop whenever you want. I still recommend allowing at least 3–6 months to judge results fairly, since SEO is long-term work. Be wary of agencies that require long lock-in periods without showing progress along the way.' },
     ],
   },
 }
@@ -336,18 +336,18 @@ export const seo: Record<'no' | 'en', ServiceContent> = {
 export const appUtvikling: Record<'no' | 'en', ServiceContent> = {
   no: {
     meta: {
-      title: 'App utvikling Bergen – Fra MVP til fullskala | Frameflow',
+      title: 'Apputvikling Bergen – Fra MVP til fullskala | Frameflow',
       description: 'Frameflow bygger skreddersydde apper for Bergen-bedrifter – fra MVP klar på 2–4 uker til fullskala løsninger. iOS, Android og web. Fra 45 000 kr.',
-      ogTitle: 'App utvikling i Bergen – Fra MVP til fullskala | Frameflow',
-      ogImageTitle: 'App utvikling i Bergen',
-      ogImageLabel: 'App utvikling',
-      ogAlt: 'App utvikling Bergen – Frameflow',
+      ogTitle: 'Apputvikling i Bergen – Fra MVP til fullskala | Frameflow',
+      ogImageTitle: 'Apputvikling i Bergen',
+      ogImageLabel: 'Apputvikling',
+      ogAlt: 'Apputvikling Bergen – Frameflow',
       canonical: 'https://www.frameflow.no/tjenester/app-utvikling',
     },
     label: 'Tjeneste',
     title: 'Apper som løser reelle problemer',
-    description: 'Fra idé til live-app. Vi bygger skreddersydde webapper og mobilapper som gjør jobben – raskere, smartere, og på måten som passer din bedrift.',
-    longDescription: 'En app er ikke en nettside. Det handler om å løse ett spesifikt problem så godt at folk bruker det daglig. Vi bygger apper i React, Next.js, React Native og Flutter – valget avhenger av hva som gir best resultat for deg. Fra MVP som du kan teste med kunder på dag 14, til fullskala løsninger som skalerer til tusenvis av brukere.',
+    description: 'Fra idé til live-app. Jeg bygger skreddersydde webapper og mobilapper som gjør jobben – raskere, smartere, og på måten som passer din bedrift.',
+    longDescription: 'En app er ikke en nettside. Det handler om å løse ett spesifikt problem så godt at folk bruker det daglig. Jeg bygger apper i React, Next.js, React Native og Flutter – valget avhenger av hva som gir best resultat for deg. Fra MVP som du kan teste med kunder på dag 14, til fullskala løsninger som skalerer til tusenvis av brukere.',
     includes: [
       'Full-stack utvikling (frontend, backend, database)',
       'API design og integrasjon med tredjepartstjenester',
@@ -359,10 +359,10 @@ export const appUtvikling: Record<'no' | 'en', ServiceContent> = {
       'Dokumentasjon og opplæring for teamet ditt',
     ],
     process: [
-      { step: '01', title: 'Discovery og planlegging', description: 'Vi starter med å forstå problemet du løser, hvem som bruker appen, og hva som er success. Vi lager wireframes og user flows sammen med deg.' },
-      { step: '02', title: 'MVP-utvikling', description: 'Vi bygger et minimum viable product raskt – nok til å teste med ekte brukere og validere idéen før vi investerer i full utbygging.' },
-      { step: '03', title: 'Full-scale lansering', description: 'Når appen er validert, skalerer vi den. Flere features, større brukerbaser, integrasjoner – vi legger grunnmuren for vekst.' },
-      { step: '04', title: 'Support og vedlikehold', description: 'Etter lansering tilbyr vi løpende support, bug-fixes og nye features basert på bruker-feedback.' },
+      { step: '01', title: 'Discovery og planlegging', description: 'Jeg starter med å forstå problemet du løser, hvem som bruker appen, og hva som er success. Jeg lager wireframes og user flows sammen med deg.' },
+      { step: '02', title: 'MVP-utvikling', description: 'Jeg bygger et minimum viable product raskt – nok til å teste med ekte brukere og validere idéen før du investerer i full utbygging.' },
+      { step: '03', title: 'Full-scale lansering', description: 'Når appen er validert, skalerer jeg den. Flere features, større brukerbaser, integrasjoner – jeg legger grunnmuren for vekst.' },
+      { step: '04', title: 'Support og vedlikehold', description: 'Etter lansering tilbyr jeg løpende support, bug-fixes og nye features basert på bruker-feedback.' },
     ],
     relatedServices: [
       { href: '/tjenester/branding' },
@@ -373,9 +373,9 @@ export const appUtvikling: Record<'no' | 'en', ServiceContent> = {
     pricingFrom: '45 000 kr',
     faqs: [
       { q: 'Hva koster det å lage en app?', a: 'Apputvikling fra Frameflow starter fra 45 000 kr for en MVP. Fullskala løsninger prises individuelt etter scope og kompleksitet.' },
-      { q: 'Lager dere apper til både iOS og Android?', a: 'Ja, vi bygger apper i React Native og Flutter som fungerer på både iOS og Android fra én kodebase – noe som sparer tid og kostnader.' },
-      { q: 'Hvor raskt kan vi ha en første versjon klar?', a: 'Vi leverer en testbar MVP på 2–4 uker slik at du kan validere ideen med ekte brukere raskt.' },
-      { q: 'Hva skjer etter lansering?', a: 'Vi tilbyr løpende support og videreutvikling etter lansering. Du er aldri alene med produktet ditt.' },
+      { q: 'Lager du apper til både iOS og Android?', a: 'Ja, jeg bygger apper i React Native og Flutter som fungerer på både iOS og Android fra én kodebase – noe som sparer tid og kostnader.' },
+      { q: 'Hvor raskt kan jeg ha en første versjon klar?', a: 'Jeg leverer en testbar MVP på 2–4 uker slik at du kan validere ideen med ekte brukere raskt.' },
+      { q: 'Hva skjer etter lansering?', a: 'Jeg tilbyr løpende support og videreutvikling etter lansering. Du er aldri alene med produktet ditt.' },
     ],
   },
   en: {
@@ -390,8 +390,8 @@ export const appUtvikling: Record<'no' | 'en', ServiceContent> = {
     },
     label: 'Service',
     title: 'Apps that solve real problems',
-    description: 'From idea to live app. We build custom web apps and mobile apps that get the job done — faster, smarter and the way that suits your business.',
-    longDescription: 'An app is not a website. It is about solving one specific problem so well that people use it every day. We build apps in React, Next.js, React Native and Flutter — the choice depends on what gives the best result for you. From an MVP you can test with customers on day 14, to full-scale solutions that scale to thousands of users.',
+    description: 'From idea to live app. I build custom web apps and mobile apps that get the job done — faster, smarter and the way that suits your business.',
+    longDescription: 'An app is not a website. It is about solving one specific problem so well that people use it every day. I build apps in React, Next.js, React Native and Flutter — the choice depends on what gives the best result for you. From an MVP you can test with customers on day 14, to full-scale solutions that scale to thousands of users.',
     includes: [
       'Full-stack development (frontend, backend, database)',
       'API design and integration with third-party services',
@@ -403,10 +403,10 @@ export const appUtvikling: Record<'no' | 'en', ServiceContent> = {
       'Documentation and training for your team',
     ],
     process: [
-      { step: '01', title: 'Discovery and planning', description: 'We start by understanding the problem you are solving, who uses the app and what success looks like. We create wireframes and user flows together with you.' },
-      { step: '02', title: 'MVP development', description: 'We build a minimum viable product quickly — enough to test with real users and validate the idea before investing in full development.' },
-      { step: '03', title: 'Full-scale launch', description: 'Once the app is validated we scale it. More features, larger user bases, integrations — we lay the foundation for growth.' },
-      { step: '04', title: 'Support and maintenance', description: 'After launch we offer ongoing support, bug fixes and new features based on user feedback.' },
+      { step: '01', title: 'Discovery and planning', description: 'I start by understanding the problem you are solving, who uses the app and what success looks like. I create wireframes and user flows together with you.' },
+      { step: '02', title: 'MVP development', description: 'I build a minimum viable product quickly — enough to test with real users and validate the idea before investing in full development.' },
+      { step: '03', title: 'Full-scale launch', description: 'Once the app is validated I scale it. More features, larger user bases, integrations — I lay the foundation for growth.' },
+      { step: '04', title: 'Support and maintenance', description: 'After launch I offer ongoing support, bug fixes and new features based on user feedback.' },
     ],
     relatedServices: [
       { href: '/tjenester/branding' },
@@ -417,9 +417,9 @@ export const appUtvikling: Record<'no' | 'en', ServiceContent> = {
     pricingFrom: 'NOK 45,000',
     faqs: [
       { q: 'How much does it cost to build an app?', a: 'App development from Frameflow starts from NOK 45,000 for an MVP. Full-scale solutions are priced individually based on scope and complexity.' },
-      { q: 'Do you build apps for both iOS and Android?', a: 'Yes, we build apps in React Native and Flutter that work on both iOS and Android from one codebase — saving time and costs.' },
-      { q: 'How quickly can we have a first version ready?', a: 'We deliver a testable MVP in 2–4 weeks so you can validate the idea with real users quickly.' },
-      { q: 'What happens after launch?', a: 'We offer ongoing support and further development after launch. You are never alone with your product.' },
+      { q: 'Do you build apps for both iOS and Android?', a: 'Yes, I build apps in React Native and Flutter that work on both iOS and Android from one codebase — saving time and costs.' },
+      { q: 'How quickly can I have a first version ready?', a: 'I deliver a testable MVP in 2–4 weeks so you can validate the idea with real users quickly.' },
+      { q: 'What happens after launch?', a: 'I offer ongoing support and further development after launch. You are never alone with your product.' },
     ],
   },
 }
@@ -437,8 +437,8 @@ export const fotoOgVideografi: Record<'no' | 'en', ServiceContent> = {
     },
     label: 'Tjeneste',
     title: 'Innhold som stopper scrollingen og selger',
-    description: 'Vi produserer foto og video som ser profesjonelt ut, føles naturlig og forteller din historie tydelig. Autentisk visuelt innhold som fungerer på tvers av alle kanaler.',
-    longDescription: 'I 2026 er over-editerte, perfekte bilder ut. Forbrukere ønsker autentisitet. Vi fotograferer og filmer bedriften din, produktene dine og menneskene bak – på en måte som er profesjonell men ekte. Innhold som faktisk bygger tillit og engasjement.',
+    description: 'Jeg produserer foto og video som ser profesjonelt ut, føles naturlig og forteller din historie tydelig. Autentisk visuelt innhold som fungerer på tvers av alle kanaler.',
+    longDescription: 'I 2026 er over-editerte, perfekte bilder ut. Forbrukere ønsker autentisitet. Jeg fotograferer og filmer bedriften din, produktene dine og menneskene bak – på en måte som er profesjonell men ekte. Innhold som faktisk bygger tillit og engasjement.',
     includes: [
       'Produkt- og bedriftsfotografering',
       'Video for sosiale medier, nettsider og annonser',
@@ -449,8 +449,8 @@ export const fotoOgVideografi: Record<'no' | 'en', ServiceContent> = {
       'Rettighetsfri bruk av alt materiale',
     ],
     process: [
-      { step: '01', title: 'Briefing', description: 'Vi diskuterer stil, formål og hva du ønsker å formidle. Vi planlegger location, rekvisitter og innholdstype.' },
-      { step: '02', title: 'Produksjon', description: 'Vi gjennomfører fotografering og filming. Naturlig, effektivt og alltid med fokus på det autentiske.' },
+      { step: '01', title: 'Briefing', description: 'Jeg diskuterer stil, formål og hva du ønsker å formidle. Jeg planlegger location, rekvisitter og innholdstype.' },
+      { step: '02', title: 'Produksjon', description: 'Jeg gjennomfører fotografering og filming. Naturlig, effektivt og alltid med fokus på det autentiske.' },
       { step: '03', title: 'Levering', description: 'Redigert og klart materiale leveres i avtalte formater, klart til bruk på alle kanaler.' },
     ],
     relatedServices: [
@@ -462,11 +462,11 @@ export const fotoOgVideografi: Record<'no' | 'en', ServiceContent> = {
     pricingFrom: '4 500 kr',
     faqs: [
       { q: 'Hva koster bedriftsfotografering i Bergen?', a: 'Bedriftsfotografering fra Frameflow starter fra 4 500 kr for en halvdags fotografering. Bedriftsfilm (60–90 sek) ligger på 12 000–30 000 kr, mens månedlig innholdsproduksjon for sosiale medier koster 3 000–8 000 kr/mnd. Prisen avhenger av antall timer, lokasjon og antall bilder som skal redigeres.' },
-      { q: 'Leverer dere innhold til sosiale medier?', a: 'Ja, vi produserer foto og video optimalisert for Instagram, TikTok, LinkedIn og andre plattformer – i riktig format og størrelse.' },
+      { q: 'Leverer du innhold til sosiale medier?', a: 'Ja, jeg produserer foto og video optimalisert for Instagram, TikTok, LinkedIn og andre plattformer – i riktig format og størrelse.' },
       { q: 'Hvor raskt leveres bildene etter fotografering?', a: 'Redigerte bilder og video leveres vanligvis innen 5–7 virkedager etter fotografering.' },
-      { q: 'Kan dere kombinere foto og sosiale medier?', a: 'Ja, vi tilbyr pakker som kombinerer innholdsproduksjon med administrasjon av sosiale medier for en sømløs løsning.' },
-      { q: 'Bør vi leie inn en fotograf eller ta bildene selv?', a: 'Mobilbilder kan fungere til raske oppdateringer, men profesjonelle bilder gir markant høyere engasjement og et mer troverdig førsteinntrykk – spesielt på nettsiden og i annonser der kvaliteten avgjør om folk stoler på deg. For de fleste bedrifter lønner en profesjonell fotografering seg raskt.' },
-      { q: 'Hvor ofte bør vi fornye bedriftsfotoene våre?', a: 'De fleste bedrifter bør fornye hovedbildene sine hvert 1–2 år, eller når teamet, lokalet eller produktutvalget endrer seg vesentlig. Innhold til sosiale medier bør fornyes løpende, gjerne månedlig.' },
+      { q: 'Kan du kombinere foto og sosiale medier?', a: 'Ja, jeg tilbyr pakker som kombinerer innholdsproduksjon med administrasjon av sosiale medier for en sømløs løsning.' },
+      { q: 'Bør jeg leie inn en fotograf eller ta bildene selv?', a: 'Mobilbilder kan fungere til raske oppdateringer, men profesjonelle bilder gir markant høyere engasjement og et mer troverdig førsteinntrykk – spesielt på nettsiden og i annonser der kvaliteten avgjør om folk stoler på deg. For de fleste bedrifter lønner en profesjonell fotografering seg raskt.' },
+      { q: 'Hvor ofte bør jeg fornye bedriftsfotoene mine?', a: 'De fleste bedrifter bør fornye hovedbildene sine hvert 1–2 år, eller når teamet, lokalet eller produktutvalget endrer seg vesentlig. Innhold til sosiale medier bør fornyes løpende, gjerne månedlig.' },
     ],
   },
   en: {
@@ -481,8 +481,8 @@ export const fotoOgVideografi: Record<'no' | 'en', ServiceContent> = {
     },
     label: 'Service',
     title: 'Content that stops the scroll and sells',
-    description: 'We produce photos and video that look professional, feel natural and tell your story clearly. Authentic visual content that works across all channels.',
-    longDescription: 'In 2026, over-edited, perfect images are out. Consumers want authenticity. We photograph and film your business, your products and the people behind it — in a way that is professional yet genuine. Content that actually builds trust and engagement.',
+    description: 'I produce photos and video that look professional, feel natural and tell your story clearly. Authentic visual content that works across all channels.',
+    longDescription: 'In 2026, over-edited, perfect images are out. Consumers want authenticity. I photograph and film your business, your products and the people behind it — in a way that is professional yet genuine. Content that actually builds trust and engagement.',
     includes: [
       'Product and business photography',
       'Video for social media, websites and adverts',
@@ -493,8 +493,8 @@ export const fotoOgVideografi: Record<'no' | 'en', ServiceContent> = {
       'Royalty-free use of all material',
     ],
     process: [
-      { step: '01', title: 'Briefing', description: 'We discuss style, purpose and what you want to communicate. We plan location, props and content type.' },
-      { step: '02', title: 'Production', description: 'We carry out the photography and filming. Natural, efficient and always focused on authenticity.' },
+      { step: '01', title: 'Briefing', description: 'I discuss style, purpose and what you want to communicate. I plan location, props and content type.' },
+      { step: '02', title: 'Production', description: 'I carry out the photography and filming. Natural, efficient and always focused on authenticity.' },
       { step: '03', title: 'Delivery', description: 'Edited and ready material is delivered in agreed formats, ready to use on all channels.' },
     ],
     relatedServices: [
@@ -506,11 +506,11 @@ export const fotoOgVideografi: Record<'no' | 'en', ServiceContent> = {
     pricingFrom: 'NOK 4,500',
     faqs: [
       { q: 'How much does business photography cost?', a: 'Business photography from Frameflow starts from NOK 4,500 for a half-day shoot. Business film (60–90 sec) runs NOK 12,000–30,000, while monthly social media content production costs NOK 3,000–8,000/mo. The price depends on the number of hours, location and number of images to be edited.' },
-      { q: 'Do you produce content for social media?', a: 'Yes, we produce photos and video optimised for Instagram, TikTok, LinkedIn and other platforms — in the right format and size.' },
+      { q: 'Do you produce content for social media?', a: 'Yes, I produce photos and video optimised for Instagram, TikTok, LinkedIn and other platforms — in the right format and size.' },
       { q: 'How quickly are the images delivered after the shoot?', a: 'Edited images and video are normally delivered within 5–7 working days after the shoot.' },
-      { q: 'Can you combine photo and social media?', a: 'Yes, we offer packages that combine content production with social media management for a seamless solution.' },
-      { q: 'Should we hire a photographer or take the photos ourselves?', a: 'Phone photos can work for quick updates, but professional photos deliver noticeably higher engagement and a more credible first impression — especially on your website and in ads where quality determines whether people trust you. For most businesses, professional photography pays for itself quickly.' },
-      { q: 'How often should we refresh our business photos?', a: 'Most businesses should refresh their main photos every 1–2 years, or when the team, premises or product range change significantly. Social media content should be refreshed continuously, ideally monthly.' },
+      { q: 'Can you combine photo and social media?', a: 'Yes, I offer packages that combine content production with social media management for a seamless solution.' },
+      { q: 'Should I hire a photographer or take the photos myself?', a: 'Phone photos can work for quick updates, but professional photos deliver noticeably higher engagement and a more credible first impression — especially on your website and in ads where quality determines whether people trust you. For most businesses, professional photography pays for itself quickly.' },
+      { q: 'How often should I refresh my business photos?', a: 'Most businesses should refresh their main photos every 1–2 years, or when the team, premises or product range change significantly. Social media content should be refreshed continuously, ideally monthly.' },
     ],
   },
 }
@@ -528,8 +528,8 @@ export const sosialeMedier: Record<'no' | 'en', ServiceContent> = {
     },
     label: 'Tjeneste',
     title: 'Sosiale medier som vokser, engasjerer og konverterer',
-    description: 'Vi håndterer alt fra innholdsproduksjon til strategi og kanalforvaltning – slik at sosiale medier profilen din alltid er fersk, autentisk og profesjonell.',
-    longDescription: 'Sosiale medier er ikke lenger valgfritt. Men uten en klar strategi kaster du bort tid og penger. Vi hjelper Bergen-bedrifter med å bygge en sterk tilstedeværelse som faktisk engasjerer og konverterer – med innhold som passer hver plattform.',
+    description: 'Jeg håndterer alt fra innholdsproduksjon til strategi og kanalforvaltning – slik at sosiale medier profilen din alltid er fersk, autentisk og profesjonell.',
+    longDescription: 'Sosiale medier er ikke lenger valgfritt. Men uten en klar strategi kaster du bort tid og penger. Jeg hjelper Bergen-bedrifter med å bygge en sterk tilstedeværelse som faktisk engasjerer og konverterer – med innhold som passer hver plattform.',
     includes: [
       'Innholdsstrategi og innholdskalender',
       'Foto og video-produksjon for sosiale medier',
@@ -540,9 +540,9 @@ export const sosialeMedier: Record<'no' | 'en', ServiceContent> = {
       'Betalt annonsering (Facebook/Instagram Ads)',
     ],
     process: [
-      { step: '01', title: 'Strategi', description: 'Vi analyserer målgruppen din, konkurrenter og nåværende tilstedeværelse. Vi definerer mål og plattformstrategi.' },
-      { step: '02', title: 'Innholdsproduksjon', description: 'Vi planlegger, produserer og publiserer innhold konsekvent. Du godkjenner alt på forhånd.' },
-      { step: '03', title: 'Vekst og optimalisering', description: 'Vi analyserer hva som fungerer og tilpasser strategien løpende for maksimal vekst.' },
+      { step: '01', title: 'Strategi', description: 'Jeg analyserer målgruppen din, konkurrenter og nåværende tilstedeværelse. Jeg definerer mål og plattformstrategi.' },
+      { step: '02', title: 'Innholdsproduksjon', description: 'Jeg planlegger, produserer og publiserer innhold konsekvent. Du godkjenner alt på forhånd.' },
+      { step: '03', title: 'Vekst og optimalisering', description: 'Jeg analyserer hva som fungerer og tilpasser strategien løpende for maksimal vekst.' },
     ],
     relatedServices: [
       { href: '/tjenester/foto-og-videografi' },
@@ -553,9 +553,9 @@ export const sosialeMedier: Record<'no' | 'en', ServiceContent> = {
     pricingFrom: '3 500 kr / mnd',
     faqs: [
       { q: 'Hva koster administrasjon av sosiale medier?', a: 'Sosiale medier-pakker fra Frameflow starter fra 3 500 kr per måned, avhengig av antall plattformer og innholdsmengde.' },
-      { q: 'Hvilke plattformer håndterer dere?', a: 'Vi håndterer Instagram, Facebook, TikTok og LinkedIn – tilpasset der målgruppen din befinner seg.' },
-      { q: 'Produserer dere også innhold og bilder?', a: 'Ja, vi tilbyr kombinerte pakker der vi produserer foto og video samt håndterer publisering og kanalforvaltning.' },
-      { q: 'Får vi se innholdet før det publiseres?', a: 'Ja, vi presenterer en innholdskalender for godkjenning hver måned slik at du alltid har full kontroll.' },
+      { q: 'Hvilke plattformer håndterer du?', a: 'Jeg håndterer Instagram, Facebook, TikTok og LinkedIn – tilpasset der målgruppen din befinner seg.' },
+      { q: 'Produserer du også innhold og bilder?', a: 'Ja, jeg tilbyr kombinerte pakker der jeg produserer foto og video samt håndterer publisering og kanalforvaltning.' },
+      { q: 'Får jeg se innholdet før det publiseres?', a: 'Ja, jeg presenterer en innholdskalender for godkjenning hver måned slik at du alltid har full kontroll.' },
     ],
   },
   en: {
@@ -570,8 +570,8 @@ export const sosialeMedier: Record<'no' | 'en', ServiceContent> = {
     },
     label: 'Service',
     title: 'Social media that grows, engages and converts',
-    description: 'We handle everything from content production to strategy and channel management — so your social media presence is always fresh, authentic and professional.',
-    longDescription: 'Social media is no longer optional. But without a clear strategy you are wasting time and money. We help businesses build a strong presence that actually engages and converts — with content that suits each platform.',
+    description: 'I handle everything from content production to strategy and channel management — so your social media presence is always fresh, authentic and professional.',
+    longDescription: 'Social media is no longer optional. But without a clear strategy you are wasting time and money. I help businesses build a strong presence that actually engages and converts — with content that suits each platform.',
     includes: [
       'Content strategy and content calendar',
       'Photo and video production for social media',
@@ -582,9 +582,9 @@ export const sosialeMedier: Record<'no' | 'en', ServiceContent> = {
       'Paid advertising (Facebook/Instagram Ads)',
     ],
     process: [
-      { step: '01', title: 'Strategy', description: 'We analyse your target audience, competitors and current presence. We define goals and platform strategy.' },
-      { step: '02', title: 'Content production', description: 'We plan, produce and publish content consistently. You approve everything in advance.' },
-      { step: '03', title: 'Growth and optimisation', description: 'We analyse what works and adapt the strategy continuously for maximum growth.' },
+      { step: '01', title: 'Strategy', description: 'I analyse your target audience, competitors and current presence. I define goals and platform strategy.' },
+      { step: '02', title: 'Content production', description: 'I plan, produce and publish content consistently. You approve everything in advance.' },
+      { step: '03', title: 'Growth and optimisation', description: 'I analyse what works and adapt the strategy continuously for maximum growth.' },
     ],
     relatedServices: [
       { href: '/tjenester/foto-og-videografi' },
@@ -595,9 +595,9 @@ export const sosialeMedier: Record<'no' | 'en', ServiceContent> = {
     pricingFrom: 'NOK 3,500/mo',
     faqs: [
       { q: 'How much does social media management cost?', a: 'Social media packages from Frameflow start from NOK 3,500 per month, depending on the number of platforms and amount of content.' },
-      { q: 'Which platforms do you manage?', a: 'We manage Instagram, Facebook, TikTok and LinkedIn — tailored to where your target audience is.' },
-      { q: 'Do you also produce content and photos?', a: 'Yes, we offer combined packages where we produce photo and video and handle publishing and channel management.' },
-      { q: 'Can we see the content before it is published?', a: 'Yes, we present a content calendar for approval each month so you always have full control.' },
+      { q: 'Which platforms do you manage?', a: 'I manage Instagram, Facebook, TikTok and LinkedIn — tailored to where your target audience is.' },
+      { q: 'Do you also produce content and photos?', a: 'Yes, I offer combined packages where I produce photo and video and handle publishing and channel management.' },
+      { q: 'Can I see the content before it is published?', a: 'Yes, I present a content calendar for approval each month so you always have full control.' },
     ],
   },
 }
@@ -615,8 +615,8 @@ export const branding: Record<'no' | 'en', ServiceContent> = {
     },
     label: 'Tjeneste',
     title: 'Grafisk design og logodesign som huskes',
-    description: 'Vi leverer grafisk design, logodesign og branding for Bergen-bedrifter – slik at alt føles konsekvent, gjennomtenkt og umiskjennelig deg.',
-    longDescription: 'En sterk merkevare er ikke bare en logo – det er summen av alt som gjør bedriften din til det den er: farger, fonter, tone, verdier og den opplevelsen kundene dine sitter igjen med.\n\nFor Bergen-bedrifter er dette viktigere enn mange tror. I et lokalt marked der kunder velger ut fra tillit og gjenkjennelse, er en inkonsistent eller svak merkevare direkte kostbar. Potensielle kunder scanner hjemmesiden din på sekunder – og om de ikke umiddelbart forstår hvem du er og hva du står for, er de borte.\n\nHos Frameflow starter vi alltid med å forstå bedriften din før vi begynner å designe. Hvem er målgruppen din? Hva er din konkurransefordel i Bergen-markedet? Hvilke verdier skal merkevaren kommunisere? Disse spørsmålene danner fundamentet for alt det visuelle som følger.\n\nDeretter bygger vi en komplett visuell identitet: logo med alle varianter, en fargepalett med eksakte verdier (HEX, RGB, CMYK), et typografisystem med komplementerende fonter, og et brand guidelines-dokument som gjør det enkelt for deg – og fremtidige samarbeidspartnere – å bruke identiteten korrekt.\n\nResultatet er en merkevare som holder seg konsistent på nettsiden din, i sosiale medier, i trykt materiell og i alle fremtidige kanaler. En merkevare Bergen-folk kjenner igjen, husker og velger – fremfor en konkurrent som ser mer generisk ut.',
+    description: 'Jeg leverer grafisk design, logodesign og branding for Bergen-bedrifter – slik at alt føles konsekvent, gjennomtenkt og umiskjennelig deg.',
+    longDescription: 'En sterk merkevare er ikke bare en logo – det er summen av alt som gjør bedriften din til det den er: farger, fonter, tone, verdier og den opplevelsen kundene dine sitter igjen med.\n\nFor Bergen-bedrifter er dette viktigere enn mange tror. I et lokalt marked der kunder velger ut fra tillit og gjenkjennelse, er en inkonsistent eller svak merkevare direkte kostbar. Potensielle kunder scanner hjemmesiden din på sekunder – og om de ikke umiddelbart forstår hvem du er og hva du står for, er de borte.\n\nHos Frameflow starter jeg alltid med å forstå bedriften din før jeg begynner å designe. Hvem er målgruppen din? Hva er din konkurransefordel i Bergen-markedet? Hvilke verdier skal merkevaren kommunisere? Disse spørsmålene danner fundamentet for alt det visuelle som følger.\n\nDeretter bygger jeg en komplett visuell identitet: logo med alle varianter, en fargepalett med eksakte verdier (HEX, RGB, CMYK), et typografisystem med komplementerende fonter, og et brand guidelines-dokument som gjør det enkelt for deg – og fremtidige samarbeidspartnere – å bruke identiteten korrekt.\n\nResultatet er en merkevare som holder seg konsistent på nettsiden din, i sosiale medier, i trykt materiell og i alle fremtidige kanaler. En merkevare Bergen-folk kjenner igjen, husker og velger – fremfor en konkurrent som ser mer generisk ut.',
     includes: [
       'Logo og logovariasjoner (farger, svart/hvit, mørk/lys)',
       'Fargepalett med HEX, RGB og CMYK-verdier',
@@ -627,8 +627,8 @@ export const branding: Record<'no' | 'en', ServiceContent> = {
       'Digitale maler for sosiale medier',
     ],
     process: [
-      { step: '01', title: 'Oppdagelse', description: 'Vi kartlegger hvem du er, hvem målgruppen er, og hva som skiller deg fra konkurrentene i Bergen-markedet.' },
-      { step: '02', title: 'Design', description: 'Vi utvikler konsepter og itererer til vi har en identitet som treffer. Du er involvert gjennom hele prosessen.' },
+      { step: '01', title: 'Oppdagelse', description: 'Jeg kartlegger hvem du er, hvem målgruppen er, og hva som skiller deg fra konkurrentene i Bergen-markedet.' },
+      { step: '02', title: 'Design', description: 'Jeg utvikler konsepter og itererer til jeg har en identitet som treffer. Du er involvert gjennom hele prosessen.' },
       { step: '03', title: 'Levering', description: 'Du mottar alle filer i alle nødvendige formater, pluss en brand guide som gjør det enkelt å bruke identiteten korrekt.' },
     ],
     relatedServices: [
@@ -639,14 +639,14 @@ export const branding: Record<'no' | 'en', ServiceContent> = {
     relatedBlogSlug: 'branding-bergen-bygg-merkevare-som-skiller-seg-ut',
     pricingFrom: '8 000 kr',
     faqs: [
-      { q: 'Hva er inkludert i en brandingpakke?', a: 'Alle brandingpakker inkluderer logo, fargepalett, typografi og brand guidelines. Vi leverer alle filer i vektorformat for bruk på nett og i trykk.' },
+      { q: 'Hva er inkludert i en brandingpakke?', a: 'Alle brandingpakker inkluderer logo, fargepalett, typografi og brand guidelines. Jeg leverer alle filer i vektorformat for bruk på nett og i trykk.' },
       { q: 'Hva koster branding og logo design i Bergen?', a: 'Brandingpakker fra Frameflow starter fra 8 000 kr eks. mva. Prisen avhenger av omfang og leveranser.' },
       { q: 'Hvor lang tid tar et brandingprosjekt?', a: 'Et komplett brandingprosjekt tar typisk 2–4 uker, inkludert konsept, presentasjon og revisjoner.' },
       { q: 'Kan jeg bruke merkevaren på tvers av alle medier?', a: 'Ja, du mottar alle filer i vektorformat (SVG, PDF, PNG) som fungerer i alle størrelser – fra visittkort til bannere.' },
-      { q: 'Hva er forskjellen på grafisk design og logodesign?', a: 'Logodesign handler om selve logosymbolet og logotypen – kjernen i merkevaren din. Grafisk design er bredere og inkluderer alt visuelt: fargepalett, typografi, maler, ikoner og trykksaker. Hos Frameflow leverer vi begge deler som en samlet brandingpakke.' },
+      { q: 'Hva er forskjellen på grafisk design og logodesign?', a: 'Logodesign handler om selve logosymbolet og logotypen – kjernen i merkevaren din. Grafisk design er bredere og inkluderer alt visuelt: fargepalett, typografi, maler, ikoner og trykksaker. Hos Frameflow leverer jeg begge deler som en samlet brandingpakke.' },
       { q: 'Trenger jeg profesjonell branding selv om jeg er en liten bedrift i Bergen?', a: 'Ja – nettopp fordi du er liten. En liten Bergen-bedrift konkurrerer mot aktører med større markedsbudsjetter. En sterk visuell identitet gjør deg mer profesjonell enn mange konkurrenter og bygger tillit fra første øyeblikk. Det er ofte den lille bedriften som mest trenger å se stor ut.' },
       { q: 'Hva er forskjellen mellom en Canva-logo og profesjonell logodesign?', a: 'En Canva-logo er rask, men bygget på en mal hundrevis av andre bedrifter bruker. Profesjonell logodesign er unikt laget for din bedrift, testert mot konkurrentene, og skalerbart til enhver størrelse uten kvalitetstap. Du eier alle rettigheter og mottar vektorfiler til alt fra visittkort til bilreklame.' },
-      { q: 'Hvordan samarbeider vi med Frameflow på et brandingprosjekt?', a: 'Vi starter med en discovery-samtale der vi kartlegger bedriften din, målgruppen og markedet. Deretter presenterer vi konseptalternativer for godkjenning. Du er involvert i alle steg – vi leverer ikke noe uten at du er fornøyd. Etter ferdigstillelse får du alle filer og en brand guide.' },
+      { q: 'Hvordan samarbeider jeg med Frameflow på et brandingprosjekt?', a: 'Jeg starter med en discovery-samtale der jeg kartlegger bedriften din, målgruppen og markedet. Deretter presenterer jeg konseptalternativer for godkjenning. Du er involvert i alle steg – jeg leverer ikke noe uten at du er fornøyd. Etter ferdigstillelse får du alle filer og en brand guide.' },
     ],
   },
   en: {
@@ -661,8 +661,8 @@ export const branding: Record<'no' | 'en', ServiceContent> = {
     },
     label: 'Service',
     title: 'Graphic design and logo design that is remembered',
-    description: 'We deliver graphic design, logo design and branding — so that everything feels consistent, considered and unmistakeably you.',
-    longDescription: 'A strong brand is not just a logo — it is the sum of everything that makes your business what it is. Colours, fonts, tone, values and experience. At Frameflow we deliver graphic design and logo design that stays consistent online, on social media and in print.',
+    description: 'I deliver graphic design, logo design and branding — so that everything feels consistent, considered and unmistakeably you.',
+    longDescription: 'A strong brand is not just a logo — it is the sum of everything that makes your business what it is. Colours, fonts, tone, values and experience. At Frameflow I deliver graphic design and logo design that stays consistent online, on social media and in print.',
     includes: [
       'Logo and logo variations (colour, black/white, dark/light)',
       'Colour palette with HEX, RGB and CMYK values',
@@ -673,8 +673,8 @@ export const branding: Record<'no' | 'en', ServiceContent> = {
       'Digital templates for social media',
     ],
     process: [
-      { step: '01', title: 'Discovery', description: 'We map who you are, who your audience is and what differentiates you from competitors.' },
-      { step: '02', title: 'Design', description: 'We develop concepts and iterate until we have an identity that hits the mark. You are involved throughout the process.' },
+      { step: '01', title: 'Discovery', description: 'I map who you are, who your audience is and what differentiates you from competitors.' },
+      { step: '02', title: 'Design', description: 'I develop concepts and iterate until I have an identity that hits the mark. You are involved throughout the process.' },
       { step: '03', title: 'Delivery', description: 'You receive all files in all required formats, plus a brand guide that makes it easy to use the identity correctly.' },
     ],
     relatedServices: [
@@ -685,14 +685,14 @@ export const branding: Record<'no' | 'en', ServiceContent> = {
     relatedBlogSlug: 'branding-bergen-bygg-merkevare-som-skiller-seg-ut',
     pricingFrom: 'NOK 8,000',
     faqs: [
-      { q: 'What is included in a branding package?', a: 'All branding packages include logo, colour palette, typography and brand guidelines. We deliver all files in vector format for use online and in print.' },
+      { q: 'What is included in a branding package?', a: 'All branding packages include logo, colour palette, typography and brand guidelines. I deliver all files in vector format for use online and in print.' },
       { q: 'How much does branding and logo design cost?', a: 'Branding packages from Frameflow start from NOK 8,000 excl. VAT. The price depends on scope and deliverables.' },
       { q: 'How long does a branding project take?', a: 'A complete branding project typically takes 2–4 weeks, including concept, presentation and revisions.' },
       { q: 'Can I use the brand across all media?', a: 'Yes, you receive all files in vector format (SVG, PDF, PNG) that work in all sizes — from business cards to banners.' },
-      { q: 'What is the difference between graphic design and logo design?', a: 'Logo design is about the logo symbol and logotype — the core of your brand. Graphic design is broader and includes everything visual: colour palette, typography, templates, icons and printed materials. At Frameflow we deliver both as a combined branding package.' },
+      { q: 'What is the difference between graphic design and logo design?', a: 'Logo design is about the logo symbol and logotype — the core of your brand. Graphic design is broader and includes everything visual: colour palette, typography, templates, icons and printed materials. At Frameflow I deliver both as a combined branding package.' },
       { q: 'Do I need professional branding even as a small business?', a: 'Yes — precisely because you are small. A small business competes against players with bigger marketing budgets. A strong visual identity makes you look more professional than many competitors and builds trust from the first moment. It is often the small business that needs to look big the most.' },
       { q: 'What is the difference between a Canva logo and professional logo design?', a: 'A Canva logo is quick, but built on a template hundreds of other businesses use. Professional logo design is uniquely made for your business, tested against competitors, and scalable to any size without loss of quality. You own all rights and receive vector files for everything from business cards to vehicle wraps.' },
-      { q: 'How do we collaborate with Frameflow on a branding project?', a: 'We start with a discovery conversation mapping your business, target audience and market. We then present concept options for approval. You are involved at every step — we never deliver anything without your sign-off. After completion you receive all files and a brand guide.' },
+      { q: 'How do I collaborate with Frameflow on a branding project?', a: 'I start with a discovery conversation mapping your business, target audience and market. I then present concept options for approval. You are involved at every step — I never deliver anything without your sign-off. After completion you receive all files and a brand guide.' },
     ],
   },
 }
@@ -711,7 +711,7 @@ export const markedsforing: Record<'no' | 'en', ServiceContent> = {
     label: 'Tjeneste',
     title: 'Markedsføringsbyrå Bergen – ett byrå, alle kanaler',
     description: 'Kort svar: Frameflow er markedsføringsbyrå i Bergen fra 4 500 kr/mnd for løpende SEO eller sosiale medier. Webdesign, SEO, sosiale medier og branding under ett tak – du snakker alltid direkte med Ivan.',
-    longDescription: 'Kort svar: et markedsføringsbyrå i Bergen hos Frameflow betyr én kontaktperson, fast pris og tjenester fra 4 500 kr/mnd (løpende) eller fra 15 000 kr for nettside. Digital markedsføring er ikke ett fag – det er mange disipliner som henger sammen. En god nettside uten SEO blir usynlig. En sterk merkevare uten konsistent innhold mister troverdighet.\n\nHos Frameflow leverer vi helhetlig digital markedsføring for Bergen- og Vestland-bedrifter – der kanalene jobber mot ett mål: flere kunder. Du snakker alltid direkte med Ivan, personen som faktisk designer, skriver og leverer.\n\nIngen bindingstid på løpende tjenester. Fast pris på prosjekter. Fornøyd garanti på alt vi leverer.',
+    longDescription: 'Kort svar: et markedsføringsbyrå i Bergen hos Frameflow betyr én kontaktperson, fast pris og tjenester fra 4 500 kr/mnd (løpende) eller fra 15 000 kr for nettside. Digital markedsføring er ikke ett fag – det er mange disipliner som henger sammen. En god nettside uten SEO blir usynlig. En sterk merkevare uten konsistent innhold mister troverdighet.\n\nHos Frameflow leverer jeg helhetlig digital markedsføring for Bergen- og Vestland-bedrifter – der kanalene jobber mot ett mål: flere kunder. Du snakker alltid direkte med Ivan, personen som faktisk designer, skriver og leverer.\n\nIngen bindingstid på løpende tjenester. Fast pris på prosjekter. Fornøydgaranti på alt jeg leverer.',
     includes: [
       'Webdesign og nettside-utvikling',
       'SEO og Google Business Profile',
@@ -723,9 +723,9 @@ export const markedsforing: Record<'no' | 'en', ServiceContent> = {
       'Månedlig rapportering og strategi',
     ],
     process: [
-      { step: '01', title: 'Strategisamtale', description: 'Vi starter med en gratis samtale der vi kartlegger din situasjon, mål og hvilke kanaler som gir best avkastning for din type bedrift i Bergen.' },
-      { step: '02', title: 'Plan og leveranse', description: 'Vi lager en prioritert plan og begynner å levere – én kanal om gangen, eller hele pakken. Du godkjenner alt underveis.' },
-      { step: '03', title: 'Rapportering og vekst', description: 'Hver måned gjennomgår vi resultater og justerer strategien. Vi fokuserer på det som faktisk driver kunder – ikke vanity metrics.' },
+      { step: '01', title: 'Strategisamtale', description: 'Jeg starter med en gratis samtale der jeg kartlegger din situasjon, mål og hvilke kanaler som gir best avkastning for din type bedrift i Bergen.' },
+      { step: '02', title: 'Plan og leveranse', description: 'Jeg lager en prioritert plan og begynner å levere – én kanal om gangen, eller hele pakken. Du godkjenner alt underveis.' },
+      { step: '03', title: 'Rapportering og vekst', description: 'Hver måned gjennomgår jeg resultater og justerer strategien. Jeg fokuserer på det som faktisk driver kunder – ikke vanity metrics.' },
     ],
     relatedServices: [
       { href: '/tjenester/seo' },
@@ -736,11 +736,11 @@ export const markedsforing: Record<'no' | 'en', ServiceContent> = {
     relatedBlogSlug: 'markedsforing-vestland-bergen',
     pricingFrom: '4 500 kr/mnd',
     faqs: [
-      { q: 'Hva koster digital markedsføring fra et byrå i Bergen?', a: 'Løpende markedsføring starter fra 4 500 kr/mnd for én tjeneste som SEO eller sosiale medier. Helhetspakker med webdesign, SEO og sosiale medier prises individuelt basert på omfang. Vi gir alltid fast pris – ingen overraskelser.' },
-      { q: 'Hva gjør Frameflow annerledes enn andre markedsføringsbyrå i Bergen?', a: 'Du snakker alltid direkte med Ivan – personen som faktisk gjør jobben. Ingen juniorer, ingen outsourcing. Vi kjenner Bergen-markedet godt, holder oss til fast pris og tilbyr fornøyd garanti.' },
-      { q: 'Trenger jeg alle tjenestene, eller kan jeg velge enkelttjenester?', a: 'Du velger akkurat det du trenger. Vi tilbyr alt fra enkeltleveranser som et nytt logo til helhetlig markedsføring med alle kanaler. De fleste starter med det som gir raskest avkastning og bygger ut derfra.' },
-      { q: 'Hvor lenge tar det å se resultater fra digital markedsføring?', a: 'Google Ads og betalt annonsering gir resultater fra dag én. SEO tar typisk 3–6 måneder for merkbar organisk vekst. Sosiale medier bygger engasjement over 2–3 måneder. Vi setter alltid realistiske forventninger fra start.' },
-      { q: 'Jobber dere bare med Bergen-bedrifter?', a: 'Vi har base i Bergen og leverer resultater for lokale bedrifter daglig. Men vi jobber gjerne med bedrifter andre steder i Norge og internasjonalt – som for h-orbit i Amsterdam.' },
+      { q: 'Hva koster digital markedsføring fra et byrå i Bergen?', a: 'Løpende markedsføring starter fra 4 500 kr/mnd for én tjeneste som SEO eller sosiale medier. Helhetspakker med webdesign, SEO og sosiale medier prises individuelt basert på omfang. Jeg gir alltid fast pris – ingen overraskelser.' },
+      { q: 'Hva gjør Frameflow annerledes enn andre markedsføringsbyrå i Bergen?', a: 'Du snakker alltid direkte med Ivan – personen som faktisk gjør jobben. Ingen juniorer, ingen outsourcing. Jeg kjenner Bergen-markedet godt, holder meg til fast pris og tilbyr fornøydgaranti.' },
+      { q: 'Trenger jeg alle tjenestene, eller kan jeg velge enkelttjenester?', a: 'Du velger akkurat det du trenger. Jeg tilbyr alt fra enkeltleveranser som et nytt logo til helhetlig markedsføring med alle kanaler. De fleste starter med det som gir raskest avkastning og bygger ut derfra.' },
+      { q: 'Hvor lenge tar det å se resultater fra digital markedsføring?', a: 'Google Ads og betalt annonsering gir resultater fra dag én. SEO tar typisk 3–6 måneder for merkbar organisk vekst. Sosiale medier bygger engasjement over 2–3 måneder. Jeg setter alltid realistiske forventninger fra start.' },
+      { q: 'Jobber du bare med Bergen-bedrifter?', a: 'Jeg har base i Bergen og leverer resultater for lokale bedrifter daglig. Men jeg jobber gjerne med bedrifter andre steder i Norge og internasjonalt – som for h-orbit i Amsterdam.' },
     ],
   },
   en: {
@@ -756,7 +756,7 @@ export const markedsforing: Record<'no' | 'en', ServiceContent> = {
     label: 'Service',
     title: 'Marketing agency Bergen – one agency, all channels',
     description: 'Short answer: Frameflow is a marketing agency in Bergen from NOK 4,500/mo for ongoing SEO or social media. Web design, SEO, social and branding under one roof — you always talk directly with Ivan.',
-    longDescription: 'Short answer: a marketing agency engagement with Frameflow in Bergen means one contact, fixed pricing, and services from NOK 4,500/mo (retainers) or from NOK 15,000 for a website. Digital marketing is not one discipline — it is many that work together. A great website without SEO becomes invisible. A strong brand without consistent content loses credibility.\n\nAt Frameflow we deliver holistic digital marketing for Bergen and Vestland businesses — channels working toward one goal: more customers. You always speak directly with Ivan, the person who designs, writes and delivers.\n\nNo lock-in on ongoing services. Fixed price on projects. Satisfaction guarantee on everything we deliver.',
+    longDescription: 'Short answer: a marketing agency engagement with Frameflow in Bergen means one contact, fixed pricing, and services from NOK 4,500/mo (retainers) or from NOK 15,000 for a website. Digital marketing is not one discipline — it is many that work together. A great website without SEO becomes invisible. A strong brand without consistent content loses credibility.\n\nAt Frameflow I deliver holistic digital marketing for Bergen and Vestland businesses — channels working toward one goal: more customers. You always speak directly with Ivan, the person who designs, writes and delivers.\n\nNo lock-in on ongoing services. Fixed price on projects. Satisfaction guarantee on everything I deliver.',
     includes: [
       'Web design and website development',
       'SEO and Google Business Profile',
@@ -768,9 +768,9 @@ export const markedsforing: Record<'no' | 'en', ServiceContent> = {
       'Monthly reporting and strategy',
     ],
     process: [
-      { step: '01', title: 'Strategy call', description: 'We start with a free call to map your situation, goals and which channels give the best return for your type of business in Bergen.' },
-      { step: '02', title: 'Plan and delivery', description: 'We create a prioritised plan and start delivering — one channel at a time, or the full package. You approve everything along the way.' },
-      { step: '03', title: 'Reporting and growth', description: 'Each month we review results and adjust the strategy. We focus on what actually drives customers — not vanity metrics.' },
+      { step: '01', title: 'Strategy call', description: 'I start with a free call to map your situation, goals and which channels give the best return for your type of business in Bergen.' },
+      { step: '02', title: 'Plan and delivery', description: 'I create a prioritised plan and start delivering — one channel at a time, or the full package. You approve everything along the way.' },
+      { step: '03', title: 'Reporting and growth', description: 'Each month I review results and adjust the strategy. I focus on what actually drives customers — not vanity metrics.' },
     ],
     relatedServices: [
       { href: '/tjenester/seo' },
@@ -781,11 +781,11 @@ export const markedsforing: Record<'no' | 'en', ServiceContent> = {
     relatedBlogSlug: 'markedsforing-vestland-bergen',
     pricingFrom: 'NOK 4,500/mo',
     faqs: [
-      { q: 'What does digital marketing from a Bergen agency cost?', a: 'Ongoing marketing starts from NOK 4,500/mo for one service such as SEO or social media. Full packages with web design, SEO and social media are priced individually based on scope. We always give a fixed price — no surprises.' },
-      { q: 'What makes Frameflow different from other marketing agencies in Bergen?', a: 'You always speak directly with Ivan — the person who actually does the work. No juniors, no outsourcing. We know the Bergen market well, stick to fixed prices and offer a satisfaction guarantee.' },
-      { q: 'Do I need all the services, or can I choose individual ones?', a: 'You choose exactly what you need. We offer everything from individual deliverables like a new logo to full digital marketing with all channels. Most clients start with what gives the fastest return and build from there.' },
-      { q: 'How long does it take to see results from digital marketing?', a: 'Google Ads and paid advertising deliver results from day one. SEO typically takes 3–6 months for noticeable organic growth. Social media builds engagement over 2–3 months. We set realistic expectations from the start.' },
-      { q: 'Do you only work with Bergen businesses?', a: 'We are based in Bergen and deliver results for local businesses daily. But we also work with businesses elsewhere in Norway and internationally — as with h-orbit in Amsterdam.' },
+      { q: 'What does digital marketing from a Bergen agency cost?', a: 'Ongoing marketing starts from NOK 4,500/mo for one service such as SEO or social media. Full packages with web design, SEO and social media are priced individually based on scope. I always give a fixed price — no surprises.' },
+      { q: 'What makes Frameflow different from other marketing agencies in Bergen?', a: 'You always speak directly with Ivan — the person who actually does the work. No juniors, no outsourcing. I know the Bergen market well, stick to fixed prices and offer a satisfaction guarantee.' },
+      { q: 'Do I need all the services, or can I choose individual ones?', a: 'You choose exactly what you need. I offer everything from individual deliverables like a new logo to full digital marketing with all channels. Most clients start with what gives the fastest return and build from there.' },
+      { q: 'How long does it take to see results from digital marketing?', a: 'Google Ads and paid advertising deliver results from day one. SEO typically takes 3–6 months for noticeable organic growth. Social media builds engagement over 2–3 months. I set realistic expectations from the start.' },
+      { q: 'Do you only work with Bergen businesses?', a: 'I am based in Bergen and deliver results for local businesses daily. But I also work with businesses elsewhere in Norway and internationally — as with h-orbit in Amsterdam.' },
     ],
   },
 }
@@ -793,18 +793,18 @@ export const markedsforing: Record<'no' | 'en', ServiceContent> = {
 export const aiAutomasjon: Record<'no' | 'en', ServiceContent> = {
   no: {
     meta: {
-      title: 'AI Automasjon Bergen – Automatiser tidstyvene | Frameflow',
+      title: 'AI-automasjon Bergen – Automatiser tidstyvene | Frameflow',
       description: 'AI-automasjon Bergen. Henvendelseshåndtering, AI-chatbot, lead-kvalifisering og CRM-integrasjon – frigjør timer ukentlig for Bergen-bedrifter. Fra 8 000 kr.',
-      ogTitle: 'AI Automasjon Bergen – Automatiser tidstyvene | Frameflow',
-      ogImageTitle: 'AI Automasjon Bergen',
-      ogImageLabel: 'AI Automasjon',
-      ogAlt: 'AI Automasjon Bergen – Frameflow',
+      ogTitle: 'AI-automasjon Bergen – Automatiser tidstyvene | Frameflow',
+      ogImageTitle: 'AI-automasjon Bergen',
+      ogImageLabel: 'AI-automasjon',
+      ogAlt: 'AI-automasjon Bergen – Frameflow',
       canonical: 'https://www.frameflow.no/tjenester/ai-automasjon',
     },
     label: 'Tjeneste',
     title: 'La AI håndtere det manuelle. Du fokuserer på vekst.',
-    description: 'Vi bygger smarte automasjoner for Bergen-bedrifter som håndterer henvendelser, kvalifiserer leads og følger opp kunder – automatisk, konsekvent, uten at du løfter en finger.',
-    longDescription: 'AI-automasjon handler ikke om å erstatte mennesker – det handler om å frigjøre dem. Hver uke bruker bedrifter som din timer på oppgaver som en smart automasjon kan gjøre på sekunder: svare på standardspørsmål, flytte data mellom systemer, sende påminnelser, logge leads i CRM. Vi kartlegger nøyaktig hvor du taper tid, og bygger robuste automatiseringer som fungerer i bakgrunnen – alltid på, alltid konsekvent, aldri syk.',
+    description: 'Jeg bygger smarte automasjoner for Bergen-bedrifter som håndterer henvendelser, kvalifiserer leads og følger opp kunder – automatisk, konsekvent, uten at du løfter en finger.',
+    longDescription: 'AI-automasjon handler ikke om å erstatte mennesker – det handler om å frigjøre dem. Hver uke bruker bedrifter som din timer på oppgaver som en smart automasjon kan gjøre på sekunder: svare på standardspørsmål, flytte data mellom systemer, sende påminnelser, logge leads i CRM. Jeg kartlegger nøyaktig hvor du taper tid, og bygger robuste automatiseringer som fungerer i bakgrunnen – alltid på, alltid konsekvent, aldri syk.',
     includes: [
       'Automatisk henvendelseshåndtering via e-post og nett',
       'AI-chatbot på nettsiden (24/7 svar til kunder)',
@@ -816,9 +816,9 @@ export const aiAutomasjon: Record<'no' | 'en', ServiceContent> = {
       'Månedlig gjennomgang og optimalisering',
     ],
     process: [
-      { step: '01', title: 'Kartlegging', description: 'Vi gjennomgår arbeidsflyten din steg for steg og identifiserer oppgavene som stjeler mest tid – og som er enklest å automatisere uten risiko.' },
-      { step: '02', title: 'Bygging og testing', description: 'Vi bygger automasjonen, kobler den mot dine eksisterende systemer og tester grundig mot reelle scenarioer. Ingenting lanseres før det er pålitelig.' },
-      { step: '03', title: 'Lansering og optimalisering', description: 'Etter lansering overvåker vi ytelsen, retter avvik og optimaliserer basert på ekte data. Du får full innsikt i hva som skjer og hva det sparer deg.' },
+      { step: '01', title: 'Kartlegging', description: 'Jeg gjennomgår arbeidsflyten din steg for steg og identifiserer oppgavene som stjeler mest tid – og som er enklest å automatisere uten risiko.' },
+      { step: '02', title: 'Bygging og testing', description: 'Jeg bygger automasjonen, kobler den mot dine eksisterende systemer og tester grundig mot reelle scenarioer. Ingenting lanseres før det er pålitelig.' },
+      { step: '03', title: 'Lansering og optimalisering', description: 'Etter lansering overvåker jeg ytelsen, retter avvik og optimaliserer basert på ekte data. Du får full innsikt i hva som skjer og hva det sparer deg.' },
     ],
     relatedServices: [
       { href: '/tjenester/webdesign' },
@@ -830,10 +830,10 @@ export const aiAutomasjon: Record<'no' | 'en', ServiceContent> = {
     pricingFrom: '8 000 kr',
     faqs: [
       { q: 'Hva kan AI-automasjon gjøre for bedriften min?', a: 'Den kan håndtere alle repetitive, regelbaserte oppgaver: svare på standardhenvendelser, sortere og videresende e-poster, logge leads i CRM, sende oppfølgings-e-poster, bekrefte bookinger og mye mer. En god tommelfingerregel: hvis du kan beskrive oppgaven som en serie trinn, kan den automatiseres.' },
-      { q: 'Hva koster AI-automasjon i Bergen?', a: 'Prisen avhenger av kompleksiteten. En enkel automasjon starter fra 8 000 kr eks. mva. Mer komplekse flyter med AI-behandling, chatbot og flere integrasjoner koster mer. Vi gir alltid et fast tilbud uten skjulte kostnader.' },
-      { q: 'Trenger bedriften min teknisk kompetanse for å bruke AI-automasjon?', a: 'Nei. Vi setter opp alt, dokumenterer systemet og opplærer deg. Du trenger ikke vite noe om kode eller teknologi – bare bruke resultatet og se at henvendelsene håndteres mens du er opptatt med andre ting.' },
-      { q: 'Hvilke systemer kan dere integrere mot?', a: 'De fleste. Vi jobber med HubSpot, Pipedrive, Notion, Slack, Google Workspace, Calendly, Stripe, WooCommerce og hundrevis av andre via Make, n8n og Zapier. Har du et system du bruker, spør oss – sannsynligheten er stor for at vi kan koble det til.' },
-      { q: 'Kan AI-automasjon erstatte personlig kundekontakt?', a: 'Nei – og det skal den ikke. Den håndterer det rutinepregede slik at du kan bruke mer tid på relasjonsbygging og komplekse kundesituasjoner. Alle systemer vi bygger har tydelig «human handoff» for henvendelser som krever personlig oppfølging.' },
+      { q: 'Hva koster AI-automasjon i Bergen?', a: 'Prisen avhenger av kompleksiteten. En enkel automasjon starter fra 8 000 kr eks. mva. Mer komplekse flyter med AI-behandling, chatbot og flere integrasjoner koster mer. Jeg gir alltid et fast tilbud uten skjulte kostnader.' },
+      { q: 'Trenger bedriften min teknisk kompetanse for å bruke AI-automasjon?', a: 'Nei. Jeg setter opp alt, dokumenterer systemet og opplærer deg. Du trenger ikke vite noe om kode eller teknologi – bare bruke resultatet og se at henvendelsene håndteres mens du er opptatt med andre ting.' },
+      { q: 'Hvilke systemer kan du integrere mot?', a: 'De fleste. Jeg jobber med HubSpot, Pipedrive, Notion, Slack, Google Workspace, Calendly, Stripe, WooCommerce og hundrevis av andre via Make, n8n og Zapier. Har du et system du bruker, spør meg – sannsynligheten er stor for at jeg kan koble det til.' },
+      { q: 'Kan AI-automasjon erstatte personlig kundekontakt?', a: 'Nei – og det skal den ikke. Den håndterer det rutinepregede slik at du kan bruke mer tid på relasjonsbygging og komplekse kundesituasjoner. Alle systemer jeg bygger har tydelig «human handoff» for henvendelser som krever personlig oppfølging.' },
     ],
   },
   en: {
@@ -848,8 +848,8 @@ export const aiAutomasjon: Record<'no' | 'en', ServiceContent> = {
     },
     label: 'Service',
     title: 'Let AI handle the manual work. You focus on growth.',
-    description: 'We build smart automations that handle enquiries, qualify leads and follow up customers — automatically, consistently, without you lifting a finger.',
-    longDescription: 'AI automation is not about replacing people — it is about freeing them. Every week businesses like yours spend hours on tasks a smart automation can do in seconds: answering standard questions, moving data between systems, sending reminders, logging leads in CRM. We map exactly where you are losing time and build robust automations that run in the background — always on, always consistent, never sick.',
+    description: 'I build smart automations that handle enquiries, qualify leads and follow up customers — automatically, consistently, without you lifting a finger.',
+    longDescription: 'AI automation is not about replacing people — it is about freeing them. Every week businesses like yours spend hours on tasks a smart automation can do in seconds: answering standard questions, moving data between systems, sending reminders, logging leads in CRM. I map exactly where you are losing time and build robust automations that run in the background — always on, always consistent, never sick.',
     includes: [
       'Automatic enquiry handling via email and web',
       'AI chatbot on the website (24/7 replies to customers)',
@@ -861,9 +861,9 @@ export const aiAutomasjon: Record<'no' | 'en', ServiceContent> = {
       'Monthly review and optimisation',
     ],
     process: [
-      { step: '01', title: 'Mapping', description: 'We go through your workflow step by step and identify the tasks that steal the most time — and that are easiest to automate without risk.' },
-      { step: '02', title: 'Build and test', description: 'We build the automation, connect it to your existing systems and test thoroughly against real scenarios. Nothing is launched until it is reliable.' },
-      { step: '03', title: 'Launch and optimise', description: 'After launch we monitor performance, fix deviations and optimise based on real data. You get full insight into what is happening and what it saves you.' },
+      { step: '01', title: 'Mapping', description: 'I go through your workflow step by step and identify the tasks that steal the most time — and that are easiest to automate without risk.' },
+      { step: '02', title: 'Build and test', description: 'I build the automation, connect it to your existing systems and test thoroughly against real scenarios. Nothing is launched until it is reliable.' },
+      { step: '03', title: 'Launch and optimise', description: 'After launch I monitor performance, fix deviations and optimise based on real data. You get full insight into what is happening and what it saves you.' },
     ],
     relatedServices: [
       { href: '/tjenester/webdesign' },
@@ -875,10 +875,10 @@ export const aiAutomasjon: Record<'no' | 'en', ServiceContent> = {
     pricingFrom: 'NOK 8,000',
     faqs: [
       { q: 'What can AI automation do for my business?', a: 'It can handle all repetitive, rule-based tasks: reply to standard enquiries, sort and forward emails, log leads in CRM, send follow-up emails, confirm bookings and much more. A good rule of thumb: if you can describe the task as a series of steps, it can be automated.' },
-      { q: 'How much does AI automation cost?', a: 'The price depends on complexity. A simple automation starts from NOK 8,000 excl. VAT. More complex flows with AI processing, chatbot and multiple integrations cost more. We always give a fixed quote with no hidden costs.' },
-      { q: 'Does my business need technical expertise to use AI automation?', a: 'No. We set everything up, document the system and train you. You do not need to know anything about code or technology — just use the result and see enquiries being handled while you focus on other things.' },
-      { q: 'Which systems can you integrate with?', a: 'Most of them. We work with HubSpot, Pipedrive, Notion, Slack, Google Workspace, Calendly, Stripe, WooCommerce and hundreds of others via Make, n8n and Zapier.' },
-      { q: 'Can AI automation replace personal customer contact?', a: 'No — and it should not. It handles the routine work so you can spend more time on relationship building and complex customer situations. All systems we build have a clear human handoff for enquiries that require personal follow-up.' },
+      { q: 'How much does AI automation cost?', a: 'The price depends on complexity. A simple automation starts from NOK 8,000 excl. VAT. More complex flows with AI processing, chatbot and multiple integrations cost more. I always give a fixed quote with no hidden costs.' },
+      { q: 'Does my business need technical expertise to use AI automation?', a: 'No. I set everything up, document the system and train you. You do not need to know anything about code or technology — just use the result and see enquiries being handled while you focus on other things.' },
+      { q: 'Which systems can you integrate with?', a: 'Most of them. I work with HubSpot, Pipedrive, Notion, Slack, Google Workspace, Calendly, Stripe, WooCommerce and hundreds of others via Make, n8n and Zapier.' },
+      { q: 'Can AI automation replace personal customer contact?', a: 'No — and it should not. It handles the routine work so you can spend more time on relationship building and complex customer situations. All systems I build have a clear human handoff for enquiries that require personal follow-up.' },
     ],
   },
 }

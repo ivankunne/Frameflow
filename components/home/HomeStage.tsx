@@ -6,10 +6,11 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { gsap, useGSAP, MOTION_OK } from './motion'
 import type { FlowScene } from './flowScene'
+import { landing } from './landing'
 
 /*
- * One continuous shot: the coil of frames unrolls, a frame opens into the first
- * project, and each project opens into the next. With reduced motion the same
+ * One continuous shot: the coil of frames unrolls, Bara's frame grows until it is
+ * the first project, and each project opens into the next. With reduced motion the same
  * markup is a plain stack of sections.
  */
 
@@ -56,6 +57,28 @@ const worlds: World[] = [
   },
 ]
 
+// Timeline: when the first project takes over, how far apart they are, and the hold at the end
+const FIRST = 1.25
+const STEP = 1.35
+const TOTAL = FIRST + (worlds.length - 1) * STEP + 1.8
+
+/** From the picture's own place on the page back to where the 3D stream shows it. */
+function handover(panel: HTMLElement, shot: HTMLElement) {
+  const { clientWidth: width, clientHeight: height } = panel
+  const card = landing(width, height)
+  // The panel opens from the same outline
+  panel.style.setProperty('--ix', `${(width - card.w) / 2 + 0.5}px`)
+  panel.style.setProperty('--iy', `${(height - card.h) / 2 + 0.5}px`)
+  panel.style.setProperty('--ir', `${card.radius}px`)
+  let left = shot.offsetWidth / 2
+  let top = shot.offsetHeight / 2
+  for (let el: HTMLElement | null = shot; el && el !== panel; el = el.offsetParent as HTMLElement | null) {
+    left += el.offsetLeft
+    top += el.offsetTop
+  }
+  return { x: width / 2 - left, y: height / 2 - top, scale: card.w / shot.offsetWidth }
+}
+
 export default function HomeStage() {
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -91,37 +114,51 @@ export default function HomeStage() {
     mm.add(MOTION_OK, () => {
       const q = gsap.utils.selector(root)
       const flow = { p: 0 }
+      const panels = q('[data-world]')
+      // Bara's frame: 1 = where the 3D stream shows it, 0 = its own place on the page
+      const frame = panels[0].querySelector<HTMLElement>('[data-shot]')!
+      const grow = { v: 1 }
+      let from = { x: 0, y: 0, scale: 1 }
+      const place = () => gsap.set(frame, { x: from.x * grow.v, y: from.y * grow.v, scale: 1 + (from.scale - 1) * grow.v })
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true },
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true, onRefresh: () => { from = handover(panels[0], frame); place() } },
         onUpdate: () => {
+          place()
           scene.current?.setProgress(flow.p)
-          scene.current?.setActive(tl.time() < 1.95)
+          scene.current?.setActive(tl.time() < FIRST + 0.9)
+          scene.current?.setHanded(tl.time() > FIRST + 0.04)
         },
       })
       const lines = q('[data-line]')
-      tl.to(flow, { p: 1, duration: 1.2, ease: 'power1.inOut' }, 0)
-        .to(lines[0], { xPercent: -110, duration: 0.95, ease: 'power2.in' }, 0)
-        .to(lines[1], { xPercent: 110, duration: 0.95, ease: 'power2.in' }, 0)
-        .to(lines[2], { xPercent: -110, duration: 0.95, ease: 'power2.in' }, 0)
+      tl.to(flow, { p: 1, duration: FIRST - 0.03 }, 0)
+        .to([lines[0], lines[2]], { '--x': -100, duration: 0.85, ease: 'power2.in' }, 0)
+        .to(lines[1], { '--x': 100, duration: 0.85, ease: 'power2.in' }, 0)
         .to(q('[data-hero-text]'), { autoAlpha: 0, duration: 0.45 }, 0.3)
 
-      const panels = q('[data-world]')
       panels.forEach((panel, i) => {
-        const at = 1.05 + i * 1.35
+        const at = FIRST + i * STEP
         const shots = panel.querySelectorAll<HTMLElement>('[data-shot]')
+        const first = i === 0
         // Opacity, not visibility: links in unopened projects must stay reachable by keyboard
-        tl.fromTo(panel, { opacity: 0 }, { opacity: 1, duration: 0.1 }, at)
-          .fromTo(panel, { '--o': 1 }, { '--o': 0, duration: 0.75, ease: 'power2.inOut' }, at)
+        tl.fromTo(panel, { opacity: 0 }, { opacity: 1, duration: first ? 0.04 : 0.1 }, at)
+          .fromTo(panel, { '--o': 1 }, { '--o': 0, duration: first ? 0.85 : 0.75, ease: first ? 'power1.out' : 'power2.inOut' }, at)
           .set(panel, { pointerEvents: 'auto' }, at + 0.4)
           .fromTo(panel.querySelector('[data-late]'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, at + 0.5)
-          .fromTo(panel.querySelector('[data-inner]'), { scale: 1.35 }, { scale: 1, duration: 0.9, ease: 'power2.out' }, at)
           .fromTo(panel.querySelectorAll('[data-rise]'), { yPercent: 110 }, { yPercent: 0, duration: 0.4, stagger: 0.07, ease: 'power3.out' }, at + 0.35)
-        shots.forEach((shot) => {
+        if (!first) tl.fromTo(panel.querySelector('[data-inner]'), { scale: 1.35 }, { scale: 1, duration: 0.9, ease: 'power2.out' }, at)
+        shots.forEach((shot, n) => {
           const depth = Number(shot.dataset.depth)
+          if (first && n === 0) {
+            // The frame itself: starts exactly where the 3D stream left it, then finds its place
+            tl.to(grow, { v: 0, duration: 0.85, ease: 'power1.out' }, at)
+              .fromTo(shot, { yPercent: 0, rotationY: 0 }, { yPercent: -7 * depth, rotationY: -5 * depth, duration: 1.45, ease: 'power1.out' }, at)
+            return
+          }
+          if (first) tl.fromTo(shot, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at + 0.3)
           tl.fromTo(shot,
             { yPercent: 46 * depth, rotationX: -22 * depth, rotationY: 16 * depth, z: 120 * depth },
-            { yPercent: -7 * depth, rotationX: 0, rotationY: -5 * depth, z: 0, duration: 1.35, ease: 'power2.out' }, at + 0.1)
+            { yPercent: -7 * depth, rotationX: 0, rotationY: -5 * depth, z: 0, duration: first ? 1.05 : 1.35, ease: 'power2.out' }, at + (first ? 0.4 : 0.1))
         })
         if (i > 0) tl.to(panels[i - 1].querySelector('[data-inner]'), { scale: 0.86, duration: 0.75, ease: 'power2.inOut' }, at)
       })
@@ -134,21 +171,20 @@ export default function HomeStage() {
   const showWorld = (i: number) => {
     const el = root.current
     if (!el || !window.matchMedia(MOTION_OK).matches) return
-    const total = 1.05 + (worlds.length - 1) * 1.35 + 1.45 + 0.35
-    const at = (1.05 + i * 1.35 + 1.1) / total
+    const at = (FIRST + i * STEP + 1.1) / TOTAL
     window.scrollTo({ top: el.offsetTop + at * (el.offsetHeight - window.innerHeight), behavior: 'instant' })
   }
 
   return (
-    <div ref={root} className="relative bg-ink motion-safe:h-[470svh]" data-nav="dark">
+    <div ref={root} className="relative bg-ink motion-safe:h-[480svh]" data-nav="dark">
       <div className="motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-hidden">
-        <section className="relative h-svh min-h-[34rem] overflow-hidden text-white">
+        <section className="relative h-svh min-h-[34rem] motion-safe:min-h-0 overflow-hidden text-white">
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 motion-reduce:hidden" />
           <div aria-hidden="true" data-hero-text className="absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-ink from-35% via-ink/75 via-70% to-transparent md:hidden" />
-          <div className="relative mx-auto flex h-full max-w-[100rem] flex-col justify-end px-6 pb-28 max-md:[@media(max-height:42rem)]:pb-7 md:justify-center md:px-10 md:pb-0 pointer-events-none">
+          <div className="hero-copy relative mx-auto flex h-full max-w-[100rem] flex-col justify-end px-6 pb-28 max-md:[@media(max-height:42rem)]:pb-7 md:justify-center md:px-10 md:pb-0 pointer-events-none">
             <h1 className="display-text text-fluid-hero !font-semibold !leading-[0.95] !tracking-[-0.045em]">
               {[t('h1Line1'), t('h1Line2'), t('h1Line3')].map((line, i) => (
-                <span key={line} data-line className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+                <span key={line} data-line className="block [transform:translateX(calc(var(--x,0)*1vw))] overflow-hidden pb-[0.14em] -mb-[0.14em]">
                   <span className="line-in block" style={{ animationDelay: `${i * 90}ms` }}>{line}</span>
                 </span>
               ))}
@@ -179,7 +215,7 @@ export default function HomeStage() {
             data-world-nav={world.nav}
             className={`${world.tone} frame-open relative overflow-hidden motion-safe:absolute motion-safe:inset-0 motion-safe:pointer-events-none motion-safe:opacity-0`}
           >
-            <div data-inner className="mx-auto grid h-full max-w-[100rem] gap-8 px-6 pt-24 pb-24 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
+            <div data-inner className="world-grid mx-auto grid h-full max-w-[100rem] gap-8 px-6 pt-24 pb-24 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
               <div>
                 <div className="overflow-hidden pb-2"><h3 data-rise className="display-text text-fluid-world !font-semibold !leading-[0.95]">{world.name}</h3></div>
                 <div className="overflow-hidden"><p data-rise className="mt-2 md:mt-4 text-lg md:text-xl font-semibold">{v2(`work.${world.key}Kind`)}</p></div>

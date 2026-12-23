@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: m.description,
     keywords: lang === 'en'
       ? ['app development Bergen', 'mobile app Norway', 'web app development Bergen', 'MVP development', 'Frameflow']
-      : ['app utvikling Bergen', 'mobilapp utvikling Norge', 'webapp Bergen', 'MVP utvikling', 'Frameflow'],
+      : ['apputvikling Bergen', 'mobilapputvikling Norge', 'webapp Bergen', 'MVP utvikling', 'Frameflow'],
     alternates: buildAlternates('/tjenester/app-utvikling', '/services/app-development', locale),
     openGraph: {
       type: 'website',
@@ -41,7 +41,7 @@ export default async function AppUtviklingPage({ params }: Props) {
   const breadcrumbSchema = buildBreadcrumbSchema(locale, [
     HOME_CRUMB,
     SERVICES_CRUMB,
-    { name: 'App utvikling', nameEn: 'App development', noPath: '/tjenester/app-utvikling', enPath: '/services/app-development' },
+    { name: 'Apputvikling', nameEn: 'App development', noPath: '/tjenester/app-utvikling', enPath: '/services/app-development' },
   ])
 
   const serviceSchema = {

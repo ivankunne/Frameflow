@@ -3,11 +3,11 @@ import { PageHero, primaryButton, Section } from '@/components/ui/kit'
 
 const QUICK_LINKS = [
   { href: '/tjenester',  label: 'Tjenester',     desc: 'Webdesign, branding & mer' },
-  { href: '/prosjekter', label: 'Prosjekter',    desc: 'Se hva vi har laget' },
+  { href: '/prosjekter', label: 'Prosjekter',    desc: 'Se hva jeg har laget' },
   { href: '/blogg',      label: 'Blogg',          desc: 'Tips, innsikt og tanker' },
-  { href: '/om-oss',     label: 'Om oss',         desc: 'Hvem er Frameflow?' },
+  { href: '/om-oss',     label: 'Om meg',         desc: 'Hvem er Frameflow?' },
   { href: '/tilbud',     label: 'Be om tilbud',   desc: 'Gratis og uforpliktende' },
-  { href: '/kontakt',    label: 'Kontakt',        desc: 'Vi svarer innen 24 timer' },
+  { href: '/kontakt',    label: 'Kontakt',        desc: 'Jeg svarer innen 24 timer' },
 ] as const
 
 export default function NotFound() {

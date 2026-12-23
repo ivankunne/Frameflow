@@ -21,7 +21,7 @@ export default function BlogError({
       </span>
       <h1 className="display-text text-4xl lg:text-5xl text-fg mb-4">Artikkelen er ikke tilgjengelig.</h1>
       <p className="text-fg-muted max-w-md mb-10 leading-relaxed">
-        Det oppstod en feil ved lasting av artikkelen. Prøv igjen, eller se alle innleggene våre.
+        Det oppstod en feil ved lasting av artikkelen. Prøv igjen, eller se alle innleggene mine.
       </p>
       <div className="flex gap-3">
         <button

@@ -46,8 +46,8 @@ export async function generateMetadata({
       ? 'Frameflow – Markedsføringsbyrå i Bergen'
       : 'Frameflow – Marketing Agency in Bergen',
     description: isNo
-      ? 'Frameflow er et markedsføringsbyrå i Bergen. Vi leverer webdesign, foto og video, sosiale medier og branding som gir målbare resultater for bedrifter i Bergen og Vestland.'
-      : 'Frameflow is a marketing agency in Bergen. We deliver web design, photo and video, social media and branding that drives measurable results for businesses in Bergen and Western Norway.',
+      ? 'Frameflow er et markedsføringsbyrå i Bergen. Jeg leverer webdesign, foto og video, sosiale medier og branding som gir målbare resultater for bedrifter i Bergen og Vestland.'
+      : 'Frameflow is a marketing agency in Bergen. I deliver web design, photo and video, social media and branding that drives measurable results for businesses in Bergen and Western Norway.',
     keywords: isNo
       ? ['markedsføringsbyrå Bergen', 'webbyrå Bergen', 'webdesign Bergen', 'grafisk design Bergen', 'digital markedsføring Bergen', 'Frameflow']
       : ['marketing agency Bergen', 'web agency Bergen', 'web design Bergen', 'branding Bergen', 'digital marketing Bergen', 'Frameflow'],

@@ -63,7 +63,7 @@ export const blogPosts: BlogPost[] = [
     content: `
 Kort svar: **ja, du kan lage en helt brukbar nettside med AI.** Trenger du en enkel side som viser hvem du er, hva du gjør og hvordan folk når deg, kan det være nok. Skal nettsiden skaffe deg kunder i konkurranse med andre, er det arbeidet AI ikke gjør for deg som avgjør.
 
-Vi er et [webbyrå i Bergen](/tjenester/webdesign), så vi har en åpenbar interesse i svaret. Derfor begynner vi med når du ikke trenger oss.
+Frameflow er et [webbyrå i Bergen](/tjenester/webdesign), så jeg har en åpenbar interesse i svaret. Derfor begynner jeg med når du ikke trenger meg.
 
 ## Når holder det å lage nettsiden selv med AI?
 
@@ -119,13 +119,13 @@ Det du betaler et byrå for, er ikke å få en side på nett. Det klarer du selv
 
 Regn også med din egen tid. Kveldene du bruker på skjemaer, bildestørrelser og informasjonskapsler, er kvelder du ikke bruker på kundene dine. For mange bedrifter er det den dyreste delen av å gjøre det selv.
 
-Hos Frameflow starter en nettside fra 15 000 kr, med fast pris før vi begynner. Hva du får på ulike prisnivåer, står i [prisoversikten for nettsider i Bergen](/blogg/nettside-pris-bergen). Vil du sammenligne flere, har vi skrevet om [hvordan du velger riktig webbyrå](/blogg/webbyraa-bergen-guide).
+Hos Frameflow starter en nettside fra 15 000 kr, med fast pris før jeg begynner. Hva du får på ulike prisnivåer, står i [prisoversikten for nettsider i Bergen](/blogg/nettside-pris-bergen). Vil du sammenligne flere, har jeg skrevet om [hvordan du velger riktig webbyrå](/blogg/webbyraa-bergen-guide).
 
 ## Har du allerede laget et utkast?
 
 Da er det ikke bortkastet. Et utkast du er halvveis fornøyd med, er en bedre brief enn et tomt ark, fordi det viser hvilke sider du trenger og hva du prøver å si.
 
-[Send det til oss](/kontakt), så sier vi hva vi ville beholdt, hva vi ville endret og hva det koster å gjøre det ferdig. Vil du heller begynne på nytt, kan du [be om et tilbud](/tilbud). Du får svar innen 24 timer.
+[Send det til meg](/kontakt), så sier jeg hva jeg ville beholdt, hva jeg ville endret og hva det koster å gjøre det ferdig. Vil du heller begynne på nytt, kan du [be om et tilbud](/tilbud). Du får svar innen 24 timer.
 
 ## Ofte stilte spørsmål
 
@@ -159,7 +159,7 @@ Ja, som regel. Noen ganger kan siden forbedres der den er. Andre ganger er det r
     content: `
 Kort svar: **de fleste bedrifter i Vestland trenger det samme digitale fundamentet** – en rask [nettside](/tjenester/webdesign), synlighet på Google, tydelig merkevare og innhold som faktisk gir henvendelser. Forskjellen er hvor du er, og hvor byrået ditt er.
 
-Frameflow er et [markedsføringsbyrå i Bergen](/tjenester/markedsforing). Vi hjelper bedrifter i Bergen og resten av Vestland – ærlig om at de fleste kundene våre er i Bergen-regionen, og at mye av det digitale arbeidet fungerer like godt på avstand. Mer om hvordan vi jobber regionalt finner du på siden vår om [markedsføring og webdesign i Vestland](/vestland).
+Frameflow er et [markedsføringsbyrå i Bergen](/tjenester/markedsforing). Jeg hjelper bedrifter i Bergen og resten av Vestland – ærlig om at de fleste kundene mine er i Bergen-regionen, og at mye av det digitale arbeidet fungerer like godt på avstand. Mer om hvordan jeg jobber regionalt finner du på siden min om [markedsføring og webdesign i Vestland](/vestland).
 
 ## Bergen først – Vestland deretter
 
@@ -171,9 +171,9 @@ Utenfor Bergen (Askøy, Øygarden, Sotra, Voss, Stord, Sogn og Fjordane-området
 
 ### 1. Nettside og webdesign
 
-En [nettside i Bergen](/tjenester/webdesign) – eller hvor som helst i Vestland – er fortsatt salgsflaten din. Den må laste raskt på mobil, være enkel å oppdatere, og være bygget for søk fra dag én. Leser du mer om tegnene på at det er på tide å fornye, har vi en egen guide: [Trenger du ny nettside?](/blogg/trenger-ny-nettside-bergen).
+En [nettside i Bergen](/tjenester/webdesign) – eller hvor som helst i Vestland – er fortsatt salgsflaten din. Den må laste raskt på mobil, være enkel å oppdatere, og være bygget for søk fra dag én. Leser du mer om tegnene på at det er på tide å fornye, har jeg en egen guide: [Trenger du ny nettside?](/blogg/trenger-ny-nettside-bergen).
 
-Mange bedrifter velger [Webflow i Bergen](/tjenester/webflow) fordi de får profesjonelt design uten å miste kontrollen over innholdet. Vi vedlikeholder også eksisterende Webflow-sider – for eksempel for [Betlehem / Bergens Indremisjon](/prosjekter/betlehem).
+Mange bedrifter velger [Webflow i Bergen](/tjenester/webflow) fordi de får profesjonelt design uten å miste kontrollen over innholdet. Jeg vedlikeholder også eksisterende Webflow-sider – for eksempel for [Betlehem / Bergens Indremisjon](/prosjekter/betlehem).
 
 ### 2. SEO som treffer lokalt
 
@@ -183,15 +183,15 @@ Har du allerede en side, er lokal SEO ofte raskere å forbedre enn å bygge merk
 
 ### 3. Branding som folk husker
 
-[Branding i Bergen](/tjenester/branding) er ikke logo for logoens skyld. Det er navn, tone, farger og budskap som gjør at du skilles fra neste bedrift i samme bransje – enten kunden sitter i Åsane eller på Sotra. Mer om hvordan vi tenker merkevare: [Branding som folk husker](/blogg/branding-bergen-bygg-merkevare-som-skiller-seg-ut).
+[Branding i Bergen](/tjenester/branding) er ikke logo for logoens skyld. Det er navn, tone, farger og budskap som gjør at du skilles fra neste bedrift i samme bransje – enten kunden sitter i Åsane eller på Sotra. Mer om hvordan jeg tenker merkevare: [Branding som folk husker](/blogg/branding-bergen-bygg-merkevare-som-skiller-seg-ut).
 
 ### 4. Foto, video og sosiale medier
 
-[Foto og videografi](/tjenester/foto-og-videografi) er det som får nettsiden og profilene dine til å føles ekte. For oppdrag utenfor Bergen avtaler vi det per prosjekt – det er ærligere enn å love «vi er overalt hver uke». Sosiale medier fungerer godt på avstand når strategien er klar.
+[Foto og videografi](/tjenester/foto-og-videografi) er det som får nettsiden og profilene dine til å føles ekte. For oppdrag utenfor Bergen avtaler jeg det per prosjekt – det er ærligere enn å love «vi er overalt hver uke». Sosiale medier fungerer godt på avstand når strategien er klar.
 
 ### 5. App-utvikling og AI-automasjon (når det faktisk trengs)
 
-Ikke alle Vestland-bedrifter trenger en app. Men hvis du har et produkt eller en intern prosess som krever det, finnes [app-utvikling](/tjenester/app-utvikling) som eget spor. Det samme gjelder [AI-automasjon](/tjenester/ai-automasjon): start med konkrete oppgaver (tilbud, oppfølging, rapporter) – ikke «AI fordi alle snakker om det». Vi har listet praktiske eksempler i [5 oppgaver Bergen-bedrifter kan automatisere](/blogg/ai-automasjon-oppgaver-bergen).
+Ikke alle Vestland-bedrifter trenger en app. Men hvis du har et produkt eller en intern prosess som krever det, finnes [app-utvikling](/tjenester/app-utvikling) som eget spor. Det samme gjelder [AI-automasjon](/tjenester/ai-automasjon): start med konkrete oppgaver (tilbud, oppfølging, rapporter) – ikke «AI fordi alle snakker om det». Jeg har listet praktiske eksempler i [5 oppgaver Bergen-bedrifter kan automatisere](/blogg/ai-automasjon-oppgaver-bergen).
 
 ## Markedsføringsbyrå i Bergen – hva kan du forvente?
 
@@ -202,7 +202,7 @@ Et godt [markedsføringsbyrå i Bergen](/tjenester/markedsforing) bør kunne:
 - Holde merkevare og innhold konsistent ([branding](/tjenester/branding), sosiale medier)
 - Si nei til ting som ikke passer – eller være ærlige om at foto/video utenfor byen koster tid og reise
 
-Det er også det vi beskriver på [Vestland-siden](/vestland): basert i Bergen, åpne for Vestland, ingen oppdiktede kundelister.
+Det er også det jeg beskriver på [Vestland-siden](/vestland): basert i Bergen, åpne for Vestland, ingen oppdiktede kundelister.
 
 ## Hva bør du gjøre nå?
 
@@ -217,7 +217,7 @@ Vil du ha en konkret vurdering? [Be om tilbud](/tilbud) eller [ta kontakt](/kont
 
 ### Kan et Bergen-byrå hjelpe bedrifter andre steder i Vestland?
 
-Ja – særlig på nettside, Webflow, SEO, branding og digital markedsføring. Foto- og videooppdrag utenfor Bergen avtaler vi etter prosjekt. Les mer på [Frameflow for Vestland](/vestland).
+Ja – særlig på nettside, Webflow, SEO, branding og digital markedsføring. Foto- og videooppdrag utenfor Bergen avtaler jeg etter prosjekt. Les mer på [Frameflow for Vestland](/vestland).
 
 ### Hva er viktigst først: nettside, SEO eller branding?
 
@@ -225,7 +225,7 @@ Har du ingen brukbar nettside, start der. Har du en side ingen finner, prioriter
 
 ### Rangerer dere på «webdesign Bergen» og lignende søk?
 
-Vi jobber kontinuerlig med synlighet på søk som webdesign, nettside, SEO, Webflow, branding og markedsføringsbyrå i Bergen. Rangeringer svinger – det som varer er innhold, teknikk og ekte lokale signaler.
+Jeg jobber kontinuerlig med synlighet på søk som webdesign, nettside, SEO, Webflow, branding og markedsføringsbyrå i Bergen. Rangeringer svinger – det som varer er innhold, teknikk og ekte lokale signaler.
     `.trim(),
   },
   {
@@ -256,7 +256,7 @@ Søker du på tjenesten din pluss «Bergen» og ikke dukker opp på første side
 
 ## 4. Den gir deg ingen henvendelser
 
-Har du trafikk, men telefonen ringer ikke og skjemaet står tomt? Da er problemet konvertering, ikke design. En nettside som selger har tydelig verditilbud, klare handlingsknapper og sosialt bevis. Vi har brutt ned nøyaktig hva som skiller en side som konverterer fra en som bare ser fin ut, i vår guide til [nettsiden som salgsmaskin](/blogg/webdesign-bergen-nettside-som-konverterer).
+Har du trafikk, men telefonen ringer ikke og skjemaet står tomt? Da er problemet konvertering, ikke design. En nettside som selger har tydelig verditilbud, klare handlingsknapper og sosialt bevis. Jeg har brutt ned nøyaktig hva som skiller en side som konverterer fra en som bare ser fin ut, i min guide til [nettsiden som salgsmaskin](/blogg/webdesign-bergen-nettside-som-konverterer).
 
 ## 5. Du kan ikke oppdatere den selv
 
@@ -274,7 +274,7 @@ Har du fått nye tjenester, ny profil eller flyttet posisjon i markedet siden ne
 
 Kjenner du deg igjen i **ett eller to** av punktene, er det ofte nok å fikse akkurat de tingene. Kjenner du deg igjen i **tre eller flere** – særlig tregt, ikke mobilvennlig og usynlig på Google samtidig – lønner det seg som regel å bygge nytt fra bunnen. Å lappe på et gammelt fundament blir fort dyrere enn å gjøre det riktig én gang.
 
-Skal du bygge nytt, tar vår [steg-for-steg-guide til å lage en nettside](/blogg/lage-nettside-steg-for-steg-guide-2026) deg gjennom prosessen, og [prisoversikten for nettsider i Bergen](/blogg/nettside-pris-bergen) viser hva du kan forvente å betale. Er du usikker på hvem som skal gjøre jobben, hjelper [guiden til å velge riktig webbyrå](/blogg/webbyraa-bergen-guide) deg å stille de riktige spørsmålene.
+Skal du bygge nytt, tar min [steg-for-steg-guide til å lage en nettside](/blogg/lage-nettside-steg-for-steg-guide-2026) deg gjennom prosessen, og [prisoversikten for nettsider i Bergen](/blogg/nettside-pris-bergen) viser hva du kan forvente å betale. Er du usikker på hvem som skal gjøre jobben, hjelper [guiden til å velge riktig webbyrå](/blogg/webbyraa-bergen-guide) deg å stille de riktige spørsmålene.
 
 ## Hva nå?
 
@@ -294,7 +294,7 @@ Kjenner du deg igjen i ett eller to av tegnene, holder det ofte å utbedre akkur
 
 ### Hva koster en ny nettside i Bergen?
 
-Prisen varierer mye med omfang og hvem som bygger den – fra enklere løsninger fra 15 000 kr til store skreddersydde prosjekter. Vi har brutt ned hele [prisbildet for nettsider i Bergen](/blogg/nettside-pris-bergen) i en egen guide, med konkrete priser for hvert nivå.
+Prisen varierer mye med omfang og hvem som bygger den – fra enklere løsninger fra 15 000 kr til store skreddersydde prosjekter. Jeg har brutt ned hele [prisbildet for nettsider i Bergen](/blogg/nettside-pris-bergen) i en egen guide, med konkrete priser for hvert nivå.
 
 ### Hvor lang tid tar det å lage en ny nettside?
 
@@ -313,7 +313,7 @@ En standard bedriftsnettside tar typisk tre til seks uker fra oppstart til lanse
     relatedService: { href: '/tjenester/ai-automasjon' },
     image: { src: '/blog/ai-automasjon-oppgaver-bergen.png', alt: 'Illustrasjon av automatiserte arbeidsflyter og AI-drevne prosesser for bedrifter' },
     content: `
-Kort svar: de fleste små og mellomstore bedrifter i Bergen kan spare **5–10 timer i uken** ved å automatisere fem rutineoppgaver – e-posthåndtering, kundechat, lead-registrering, booking og oppfølging. Du trenger ikke bytte ut folk; du frigjør dem fra arbeidet en maskin gjør raskere og mer konsekvent. Her er de fem, i den rekkefølgen vi anbefaler å ta dem.
+Kort svar: de fleste små og mellomstore bedrifter i Bergen kan spare **5–10 timer i uken** ved å automatisere fem rutineoppgaver – e-posthåndtering, kundechat, lead-registrering, booking og oppfølging. Du trenger ikke bytte ut folk; du frigjør dem fra arbeidet en maskin gjør raskere og mer konsekvent. Her er de fem, i den rekkefølgen jeg anbefaler å ta dem.
 
 ## 1. Håndtering av innkommende henvendelser
 
@@ -361,7 +361,7 @@ Ikke automatiser alt på én gang. Start med oppgaven som stjeler mest tid og er
 
 ## Hva koster det?
 
-En enkel automasjon starter typisk fra 8 000 kr eks. mva som en engangskostnad. Mer komplekse flyter med AI-behandling, chatbot og flere systemintegrasjoner koster mer – men regnestykket er ofte enkelt: sparer du 5 timer i uken, er investeringen nedbetalt i løpet av få måneder. Se hvordan vi jobber med [AI-automasjon for Bergen-bedrifter](/tjenester/ai-automasjon), eller [ta en uforpliktende prat](/kontakt) om hvor du taper mest tid i dag.
+En enkel automasjon starter typisk fra 8 000 kr eks. mva som en engangskostnad. Mer komplekse flyter med AI-behandling, chatbot og flere systemintegrasjoner koster mer – men regnestykket er ofte enkelt: sparer du 5 timer i uken, er investeringen nedbetalt i løpet av få måneder. Se hvordan jeg jobber med [AI-automasjon for Bergen-bedrifter](/tjenester/ai-automasjon), eller [ta en uforpliktende prat](/kontakt) om hvor du taper mest tid i dag.
 
 ## Ofte stilte spørsmål
 
@@ -385,7 +385,7 @@ Nei. Godt bygde automasjoner håndterer det rutinepregede og sender alt som krev
   {
     slug: 'seo-eller-google-ads-bergen',
     title: 'SEO eller Google Ads: Hva lønner seg for Bergen-bedrifter i 2026?',
-    excerpt: 'SEO gir varige resultater, Google Ads gir raske. Men hva passer din Bergen-bedrift? Vi sammenligner kostnad, tid og avkastning – og når du bør kombinere dem.',
+    excerpt: 'SEO gir varige resultater, Google Ads gir raske. Men hva passer din Bergen-bedrift? Jeg sammenligner kostnad, tid og avkastning – og når du bør kombinere dem.',
     metaTitle: 'SEO eller Google Ads i Bergen? Slik velger du riktig',
     category: 'Markedsføring',
     date: '30. juni 2026',
@@ -394,7 +394,7 @@ Nei. Godt bygde automasjoner håndterer det rutinepregede og sender alt som krev
     relatedService: { href: '/tjenester/markedsforing' },
     image: { src: '/blog/seo-eller-google-ads-bergen.png', alt: 'Illustrasjon som sammenligner organisk søk og betalt annonsering' },
     content: `
-Kort svar: **Google Ads gir deg trafikk fra dag én, mens SEO bygger varig synlighet som koster mindre over tid.** For de fleste Bergen-bedrifter er ikke spørsmålet enten–eller, men *når* du bruker hva. Under går vi gjennom kostnad, tid til resultater og avkastning – og hvorfor de to ofte fungerer best sammen.
+Kort svar: **Google Ads gir deg trafikk fra dag én, mens SEO bygger varig synlighet som koster mindre over tid.** For de fleste Bergen-bedrifter er ikke spørsmålet enten–eller, men *når* du bruker hva. Under går jeg gjennom kostnad, tid til resultater og avkastning – og hvorfor de to ofte fungerer best sammen.
 
 ## SEO vs. Google Ads: den korte oversikten
 
@@ -417,7 +417,7 @@ SEO lønner seg best når:
 - Du vil ha lavere kostnad per kunde over tid
 - Du har tålmodighet til å vente 3–6 måneder på full effekt
 
-For lokale bedrifter er det som regel **lokal SEO** som gir mest igjen. Vil du forstå hvordan det fungerer i praksis, tar vår [komplette guide til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide-2025) deg gjennom stegene – eller les mer om hvordan vi jobber med [SEO for Bergen-bedrifter](/tjenester/seo).
+For lokale bedrifter er det som regel **lokal SEO** som gir mest igjen. Vil du forstå hvordan det fungerer i praksis, tar min [komplette guide til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide-2025) deg gjennom stegene – eller les mer om hvordan jeg jobber med [SEO for Bergen-bedrifter](/tjenester/seo).
 
 ## Når Google Ads gir mest
 
@@ -430,7 +430,7 @@ Google Ads lønner seg best når:
 - Du selger noe med høy margin der ett salg dekker mange klikk
 - Du vil dominere søk der SEO er tøff konkurranse på kort sikt
 
-Vi har skrevet mer om [Google Ads for Bergen-bedrifter](/blogg/google-ads-bergen) – inkludert hva du realistisk kan forvente av avkastning.
+Jeg har skrevet mer om [Google Ads for Bergen-bedrifter](/blogg/google-ads-bergen) – inkludert hva du realistisk kan forvente av avkastning.
 
 ## Hvorfor de fleste bør kombinere de to
 
@@ -453,11 +453,11 @@ Realistiske prisnivåer for det lokale markedet:
 
 Det billigste alternativet er sjelden det beste. Både SEO og Ads krever kompetanse for å gi reell avkastning – men pengene jobber ulikt: med Ads leier du synlighet, med SEO eier du den.
 
-## Vårt råd til Bergen-bedrifter
+## Mitt råd til Bergen-bedrifter
 
-For de fleste små og mellomstore bedrifter i Bergen anbefaler vi å **anker på SEO for den langsiktige økonomien, og bruke Google Ads taktisk** der du trenger fart. Har du et stramt budsjett og må velge én ting først, vinner som regel SEO – fordi du bygger en eiendel i stedet for å leie trafikk.
+For de fleste små og mellomstore bedrifter i Bergen anbefaler jeg å **anker på SEO for den langsiktige økonomien, og bruke Google Ads taktisk** der du trenger fart. Har du et stramt budsjett og må velge én ting først, vinner som regel SEO – fordi du bygger en eiendel i stedet for å leie trafikk.
 
-Usikker på hva som passer din situasjon? Se hvordan vi tenker rundt [digital markedsføring i Bergen](/tjenester/markedsforing), eller [ta en uforpliktende prat](/kontakt) – vi gir deg et ærlig råd basert på målene dine, ikke hva som gir oss mest å gjøre.
+Usikker på hva som passer din situasjon? Se hvordan jeg tenker rundt [digital markedsføring i Bergen](/tjenester/markedsforing), eller [ta en uforpliktende prat](/kontakt) – jeg gir deg et ærlig råd basert på målene dine, ikke hva som gir meg mest å gjøre.
 
 ## Ofte stilte spørsmål
 
@@ -475,7 +475,7 @@ Med Google Ads kan du få besøk og henvendelser samme dag annonsene går live. 
 
 ### Bør en liten Bergen-bedrift velge SEO eller Google Ads?
 
-Har du begrenset budsjett, anbefaler vi som regel å prioritere lokal SEO for den langsiktige økonomien, og bruke Google Ads i korte perioder når du trenger raske resultater eller vil teste nye søkeord.
+Har du begrenset budsjett, anbefaler jeg som regel å prioritere lokal SEO for den langsiktige økonomien, og bruke Google Ads i korte perioder når du trenger raske resultater eller vil teste nye søkeord.
     `.trim(),
   },
   {
@@ -529,33 +529,33 @@ Nå – og først nå – kommer det visuelle. Godt webdesign følger merkevaren
 - Mobil først – de fleste besøkende kommer fra telefonen sin, ikke en datamaskin
 - Nok luft, lesbar typografi og en visuell hierarki som leder øyet
 
-Vil du gå dypere i hva som skiller en nettside som selger fra en som bare ser fin ut, har vi skrevet om de [seks elementene i en nettside som konverterer](/blogg/webdesign-bergen-nettside-som-konverterer).
+Vil du gå dypere i hva som skiller en nettside som selger fra en som bare ser fin ut, har jeg skrevet om de [seks elementene i en nettside som konverterer](/blogg/webdesign-bergen-nettside-som-konverterer).
 
 ## Steg 5: Velg riktig plattform
 
-Plattformen avgjør hvor rask, sikker og enkel nettsiden blir å eie. WordPress er fleksibelt, men krever løpende vedlikehold. Wix og Squarespace er enkle, men begrenser deg til maler og gir mindre kontroll på SEO. For de fleste bedrifter treffer [Webflow](/tjenester/webflow) midt i blinken: designfrihet og profesjonell kvalitet, uten plugins som ruster. Vurderer du å bygge siden selv, har vi skrevet om [når det holder å lage nettside med AI](/blogg/lage-nettside-med-ai).
+Plattformen avgjør hvor rask, sikker og enkel nettsiden blir å eie. WordPress er fleksibelt, men krever løpende vedlikehold. Wix og Squarespace er enkle, men begrenser deg til maler og gir mindre kontroll på SEO. For de fleste bedrifter treffer [Webflow](/tjenester/webflow) midt i blinken: designfrihet og profesjonell kvalitet, uten plugins som ruster. Vurderer du å bygge siden selv, har jeg skrevet om [når det holder å lage nettside med AI](/blogg/lage-nettside-med-ai).
 
-Usikker på valget? Vår [komplette guide til Webflow](/blogg/webflow-bergen) sammenligner alternativene grundig.
+Usikker på valget? Min [komplette guide til Webflow](/blogg/webflow-bergen) sammenligner alternativene grundig.
 
 ## Steg 6: Bygg inn SEO fra dag én
 
 SEO er ikke noe du legger på til slutt – det er en del av selve fundamentet. Sørg for ren kode, rask lastetid, gjennomtenkt sidestruktur, unike metatitler og metabeskrivelser, alt-tekst på bilder og strukturert data.
 
-For lokale bedrifter er lokal SEO ofte det som gir flest henvendelser. Vår [steg-for-steg-guide til lokal SEO](/blogg/lokal-seo-bergen-guide-2025) viser hvordan du kommer øverst på Google i ditt område uten å betale for annonser. En nettside som er [bygget for SEO fra starten](/tjenester/seo) er alltid billigere enn å reparere en som ikke er det.
+For lokale bedrifter er lokal SEO ofte det som gir flest henvendelser. Min [steg-for-steg-guide til lokal SEO](/blogg/lokal-seo-bergen-guide-2025) viser hvordan du kommer øverst på Google i ditt område uten å betale for annonser. En nettside som er [bygget for SEO fra starten](/tjenester/seo) er alltid billigere enn å reparere en som ikke er det.
 
 ## Steg 7: Test, lanser og følg opp
 
 Før lansering: test nettsiden på mobil, nettbrett og desktop, sjekk at alle skjemaer og lenker fungerer, og kjør en hastighetstest i Google PageSpeed Insights – sikt mot en score over 80 på mobil.
 
-Etter lansering er jobben ikke ferdig. Følg med på trafikk, juster innhold som ikke fungerer, og oppdater jevnlig. En nettside er et levende verktøy, ikke et engangsprosjekt. Se hvordan vi har jobbet med dette i [våre prosjekter](/prosjekter).
+Etter lansering er jobben ikke ferdig. Følg med på trafikk, juster innhold som ikke fungerer, og oppdater jevnlig. En nettside er et levende verktøy, ikke et engangsprosjekt. Se hvordan jeg har jobbet med dette i [mine prosjekter](/prosjekter).
 
 ## Hva koster det å lage en nettside?
 
-Prisen avhenger av omfang og hvem som bygger den – fra noen tusen for en ferdigmal til godt over 100 000 kr for en skreddersydd løsning fra et byrå. Vi har brutt ned alle prisnivåene i en egen [prisoversikt for nettsider](/blogg/nettside-pris-bergen).
+Prisen avhenger av omfang og hvem som bygger den – fra noen tusen for en ferdigmal til godt over 100 000 kr for en skreddersydd løsning fra et byrå. Jeg har brutt ned alle prisnivåene i en egen [prisoversikt for nettsider](/blogg/nettside-pris-bergen).
 
 ## Bør du lage nettsiden selv eller bruke et byrå?
 
-Å lage nettsiden selv kan fungere for en helt enkel side med lite på spill. Men skal nettsiden være en kilde til kunder, lønner det seg nesten alltid å bruke fagfolk – både for design, teknisk kvalitet og SEO. Velger du å hyre noen, gir vår [guide til å velge riktig webbyrå](/blogg/webbyraa-bergen-guide) deg spørsmålene du bør stille før du bestemmer deg.
+Å lage nettsiden selv kan fungere for en helt enkel side med lite på spill. Men skal nettsiden være en kilde til kunder, lønner det seg nesten alltid å bruke fagfolk – både for design, teknisk kvalitet og SEO. Velger du å hyre noen, gir min [guide til å velge riktig webbyrå](/blogg/webbyraa-bergen-guide) deg spørsmålene du bør stille før du bestemmer deg.
 
 ## Vanlige spørsmål om å lage nettside
 
@@ -563,13 +563,13 @@ Prisen avhenger av omfang og hvem som bygger den – fra noen tusen for en ferdi
 
 En standard bedriftsnettside tar typisk 3–6 uker fra oppstart til lansering, avhengig av omfang og hvor raskt innhold er på plass. Større nettsider med nettbutikk eller mange sider tar lengre tid.
 
-### Hva trenger jeg før vi starter?
+### Hva trenger jeg før jeg starter?
 
 Et tydelig mål, en idé om hvilke sider du trenger, og innhold – tekst, bilder og logo. Har du ikke alt klart, hjelper et godt byrå deg med å få det på plass underveis.
 
 ### Kan jeg oppdatere nettsiden selv etterpå?
 
-Ja. Alle nettsider vi bygger leveres med et CMS du logger deg inn i selv, slik at du kan oppdatere tekst og bytte ut bilder når som helst – uten å måtte kontakte en utvikler for små endringer.
+Ja. Alle nettsider jeg bygger leveres med et CMS du logger deg inn i selv, slik at du kan oppdatere tekst og bytte ut bilder når som helst – uten å måtte kontakte en utvikler for små endringer.
 
 ### Hva koster det å lage en profesjonell nettside?
 
@@ -577,15 +577,15 @@ Prisen starter fra 15 000 kr hos et byrå og øker med antall sider, funksjonali
 
 ## Klar for å lage en ny nettside?
 
-Nå kjenner du hele prosessen – fra mål og innhold til design, SEO og lansering. Vil du ha en nettside som er bygget riktig fra første steg, hjelper vi deg gjerne.
+Nå kjenner du hele prosessen – fra mål og innhold til design, SEO og lansering. Vil du ha en nettside som er bygget riktig fra første steg, hjelper jeg deg gjerne.
 
-Les mer om hvordan vi jobber med [webdesign i Bergen](/tjenester/webdesign), eller [ta kontakt](/kontakt) for en uforpliktende prat om prosjektet ditt.
+Les mer om hvordan jeg jobber med [webdesign i Bergen](/tjenester/webdesign), eller [ta kontakt](/kontakt) for en uforpliktende prat om prosjektet ditt.
     `.trim(),
   },
   {
     slug: 'webflow-bergen',
     title: 'Webflow i Bergen: Komplett guide til fordeler, pris og prosess (2026)',
-    excerpt: 'Vurderer du Webflow i Bergen? Her er hva Webflow er, fordelene for bedrifter, hva det koster – og hvordan vi bygger nettsider som rangerer i Google.',
+    excerpt: 'Vurderer du Webflow i Bergen? Her er hva Webflow er, fordelene for bedrifter, hva det koster – og hvordan jeg bygger nettsider som rangerer i Google.',
     metaTitle: 'Webflow Bergen: guide, fordeler og pris 2026 | Frameflow',
     category: 'Webdesign',
     date: '8. juni 2026',
@@ -640,7 +640,7 @@ Prisen avhenger av omfang, antall sider og hvor skreddersydd designet skal være
 - Større nettside med CMS og blogg: 70 000 – 150 000 kr
 - Webflow-lisens og hosting: ca. 200 – 500 kr/mnd avhengig av plan
 
-Vil du ha et fullstendig bilde av hva en nettside koster i Bergen generelt, har vi skrevet en egen [prisguide for webdesign i Bergen](/blogg/hva-koster-webdesign-bergen-prisguide-2025) som går dypere inn i hva som påvirker prisen.
+Vil du ha et fullstendig bilde av hva en nettside koster i Bergen generelt, har jeg skrevet en egen [prisguide for webdesign i Bergen](/blogg/hva-koster-webdesign-bergen-prisguide-2025) som går dypere inn i hva som påvirker prisen.
 
 ## Webflow og SEO – en sterk kombinasjon
 
@@ -648,9 +648,9 @@ Webflow er bygget med SEO i tankene. Du får full kontroll på metatitler, metab
 
 Men plattformen alene rangerer ikke nettsiden din. Teknisk SEO må settes opp riktig, og innholdet må treffe hva folk faktisk søker etter. Det henger tett sammen med en gjennomtenkt [SEO-strategi for Bergen-bedrifter](/tjenester/seo) – og en [nettside som er bygget for å konvertere](/tjenester/webdesign) fra starten.
 
-## Slik bygger vi Webflow-nettsider
+## Slik bygger jeg Webflow-nettsider
 
-Hos Frameflow følger vi en strukturert prosess som gir forutsigbarhet og resultater:
+Hos Frameflow følger jeg en strukturert prosess som gir forutsigbarhet og resultater:
 
 - Strategi og kartlegging av mål, målgruppe og søkeord
 - Design tilpasset merkevaren din – ikke en mal
@@ -658,7 +658,7 @@ Hos Frameflow følger vi en strukturert prosess som gir forutsigbarhet og result
 - Innhold, testing og kvalitetssikring på alle skjermstørrelser
 - Lansering, opplæring og oppfølging så du kan drifte siden selv
 
-Vi har bygget moderne, konverteringsfokuserte nettsider for kunder i både Norge og utlandet – se noen av dem blant [våre prosjekter](/prosjekter).
+Jeg har bygget moderne, konverteringsfokuserte nettsider for kunder i både Norge og utlandet – se noen av dem blant [mine prosjekter](/prosjekter).
 
 ## Vanlige spørsmål om Webflow i Bergen
 
@@ -682,7 +682,7 @@ For de fleste Bergen-bedrifter er Webflow det enkleste valget: profesjonelt resu
 
 Webflow gir bedrifter i Bergen en nettside som er rask, sikker og enkel å eie – uten kompromiss på design eller synlighet i søk. Vil du vite om det passer for ditt prosjekt?
 
-Les mer om vår [Webflow-utvikling i Bergen](/tjenester/webflow), eller [ta kontakt](/kontakt) for en uforpliktende prat. Skal du lage nettside fra bunnen, går vår [steg-for-steg guide til å lage en nettside](/blogg/lage-nettside-steg-for-steg-guide-2026) gjennom hele prosessen – og lurer du fortsatt på hvilken plattform som passer best, gir [vår guide til å velge webbyrå i Bergen](/blogg/webbyraa-bergen-guide) deg spørsmålene du bør stille før du bestemmer deg.
+Les mer om min [Webflow-utvikling i Bergen](/tjenester/webflow), eller [ta kontakt](/kontakt) for en uforpliktende prat. Skal du lage nettside fra bunnen, går min [steg-for-steg guide til å lage en nettside](/blogg/lage-nettside-steg-for-steg-guide-2026) gjennom hele prosessen – og lurer du fortsatt på hvilken plattform som passer best, gir [min guide til å velge webbyrå i Bergen](/blogg/webbyraa-bergen-guide) deg spørsmålene du bør stille før du bestemmer deg.
     `.trim(),
   },
   {
@@ -782,7 +782,7 @@ Det lønner seg sjelden hvis:
 ❌ Produktene er tunge, skjøre eller krever spesiell emballasje
 ❌ Du ikke har kapasitet til å håndtere returer og klager
 
-Lurer du på hva en vanlig nettside koster til sammenligning? Se vår [prisoversikt for nettsider i Bergen](/blogg/nettside-pris-bergen). Vil du diskutere om nettbutikk er riktig for din bedrift? Se vår [webdesign-tjeneste i Bergen](/tjenester/webdesign) eller [ta kontakt](/kontakt) – vi hjelper Bergen-bedrifter med å ta de riktige digitale valgene.
+Lurer du på hva en vanlig nettside koster til sammenligning? Se min [prisoversikt for nettsider i Bergen](/blogg/nettside-pris-bergen). Vil du diskutere om nettbutikk er riktig for din bedrift? Se min [webdesign-tjeneste i Bergen](/tjenester/webdesign) eller [ta kontakt](/kontakt) – jeg hjelper Bergen-bedrifter med å ta de riktige digitale valgene.
 `,
   },
   {
@@ -856,7 +856,7 @@ Uten negativliste betaler du for klikk fra folk som søker «rørlegger jobb Ber
 | Troverdighet | Merket «Annonse» | Organisk tillit |
 | Beste for | Kortsiktig / lansering | Langsiktig vekst |
 
-Den ideelle strategien for Bergen-bedrifter: bruk Google Ads for umiddelbar synlighet mens du bygger [SEO](/tjenester/seo) parallelt for langsiktig organisk vekst. Sørg for at annonseklikk lander på en [konverteringsoptimalisert nettside](/tjenester/webdesign) – ikke bare forsiden. Vil du ha en grundigere sammenligning av kostnad, tid og avkastning, har vi skrevet om [SEO eller Google Ads – hva som lønner seg](/blogg/seo-eller-google-ads-bergen).
+Den ideelle strategien for Bergen-bedrifter: bruk Google Ads for umiddelbar synlighet mens du bygger [SEO](/tjenester/seo) parallelt for langsiktig organisk vekst. Sørg for at annonseklikk lander på en [konverteringsoptimalisert nettside](/tjenester/webdesign) – ikke bare forsiden. Vil du ha en grundigere sammenligning av kostnad, tid og avkastning, har jeg skrevet om [SEO eller Google Ads – hva som lønner seg](/blogg/seo-eller-google-ads-bergen).
 
 ## Hva bør du betale for Google Ads-hjelp?
 
@@ -864,7 +864,7 @@ Den ideelle strategien for Bergen-bedrifter: bruk Google Ads for umiddelbar synl
 - Månedlig administrasjon: 10–20 % av annonsjebudsjettet
 - Minimumsbudsjett for å lære: 3 000–5 000 kr/mnd til Google
 
-Vil du vite om Google Ads er riktig for din Bergen-bedrift? [Ta kontakt med Frameflow](/kontakt) – vi hjelper deg å se om tallene går opp.
+Vil du vite om Google Ads er riktig for din Bergen-bedrift? [Ta kontakt med Frameflow](/kontakt) – jeg hjelper deg å se om tallene går opp.
 `,
   },
   {
@@ -951,7 +951,7 @@ Det er fristende å velge et stort oslobyrå med imponerende referanser. Men for
 ✅ Leverer kode og design du eier fullt ut
 ✅ Har supportavtale etter lansering
 
-Vil du ha en uforpliktende prat om hva slags nettside som passer din bedrift? Se vår [webdesign-tjeneste i Bergen](/tjenester/webdesign) – eller [ta kontakt](/kontakt) for en gratis prat. Vi leverer nettsider med [SEO](/tjenester/seo) innebygd fra dag én.
+Vil du ha en uforpliktende prat om hva slags nettside som passer din bedrift? Se min [webdesign-tjeneste i Bergen](/tjenester/webdesign) – eller [ta kontakt](/kontakt) for en gratis prat. Jeg leverer nettsider med [SEO](/tjenester/seo) innebygd fra dag én.
 `,
   },
   {
@@ -978,7 +978,7 @@ For en Bergen-bedrift er dette gull verdt. Brukere som søker lokalt, har høy k
 
 ### 1. Google Business Profile
 
-Dette er fundamentet for lokal SEO. Et komplett og oppdatert Google Business-profil øker sjansene dramatisk for å dukke opp i «Local Pack» – de tre bedriftene som vises øverst på Google med kart. Vil du gå i dybden, har vi laget en egen [steg-for-steg-guide til Google Business Profile](/blogg/google-my-business-bergen-guide).
+Dette er fundamentet for lokal SEO. Et komplett og oppdatert Google Business-profil øker sjansene dramatisk for å dukke opp i «Local Pack» – de tre bedriftene som vises øverst på Google med kart. Vil du gå i dybden, har jeg laget en egen [steg-for-steg-guide til Google Business Profile](/blogg/google-my-business-bergen-guide).
 
 Slik optimaliserer du profilen din:
 
@@ -1018,7 +1018,7 @@ Mange bedrifter har metabeskrivelser uten å nevne Bergen – en enorm bortkaste
 
 Lokal SEO er en investering. Med konsekvent innsats kan du forvente synlig forbedring innen 3–6 måneder, og etablert lokal autoritet innen et år.
 
-Har du spørsmål om lokal SEO for din Bergen-bedrift? Ta gjerne kontakt med oss for en gratis gjennomgang. Vurderer du å sette bort jobben i stedet, se hva et [SEO-byrå i Bergen](/tjenester/seo) koster og hva du bør kreve før du bestemmer deg.
+Har du spørsmål om lokal SEO for din Bergen-bedrift? Ta gjerne kontakt med meg for en gratis gjennomgang. Vurderer du å sette bort jobben i stedet, se hva et [SEO-byrå i Bergen](/tjenester/seo) koster og hva du bør kreve før du bestemmer deg.
     `.trim(),
   },
   {
@@ -1037,7 +1037,7 @@ Har du spørsmål om lokal SEO for din Bergen-bedrift? Ta gjerne kontakt med oss
 
 Du har betalt for en nettside, og den ser fin ut. Men telefonen ringer ikke. Skjemaet får ingen innmeldinger. Trafikken er der – men ingenting skjer.
 
-Dette er den vanligste frustrasjonen vi hører fra Bergen-bedrifter. Problemet er sjelden at nettsiden er stygg. Problemet er at den er designet for å se bra ut, ikke for å selge.
+Dette er den vanligste frustrasjonen jeg hører fra Bergen-bedrifter. Problemet er sjelden at nettsiden er stygg. Problemet er at den er designet for å se bra ut, ikke for å selge.
 
 ## De 6 elementene som gjør en nettside til en salgsmaskin
 
@@ -1069,9 +1069,9 @@ For Bergen-bedrifter: vis at dere er lokale. Inkluder adressen tydelig på siden
 
 Ferdigmaler: 5 000–15 000 kr. Frilanser: 15 000–50 000 kr. Lokalt byrå: 30 000–120 000 kr.
 
-Vår anbefaling: ikke se på nettside som en kostnad, men som en investering. En nettside som genererer én ekstra kunde i måneden er raskt nedbetalt. For en full [prisoversikt for Bergen-markedet](/blogg/nettside-pris-bergen) og hvordan du [beregner avkastningen (ROI)](/blogg/hva-koster-webdesign-bergen-prisguide-2025) på en ny nettside, har vi egne guider.
+Min anbefaling: ikke se på nettside som en kostnad, men som en investering. En nettside som genererer én ekstra kunde i måneden er raskt nedbetalt. For en full [prisoversikt for Bergen-markedet](/blogg/nettside-pris-bergen) og hvordan du [beregner avkastningen (ROI)](/blogg/hva-koster-webdesign-bergen-prisguide-2025) på en ny nettside, har jeg egne guider.
 
-Er du klar for å oppgradere din [digitale tilstedeværelse i Bergen](/tjenester/webdesign)? Vi tilbyr gratis konsultasjon der vi ser på din nåværende nettside og gir konkrete forbedringsforslag.
+Er du klar for å oppgradere din [digitale tilstedeværelse i Bergen](/tjenester/webdesign)? Jeg tilbyr gratis konsultasjon der jeg ser på din nåværende nettside og gir konkrete forbedringsforslag.
     `.trim(),
   },
   {
@@ -1120,13 +1120,13 @@ Legg inn dine egne spørsmål og svar proaktivt om parkering, betaling og bookin
 
 Inkonsekvens mellom GBP og nettstedet, ignorerte innsiktsdata, og glemte sekundærkategorier er de tre vanligste fellene.
 
-GBP er bare én brikke i det større bildet – se hele vår [guide til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide-2025) for å forstå hvordan delene henger sammen. Ta gjerne kontakt med Frameflow for en gratis gjennomgang av din [Google Business-profil og lokal SEO](/tjenester/seo). En solid [nettside i Bergen](/tjenester/webdesign) forsterker effekten av en optimalisert GBP-profil betraktelig.
+GBP er bare én brikke i det større bildet – se hele min [guide til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide-2025) for å forstå hvordan delene henger sammen. Ta gjerne kontakt med Frameflow for en gratis gjennomgang av din [Google Business-profil og lokal SEO](/tjenester/seo). En solid [nettside i Bergen](/tjenester/webdesign) forsterker effekten av en optimalisert GBP-profil betraktelig.
     `.trim(),
   },
   {
     slug: 'nettside-pris-bergen',
     title: 'Hva koster en nettside i Bergen? Komplett prisoversikt for 2026',
-    excerpt: 'Usikker på hva du bør betale for en ny nettside? Vi bryter ned prisene for Bergen-markedet – fra enkle nettsteder til skreddersydde løsninger.',
+    excerpt: 'Usikker på hva du bør betale for en ny nettside? Jeg bryter ned prisene for Bergen-markedet – fra enkle nettsteder til skreddersydde løsninger.',
     category: 'Webdesign',
     date: '20. februar 2026',
     updatedAt: '2026-09-23',
@@ -1165,9 +1165,9 @@ Antall sider, om du bruker mal eller skreddersydd design, funksjoner som booking
 
 ## Hva er nettside-investeringen verdt?
 
-Prisen forteller deg hva du betaler – men ikke hva du faktisk får tilbake. For å forstå hvordan du beregner avkastning og hvilke Bergen-bedrifter som typisk ser best ROI, se vår guide til [nettside-investering og ROI for Bergen-bedrifter](/blogg/hva-koster-webdesign-bergen-prisguide-2025).
+Prisen forteller deg hva du betaler – men ikke hva du faktisk får tilbake. For å forstå hvordan du beregner avkastning og hvilke Bergen-bedrifter som typisk ser best ROI, se min guide til [nettside-investering og ROI for Bergen-bedrifter](/blogg/hva-koster-webdesign-bergen-prisguide-2025).
 
-Hos Frameflow inkluderer vi alltid strategisk gjennomgang, [skreddersydd webdesign](/tjenester/webdesign), [lokal SEO](/tjenester/seo), Google Analytics og 30 dagers gratis support etter lansering.
+Hos Frameflow inkluderer jeg alltid strategisk gjennomgang, [skreddersydd webdesign](/tjenester/webdesign), [lokal SEO](/tjenester/seo), Google Analytics og 30 dagers gratis support etter lansering.
     `.trim(),
   },
   {
@@ -1267,7 +1267,7 @@ Et konsistent bildespråk forsterker merkevareopplevelsen på tvers av alle flat
 
 Logodesign: 5 000–20 000 kr. Komplett visuell identitet: 20 000–60 000 kr. Full branding inkl. strategi: 50 000–150 000 kr.
 
-Frameflow tilbyr [skreddersydd branding](/tjenester/branding) for Bergen-bedrifter – fra logodesign til komplett merkevareidentitet. En sterk merkevare trenger en nettside som gjenspeiler den – se vår [webdesign-tjeneste i Bergen](/tjenester/webdesign).
+Frameflow tilbyr [skreddersydd branding](/tjenester/branding) for Bergen-bedrifter – fra logodesign til komplett merkevareidentitet. En sterk merkevare trenger en nettside som gjenspeiler den – se min [webdesign-tjeneste i Bergen](/tjenester/webdesign).
     `.trim(),
   },
   {
@@ -1284,13 +1284,13 @@ Frameflow tilbyr [skreddersydd branding](/tjenester/branding) for Bergen-bedrift
     content: `
 ## Bildet som koster deg kunder
 
-Vi ser det daglig: en Bergen-bedrift med et fantastisk produkt, fremstilt med kornete mobilbilder tatt i dårlig lys. Potensielle kunder danner seg et inntrykk på sekunder – og et uskarpt profilbilde sender ett signal: uprofesjonelt.
+Jeg ser det daglig: en Bergen-bedrift med et fantastisk produkt, fremstilt med kornete mobilbilder tatt i dårlig lys. Potensielle kunder danner seg et inntrykk på sekunder – og et uskarpt profilbilde sender ett signal: uprofesjonelt.
 
 ## Tallene lyver ikke
 
 Innlegg med profesjonelle bilder får 6x mer engasjement på LinkedIn. Video på landingssider øker konverteringsraten med opptil 80 %. GBP-profiler med bilder får 42 % flere forespørsler om veibeskrivelse.
 
-## Typer foto og video vi produserer for Bergen-bedrifter
+## Typer foto og video jeg produserer for Bergen-bedrifter
 
 ### Bedriftsfotografering
 
@@ -1316,7 +1316,7 @@ Bergen er utrolig vakker sett ovenfra. Drone-bilder gir et unikt perspektiv som 
 
 Halvdags bedriftsfotografering: 4 000–8 000 kr. Bedriftsfilm (60–90 sek): 12 000–30 000 kr. Månedlig innholdsproduksjon: 3 000–8 000 kr/mnd.
 
-Bergen som kulisse er en av de uunngåelige fordelene med å drive bedrift her. Vi utnytter Bryggen, fjellet og fjorden aktivt i vår [foto- og videoproduksjon](/tjenester/foto-og-videografi). Godt visuelt innhold er fundamentet for effektive [sosiale medier](/tjenester/sosiale-medier) og profesjonelt presenterte nettsider.
+Bergen som kulisse er en av de uunngåelige fordelene med å drive bedrift her. Jeg utnytter Bryggen, fjellet og fjorden aktivt i min [foto- og videoproduksjon](/tjenester/foto-og-videografi). Godt visuelt innhold er fundamentet for effektive [sosiale medier](/tjenester/sosiale-medier) og profesjonelt presenterte nettsider.
     `.trim(),
   },
   {
@@ -1373,7 +1373,7 @@ Prisen varierer mye med type oppdrag. Her er et realistisk bilde av hva du kan f
 
 En halvdags bedriftsfotografering koster typisk 4 000–8 000 kr. Bedriftsfilm ligger på 12 000–30 000 kr, mens løpende innholdsproduksjon til sosiale medier koster 3 000–8 000 kr/mnd. Prisen avhenger av antall timer, antall bilder som redigeres og bruksrettigheter.
 
-### Bør vi velge frilansfotograf eller et byrå?
+### Bør jeg velge frilansfotograf eller et byrå?
 
 En frilansfotograf er ofte billigst for et enkeltstående oppdrag. Et byrå koster mer per time, men leverer bilder tilpasset nettsiden og merkevaren din direkte, og kan kombinere fotografering med andre tjenester i én leveranse.
 
@@ -1381,17 +1381,17 @@ En frilansfotograf er ofte billigst for et enkeltstående oppdrag. Et byrå kost
 
 De fleste leverer redigerte bilder innen 5–7 virkedager etter fotografering. Video tar normalt noe lengre tid på grunn av redigering og fargekorrigering.
 
-### Trenger vi nye bedriftsfoto hvert år?
+### Trenger jeg nye bedriftsfoto hvert år?
 
 Ikke nødvendigvis. Hovedbildene bør fornyes hvert 1–2 år, eller når teamet, lokalet eller produktutvalget endrer seg vesentlig. Innhold beregnet på sosiale medier bør derimot fornyes løpende.
 
-### Kan vi bruke de samme bildene i annonser og på sosiale medier?
+### Kan jeg bruke de samme bildene i annonser og på sosiale medier?
 
 Ja, så lenge bruksretten dere har avtalt dekker det. Avklar dette før fotograferingen, siden utvidet bruksrett i betalte annonser noen ganger prises høyere enn ren organisk bruk.
 
 ## Neste steg
 
-Vil du vite mer om hvorfor kvalitetsinnhold faktisk gir flere kunder, ikke bare hvordan det prises? Vår guide til [profesjonell foto og video for Bergen-bedrifter](/blogg/foto-video-bedrifter-bergen) går gjennom tallene bak. Klar til å bestille? Se vår [foto- og videotjeneste](/tjenester/foto-og-videografi), eller [ta kontakt](/kontakt) for et konkret pristilbud tilpasset ditt behov.
+Vil du vite mer om hvorfor kvalitetsinnhold faktisk gir flere kunder, ikke bare hvordan det prises? Min guide til [profesjonell foto og video for Bergen-bedrifter](/blogg/foto-video-bedrifter-bergen) går gjennom tallene bak. Klar til å bestille? Se min [foto- og videotjeneste](/tjenester/foto-og-videografi), eller [ta kontakt](/kontakt) for et konkret pristilbud tilpasset ditt behov.
     `.trim(),
   },
   {
@@ -1434,17 +1434,17 @@ E-post har en gjennomsnittlig ROI på 3 600 %. De fleste Bergen-bedrifter samler
 
 En blogg med SEO-optimaliserte artikler er en langsiktig maskin for gratis trafikk. En artikkel som rangerer på side 1 kan gi hundrevis av besøkende månedlig, år etter år, uten løpende annonsekostnader.
 
-## Vår anbefaling for Bergen-bedrifter
+## Min anbefaling for Bergen-bedrifter
 
 Start med å optimalisere Google Business Profile og nettsiden, bygg e-postliste og vær konsekvent på 1–2 sosiale plattformer, test Google Ads, og bygg bloggen gradvis med kvalitetsartikler.
 
-Lurer du på hvor du bør starte for din spesifikke bedrift? Se våre [tjenester for digital markedsføring i Bergen](/tjenester) eller kontakt Frameflow for en gratis strategisamtale.
+Lurer du på hvor du bør starte for din spesifikke bedrift? Se mine [tjenester for digital markedsføring i Bergen](/tjenester) eller kontakt Frameflow for en gratis strategisamtale.
     `.trim(),
   },
   {
     slug: 'hva-koster-webdesign-bergen-prisguide-2025',
     title: 'Nettside-investering i Bergen: Hva gir webdesign deg tilbake i ROI?',
-    excerpt: 'En nettside er ikke en utgift – det er en investering. Vi viser Bergen-bedrifter hvordan de beregner ROI på webdesign og hva som faktisk driver avkastning.',
+    excerpt: 'En nettside er ikke en utgift – det er en investering. Jeg viser Bergen-bedrifter hvordan de beregner ROI på webdesign og hva som faktisk driver avkastning.',
     category: 'Webdesign',
     date: '10. mars 2026',
     updatedAt: '2026-03-10',
@@ -1455,7 +1455,7 @@ Lurer du på hvor du bør starte for din spesifikke bedrift? Se våre [tjenester
     content: `
 ## Nettside som investering – ikke utgift
 
-De fleste Bergen-bedrifter spør «hva koster en nettside?» – og vi har en egen [prisoversikt for nettsider i Bergen](/blogg/nettside-pris-bergen) som svarer på akkurat det. Men det riktige spørsmålet er ofte: «hva gir nettsiden meg tilbake?»
+De fleste Bergen-bedrifter spør «hva koster en nettside?» – og jeg har en egen [prisoversikt for nettsider i Bergen](/blogg/nettside-pris-bergen) som svarer på akkurat det. Men det riktige spørsmålet er ofte: «hva gir nettsiden meg tilbake?»
 
 En nettside til 60 000 kr som genererer to nye kunder i måneden – hver verdt 5 000 kr – er nedbetalt på 6 måneder. Deretter tjener den penger hvert eneste år uten ekstra kostnad.
 
@@ -1485,7 +1485,7 @@ Bergen-bedrifter som rangerer i topp 3 på Google for relevante søk, kan forven
 
 ### 2. Konverteringsrate
 
-Det nytter lite å drive trafikk til en side som ikke konverterer. En profesjonelt designet nettside med tydelig CTA, sosialt bevis og rask lastetid konverterer 3–8 % av besøkende til leads. En dårlig side konverterer 0,5–1 %. Vil du vite hva som faktisk driver konvertering, har vi brutt det ned i [seks elementer som gjør nettsiden til en salgsmaskin](/blogg/webdesign-bergen-nettside-som-konverterer).
+Det nytter lite å drive trafikk til en side som ikke konverterer. En profesjonelt designet nettside med tydelig CTA, sosialt bevis og rask lastetid konverterer 3–8 % av besøkende til leads. En dårlig side konverterer 0,5–1 %. Vil du vite hva som faktisk driver konvertering, har jeg brutt det ned i [seks elementer som gjør nettsiden til en salgsmaskin](/blogg/webdesign-bergen-nettside-som-konverterer).
 
 Differansen er enorm: 100 besøkende per dag gir enten 5 eller 80 leads i måneden.
 
@@ -1519,11 +1519,11 @@ Dette forutsetter at nettsiden er SEO-optimalisert og designet for konvertering 
 - Bransjer uten lokal søkeetterspørsel på nett
 - Bedrifter uten ressurser til å følge opp nye leads
 
-## Vår anbefaling
+## Min anbefaling
 
 Invester i en [nettside som er bygget for å rangere og konvertere](/tjenester/webdesign) – ikke bare se bra ut. En nettside uten SEO og konverteringsdesign er som et utstillingsvindu i en gate uten trafikk: vakker, men ulønnsom.
 
-Hos Frameflow bygger vi nettsider der avkastning er målet fra dag én. [Ta kontakt](/kontakt) for en gratis gjennomgang av hva din Bergen-bedrift kan forvente i ROI fra en ny nettside.
+Hos Frameflow bygger jeg nettsider der avkastning er målet fra dag én. [Ta kontakt](/kontakt) for en gratis gjennomgang av hva din Bergen-bedrift kan forvente i ROI fra en ny nettside.
     `.trim(),
   },
   {
@@ -1540,7 +1540,7 @@ Hos Frameflow bygger vi nettsider der avkastning er målet fra dag én. [Ta kont
     content: `
 ## Å velge riktig byrå er avgjørende
 
-Bergen har et voksende marked av digitale byråer og frilanser. Valget du tar her kan ha stor innvirkning på veksten din – i begge retninger. Her er hva vi mener du bør se etter.
+Bergen har et voksende marked av digitale byråer og frilanser. Valget du tar her kan ha stor innvirkning på veksten din – i begge retninger. Her er hva jeg mener du bør se etter.
 
 ## 1. Spesialisering vs. bredde
 
@@ -1550,7 +1550,7 @@ Hvis du trenger en komplett digital tilstedeværelse bygget opp fra bunnen, er e
 
 ## 2. Hvem gjør faktisk jobben?
 
-Dette er et kritisk spørsmål. Mange byråer selger prosjektet via erfarne folk – og leverer via juniorer eller outsourcer arbeidet. Spør direkte: "Hvem vil jobbe på kontoen vår dag til dag?"
+Dette er et kritisk spørsmål. Mange byråer selger prosjektet via erfarne folk – og leverer via juniorer eller outsourcer arbeidet. Spør direkte: "Hvem vil jobbe på kontoen min dag til dag?"
 
 Hos Frameflow er svaret alltid: Ivan. Én person, full ansvarlighet.
 
@@ -1568,16 +1568,16 @@ Spør om konkrete resultater: Rangerer de nettsidene sine kunder på Google? Kan
 
 ## Hva Frameflow tilbyr Bergen-bedrifter
 
-Vi er et lite byrå med én kontaktperson, fast pris, fornøyd garanti og dyp lokalkunnskap om Bergen. Vi tar på oss 2–3 nye prosjekter i måneden – og prioriterer bedrifter vi tror vi kan hjelpe til å vokse.
+Frameflow er et lite byrå med én kontaktperson, fast pris, fornøydgaranti og dyp lokalkunnskap om Bergen. Jeg tar på meg 2–3 nye prosjekter i måneden – og prioriterer bedrifter jeg tror jeg kan hjelpe til å vokse.
 
-Se hva vi tilbyr på våre [tjenestesider](/tjenester), eller book en gratis samtale og se om vi passer for deg.
+Se hva jeg tilbyr på mine [tjenestesider](/tjenester), eller book en gratis samtale og se om jeg passer for deg.
     `.trim(),
   },
   {
     slug: 'app-utvikling-pris-bergen-2026',
     title: 'Hva koster apputvikling i Bergen? Komplett prisguide 2026',
     excerpt: 'Prisen på en app varierer enormt – fra 45 000 kr for en MVP til 500 000+ for fullskala løsninger. Her er hva som påvirker prisen og hva du får for pengene.',
-    category: 'App utvikling',
+    category: 'Apputvikling',
     date: '8. mai 2026',
     updatedAt: '2026-05-08',
     readTime: '8 min',
@@ -1586,7 +1586,7 @@ Se hva vi tilbyr på våre [tjenestesider](/tjenester), eller book en gratis sam
     content: `
 ## Hva koster en app i Bergen?
 
-Det korte svaret: mellom 45 000 og 500 000+ kr, avhengig av hva du vil bygge. Det lange svaret krever at vi ser på hva som faktisk driver prisen – og hva du bør forvente fra en seriøs leverandør.
+Det korte svaret: mellom 45 000 og 500 000+ kr, avhengig av hva du vil bygge. Det lange svaret krever at jeg ser på hva som faktisk driver prisen – og hva du bør forvente fra en seriøs leverandør.
 
 Her er en realistisk prisoversikt for apputvikling i Bergen i 2026:
 
@@ -1610,7 +1610,7 @@ Tips: Start med én ting appen skal gjøre bedre enn noe annet. Det er MVP-filos
 
 Native apper (separat kodebase for iOS og Android) er dyrest, men gir best ytelse. Hybride rammeverk som React Native og Flutter lar deg bygge for begge plattformer fra én kodebase – og er derfor langt mer kostnadseffektive for de fleste Bergen-bedrifter.
 
-Hos Frameflow bygger vi i React Native og Flutter for mobilapper, og Next.js for webapplikasjoner. Valget avhenger av hva som gir best resultat for ditt prosjekt.
+Hos Frameflow bygger jeg i React Native og Flutter for mobilapper, og Next.js for webapplikasjoner. Valget avhenger av hva som gir best resultat for ditt prosjekt.
 
 ### 3. Backend og integrasjoner
 
@@ -1631,7 +1631,7 @@ Prisene varierer enormt mellom:
 
 ## MVP – din beste investering
 
-En MVP (Minimum Viable Product) er en testversjon med kun kjernefunksjonene. Hos Frameflow leverer vi en testbar MVP på 2–4 uker.
+En MVP (Minimum Viable Product) er en testversjon med kun kjernefunksjonene. Hos Frameflow leverer jeg en testbar MVP på 2–4 uker.
 
 Fordelen? Du kan validere idéen med ekte brukere før du investerer 200 000 kr i full utvikling. Mange av Bergens mest vellykkede digitale produkter startet som en enkel MVP.
 
@@ -1647,9 +1647,9 @@ Når du kontakter et apputviklingsbyrå i Bergen, bør tilbudet alltid inkludere
 
 ## Apputvikling i Bergen med Frameflow
 
-Frameflow bygger skreddersydde apper for Bergen-bedrifter. Vi gir alltid fast pris, starter med MVP, og leverer kode du eier. Priser fra 45 000 kr.
+Frameflow bygger skreddersydde apper for Bergen-bedrifter. Jeg gir alltid fast pris, starter med MVP, og leverer kode du eier. Priser fra 45 000 kr.
 
-Les mer om vår [apputvikling i Bergen](/tjenester/app-utvikling), eller ta kontakt for en gratis samtale om prosjektet ditt – du får et konkret prisestimat innen 24 timer. Mange app-prosjekter starter med et [nettsted som konverterer](/tjenester/webdesign) – vi tilbyr begge deler under ett tak.
+Les mer om min [apputvikling i Bergen](/tjenester/app-utvikling), eller ta kontakt for en gratis samtale om prosjektet ditt – du får et konkret prisestimat innen 24 timer. Mange app-prosjekter starter med et [nettsted som konverterer](/tjenester/webdesign) – jeg tilbyr begge deler under ett tak.
     `.trim(),
   },
   {
@@ -1732,7 +1732,7 @@ Du skal alltid eie alle logofiler og opphavsretten etter levering. Be om dette s
 
 Nå vet du hva du bør se etter, hva du bør betale, og spørsmålene du skal stille. Neste steg er å finne riktig leverandør for deg.
 
-Se hva [Frameflow tilbyr innen branding og logodesign](/tjenester/branding) – eller [ta kontakt](/kontakt) for å høre om vi passer for prosjektet ditt. Etter at logoen er på plass, er neste steg gjerne en [profesjonell nettside i Bergen](/tjenester/webdesign) som presenterer merkevaren din korrekt.
+Se hva [Frameflow tilbyr innen branding og logodesign](/tjenester/branding) – eller [ta kontakt](/kontakt) for å høre om jeg passer for prosjektet ditt. Etter at logoen er på plass, er neste steg gjerne en [profesjonell nettside i Bergen](/tjenester/webdesign) som presenterer merkevaren din korrekt.
     `.trim(),
   },
   {
@@ -1785,7 +1785,7 @@ Har dere Google-anmeldelser? Er dere nevnt i lokale nyheter, bransjenettverk ell
 
 Kjenner du deg igjen i ett eller to av tegnene, er det ofte nok å rette opp nettopp de tingene – strukturert data og NAP-konsistens kan for eksempel rettes uten en stor ombygging. Kjenner du deg igjen i tre eller flere, er det som regel et tegn på at nettsiden aldri har vært bygget med AI-synlighet i tankene, og en helhetlig gjennomgang lønner seg.
 
-Hos Frameflow starter vi alltid med akkurat denne kartleggingen – vi sjekker hvordan ChatGPT, Perplexity og Google AI Overviews i dag omtaler (eller overser) bedriften din, før vi bygger en plan for [AI SEO og Generative Engine Optimization](/tjenester/ai-seo). Det bygger videre på – og krever ikke at du dropper – klassisk [SEO](/tjenester/seo), som fortsatt er fundamentet AI-systemene henter mye av informasjonen sin fra.
+Hos Frameflow starter jeg alltid med akkurat denne kartleggingen – jeg sjekker hvordan ChatGPT, Perplexity og Google AI Overviews i dag omtaler (eller overser) bedriften din, før jeg bygger en plan for [AI SEO og Generative Engine Optimization](/tjenester/ai-seo). Det bygger videre på – og krever ikke at du dropper – klassisk [SEO](/tjenester/seo), som fortsatt er fundamentet AI-systemene henter mye av informasjonen sin fra.
 
 ## Ofte stilte spørsmål
 
@@ -1803,7 +1803,7 @@ Enkel strukturert data kan settes opp selv med riktig verktøy og noe teknisk ko
 
 ### Hvor ofte bør jeg sjekke om bedriften min dukker opp i AI-svar?
 
-Vi anbefaler en enkel sjekk hver 1.–2. måned, siden AI-modellene oppdateres og endrer seg jevnlig. En grundigere gjennomgang, gjerne kombinert med klassiske SEO-tall fra Search Console, bør gjøres kvartalsvis.
+Jeg anbefaler en enkel sjekk hver 1.–2. måned, siden AI-modellene oppdateres og endrer seg jevnlig. En grundigere gjennomgang, gjerne kombinert med klassiske SEO-tall fra Search Console, bør gjøres kvartalsvis.
     `.trim(),
   },
 ]
@@ -1905,7 +1905,7 @@ export const projects: Project[] = [
     },
     description: 'Løpende nettsidevedlikehold og SEO-opprydning for Betlehem, Bergens Indremisjon sin Webflow-side.',
     fullDescription:
-      'Frameflow tok over det løpende vedlikeholdet av nettsiden til Betlehem, Bergens Indremisjon – bygget på Webflow. Vi holder kalender, arrangementer og innhold oppdatert, følger opp tekniske endringer fortløpende, og har gått gjennom nettsidens SEO-grunnlag som hadde svekket seg noe over tid.',
+      'Frameflow tok over det løpende vedlikeholdet av nettsiden til Betlehem, Bergens Indremisjon – bygget på Webflow. Jeg holder kalender, arrangementer og innhold oppdatert, følger opp tekniske endringer fortløpende, og har gått gjennom nettsidens SEO-grunnlag som hadde svekket seg noe over tid.',
     challenge: 'Nettsiden hadde mistet noe av sin SEO-helse over tid – metadata, strukturert data og tekniske detaljer trengte en gjennomgang for at Betlehem skulle være synlige for de som søker etter fellesskap, arrangementer og trosinnhold i Bergen.',
     tags: ['Webflow', 'SEO', 'Vedlikehold'],
     location: 'Bergen, Norge',
@@ -1951,9 +1951,9 @@ export const projects: Project[] = [
     },
     description: 'Musikkplattform for artister – dele musikk, samarbeid og arrangementer',
     fullDescription:
-      'h-orbit er en musikkplattform designet for spirende artister. Vi bygde en intuitiv app hvor musikere kan dele musikken sin, finne samarbeidsmuligheter med andre artister, oppdage arrangementer og musikkrelaterte muligheter – alt på ett sted.',
+      'h-orbit er en musikkplattform designet for spirende artister. Jeg bygde en intuitiv app hvor musikere kan dele musikken sin, finne samarbeidsmuligheter med andre artister, oppdage arrangementer og musikkrelaterte muligheter – alt på ett sted.',
     challenge: 'Unge musikere manglet en sentralisert plass for å dele musikken sin, finne samarbeid og oppdage relevante arrangementer. De måtte bruke flere plattformer (SoundCloud, Instagram, e-post) og mistet ofte muligheter.',
-    tags: ['App utvikling', 'Branding'],
+    tags: ['Apputvikling', 'Branding'],
     location: 'Amsterdam, Nederland',
     year: '2026',
     results: [
@@ -1971,18 +1971,18 @@ export const projects: Project[] = [
       titleEn: 'h-orbit – Music platform for artists | Frameflow',
       descNo: 'Frameflow bygde h-orbit, en musikkplattform for artister i startfasen: del musikk, finn samarbeid og oppdag arrangementer. Se prosjektet.',
       descEn: 'Frameflow built h-orbit, a music platform for emerging artists: share music, find collaborators and discover events. See the project.',
-      keywordsNo: ['h-orbit', 'musikkplattform', 'app utvikling Bergen', 'Frameflow'],
+      keywordsNo: ['h-orbit', 'musikkplattform', 'apputvikling Bergen', 'Frameflow'],
       keywordsEn: ['h-orbit', 'music platform app', 'app development Bergen', 'Frameflow'],
-      ogImage: 'https://www.frameflow.no/og?title=h-orbit+%E2%80%93+Musikkplattform+for+artister&label=App+utvikling',
+      ogImage: 'https://www.frameflow.no/og?title=h-orbit+%E2%80%93+Musikkplattform+for+artister&label=Apputvikling',
       schemaName: 'h-orbit – Musikkplattform for artister',
       schemaDescription: 'En musikkplattform som samler artister og fans på ett sted.',
       dateCreated: '2025',
-      schemaKeywords: 'App utvikling, Branding, React, Full-stack, musikk, artister',
+      schemaKeywords: 'Apputvikling, Branding, React, Full-stack, musikk, artister',
       schemaLocation: 'Bergen, Norge',
     },
     faqs: [
       { q: 'Hva er h-orbit?', a: 'h-orbit er en musikkplattform for artister, bygget av Frameflow. Plattformen lar musikere dele musikken sin, finne samarbeidspartnere og oppdage arrangementer – alt på ett sted.' },
-      { q: 'Hvilke tjenester leverte Frameflow til h-orbit?', a: 'Frameflow sto for app utvikling og branding av h-orbit, fra idé til lansert plattform.' },
+      { q: 'Hvilke tjenester leverte Frameflow til h-orbit?', a: 'Frameflow sto for apputvikling og branding av h-orbit, fra idé til lansert plattform.' },
       { q: 'Hvilke resultater har h-orbit oppnådd?', a: 'h-orbit har over 2000 artister på plattformen, 500+ samarbeidsprosjekter startet, 98% app-oppetid og over 1000 arrangementer oppdaget per måned.' },
       { q: 'Hvor er h-orbit basert?', a: 'h-orbit er basert i Amsterdam, Nederland. Frameflow har base i Bergen, men jobber like gjerne med kunder i resten av Norge og internasjonalt.' },
     ],
@@ -2001,7 +2001,6 @@ export const projects: Project[] = [
     results: [
       'Moderne og konverteringsfokusert nettside lansert',
       'Tydelig visuell identitet og brand guidelines levert',
-      'Markant økning i brukerregistreringer etter lansering',
     ],
     image: {
       src: '/projects-sportsbytte.webp',
@@ -2024,7 +2023,7 @@ export const projects: Project[] = [
     faqs: [
       { q: 'Hva er Sportsbytte?', a: 'Sportsbytte er en norsk plattform for kjøp, salg og bytte av brukt sportsutstyr. Frameflow bygget en ny nettside og visuell identitet for plattformen.' },
       { q: 'Hvilke tjenester leverte Frameflow til Sportsbytte?', a: 'Frameflow leverte webdesign, branding og SEO for Sportsbytte – en komplett digital relansering av plattformen.' },
-      { q: 'Hvilke resultater fikk Sportsbytte etter relanseringen?', a: 'Sportsbytte fikk en moderne, konverteringsfokusert nettside, en tydelig visuell identitet med brand guidelines, og en markant økning i brukerregistreringer etter lansering.' },
+      { q: 'Hvilke resultater fikk Sportsbytte etter relanseringen?', a: 'Sportsbytte fikk en moderne, konverteringsfokusert nettside og en tydelig visuell identitet med brand guidelines.' },
       { q: 'Hvor er Sportsbytte basert?', a: 'Sportsbytte opererer i Norge. Frameflow er basert i Bergen og jobber med kunder i hele landet.' },
     ],
   },

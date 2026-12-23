@@ -426,7 +426,7 @@ export function SEOVisual({ visible }: { visible: boolean }) {
   )
 }
 
-// ── 07 AI Automasjon — Automation Pipeline Dashboard ─────────────────────
+// ── 07 AI-automasjon — Automation Pipeline Dashboard ─────────────────────
 export function AIVisual({ visible }: { visible: boolean }) {
   const automations = [
     { trigger: 'Webskjema', action: 'E-post svar', time: '0.4s', delay: 0.62 },

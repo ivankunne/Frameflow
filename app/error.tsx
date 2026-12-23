@@ -19,7 +19,7 @@ export default function Error({
       </span>
       <h1 className="display-text text-4xl lg:text-5xl text-fg mb-4">En uventet feil oppstod.</h1>
       <p className="text-fg-muted max-w-md mb-10 leading-relaxed">
-        Vi beklager ulempene. Prøv igjen, eller gå tilbake til forsiden.
+        Jeg beklager ulempene. Prøv igjen, eller gå tilbake til forsiden.
       </p>
       <div className="flex gap-3">
         <button

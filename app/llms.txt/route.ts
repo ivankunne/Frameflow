@@ -36,7 +36,7 @@ function build(): string {
   lines.push('# Frameflow')
   lines.push('')
   lines.push(
-    '> Frameflow er et markedsføringsbyrå og webbyrå i Bergen, Norge (org.nr. 936 600 018). Grunnlagt av Ivan Kunne. Vi hjelper bedrifter i Bergen, Vestland og Norge med webdesign (Webflow/Next.js), SEO, foto & video, sosiale medier, branding, apputvikling og AI-automasjon. Ingen oppstartsgebyr. Svar innen 24 timer. Telefon +47 99 85 37 81 · ivan@frameflow.no · Damsgårdsveien 83a, 5058 Bergen.',
+    '> Frameflow er et markedsføringsbyrå og webbyrå i Bergen, Norge (org.nr. 936 600 018). Grunnlagt av Ivan Kunne. Jeg hjelper bedrifter i Bergen, Vestland og Norge med webdesign (Webflow/Next.js), SEO, foto & video, sosiale medier, branding, apputvikling og AI-automasjon. Ingen oppstartsgebyr. Svar innen 24 timer. Telefon +47 99 85 37 81 · ivan@frameflow.no · Damsgårdsveien 83a, 5058 Bergen.',
   )
   lines.push('')
 
@@ -84,7 +84,7 @@ function build(): string {
   lines.push(`- [Kontakt / book gratis samtale](${BASE}/kontakt)`)
   lines.push(`- [Be om tilbud](${BASE}/tilbud)`)
   lines.push(`- [Gratis nettsidesjekk](${BASE}/nettsidesjekk): sjekker fart, mobil og synlighet på Google`)
-  lines.push(`- [Om oss](${BASE}/om-oss)`)
+  lines.push(`- [Om meg](${BASE}/om-oss)`)
   lines.push(`- Full AI-oppsummering: [${BASE}/llms-full.txt](${BASE}/llms-full.txt)`)
   lines.push(`- English site: [${BASE}/en](${BASE}/en)`)
   lines.push('')

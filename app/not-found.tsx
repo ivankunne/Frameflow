@@ -51,7 +51,7 @@ export default function NotFound() {
                 { href: '/tjenester', label: 'Tjenester' },
                 { href: '/prosjekter', label: 'Prosjekter' },
                 { href: '/blogg', label: 'Blogg' },
-                { href: '/om-oss', label: 'Om oss' },
+                { href: '/om-oss', label: 'Om meg' },
                 { href: '/tilbud', label: 'Be om tilbud' },
               ].map((l) => (
                 <Link key={l.href} href={l.href} style={{ fontSize: '0.875rem', color: '#6c6c6c', textDecoration: 'none', fontWeight: 500 }}>

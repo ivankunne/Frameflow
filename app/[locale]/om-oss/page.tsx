@@ -8,12 +8,12 @@ type Props = { params: Promise<{ locale: string }> }
 
 const metaByLocale = {
   no: {
-    title: 'Om oss – Markedsføringsbyrå og webbyrå i Bergen | Frameflow',
+    title: 'Om meg – Markedsføringsbyrå og webbyrå i Bergen | Frameflow',
     description: 'Møt Ivan Kunne bak Frameflow – webbyrå og markedsføringsbyrå i Bergen. Webdesign, SEO, sosiale medier og branding. Én kontaktperson, full ansvarlighet.',
     keywords: ['markedsføringsbyrå Bergen', 'webbyrå Bergen', 'Ivan Kunne Frameflow', 'digitalbyrå Bergen'],
   },
   en: {
-    title: 'About us – Digital agency in Bergen, Norway | Frameflow',
+    title: 'About me – Digital agency in Bergen, Norway | Frameflow',
     description: 'Meet Ivan Kunne behind Frameflow — a digital agency in Bergen. Web design, SEO, social media and branding. One point of contact, full accountability.',
     keywords: ['digital agency Bergen', 'web agency Bergen Norway', 'Ivan Kunne Frameflow', 'marketing agency Bergen'],
   },
@@ -47,7 +47,7 @@ export default async function OmOssPage({ params }: Props) {
   setRequestLocale(locale)
   const breadcrumbSchema = buildBreadcrumbSchema(locale, [
     HOME_CRUMB,
-    { name: 'Om oss', nameEn: 'About', noPath: '/om-oss', enPath: '/about' },
+    { name: 'Om meg', nameEn: 'About', noPath: '/om-oss', enPath: '/about' },
   ])
   return (
     <>

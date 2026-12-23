@@ -12,7 +12,7 @@ const PILL_COLORS: Record<string, string> = {
   Branding:         '#f59e0b',
   'Sosiale medier': '#8b5cf6',
   'Foto og video':   '#ec4899',
-  'App utvikling':  '#06b6d4',
+  'Apputvikling':  '#06b6d4',
   Markedsføring:    '#2172b5',
 }
 

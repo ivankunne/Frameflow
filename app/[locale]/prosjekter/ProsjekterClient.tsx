@@ -7,29 +7,16 @@ import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
 import { clientTone, CtaPanel, PageHero, primaryButton, tones } from '@/components/ui/kit'
 import type { Project } from '@/lib/data'
+import { tagLabel } from '@/lib/projectTags'
 
 /** What a card needs; the page passes only this, so the full articles stay on the server */
 export type ProjectCardData = Pick<Project, 'slug' | 'title' | 'tags' | 'description' | 'image' | 'location'> & { result?: string }
-
-// English labels for tags actually used in lib/data.ts — filters are derived from
-// the live project list so a tag with zero remaining projects never shows up.
-const TAG_LABEL_EN: Record<string, string> = {
-  Webdesign: 'Web design',
-  'App utvikling': 'App development',
-  Branding: 'Branding',
-  'Sosiale medier': 'Social media',
-  SEO: 'SEO',
-  'Full-stack': 'Full-stack',
-  React: 'React',
-  Nettbutikk: 'Online store',
-  Vedlikehold: 'Maintenance',
-}
 
 export default function ProsjekterClient({ projects }: { projects: ProjectCardData[] }) {
   const t = useTranslations('projects')
   const isEn = useLocale() === 'en'
   const [active, setActive] = useState<string | null>(null)
-  const label = (tag: string) => (isEn ? TAG_LABEL_EN[tag] ?? tag : tag)
+  const label = (tag: string) => tagLabel(tag, isEn ? 'en' : 'no')
   const tags = Array.from(new Set(projects.flatMap((p) => p.tags)))
   const shown = projects.filter((p) => !active || p.tags.includes(active))
 
@@ -71,7 +58,7 @@ export default function ProsjekterClient({ projects }: { projects: ProjectCardDa
                   className={`${tones[tone].field} group relative grid overflow-hidden rounded-[2rem] lg:min-h-[min(44rem,82vh)] ${i % 2 ? 'lg:grid-cols-[1.75fr_1fr]' : 'lg:grid-cols-[1fr_1.75fr]'}`}
                 >
                   <span className={`relative z-10 flex flex-col gap-4 p-7 md:p-12 lg:justify-between lg:pr-0 ${i % 2 ? 'lg:order-2 lg:pl-4 lg:pr-12' : ''}`}>
-                    <span className="text-lg font-semibold">{project.tags.join(', ')}</span>
+                    <span className="text-lg font-semibold">{project.tags.map(label).join(', ')}</span>
                     <span className="block">
                       <h2 className="display-text text-[clamp(2.25rem,4.4vw,4.75rem)] !font-semibold !leading-[1]">{project.title}</h2>
                       <span className="mt-4 block max-w-[40ch] text-lg leading-relaxed md:text-xl md:leading-relaxed">{project.description}</span>

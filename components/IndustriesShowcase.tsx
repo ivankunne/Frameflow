@@ -12,8 +12,8 @@ export default function IndustriesShowcase({ locale }: { locale: string }) {
         </p>
         <h2 className={`${h2Class} mb-10 max-w-[22ch]`}>
           {isEn
-            ? 'We also build websites tailored to specific industries'
-            : 'Vi bygger også nettsider skreddersydd for spesifikke bransjer'}
+            ? 'I also build websites tailored to specific industries'
+            : 'Jeg bygger også nettsider skreddersydd for spesifikke bransjer'}
         </h2>
         <div className="flex flex-wrap gap-3">
           {industryList.map((i) => (

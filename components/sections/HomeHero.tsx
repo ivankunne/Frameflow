@@ -102,7 +102,7 @@ export default function HomeHero() {
 
               <div className="bg-white border border-border rounded-xl p-3.5 shadow-card relative overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500" />
-                <p className="text-[9px] font-semibold text-fg-muted uppercase tracking-widest mb-1">App utvikling</p>
+                <p className="text-[9px] font-semibold text-fg-muted uppercase tracking-widest mb-1">Apputvikling</p>
                 <p className="text-xs font-bold text-fg mb-3">h-orbit</p>
                 <div className="bg-gradient-to-br from-cyan-50 to-blue-50 rounded-lg p-2 mb-2">
                   <div className="flex items-center gap-1.5 mb-1.5">

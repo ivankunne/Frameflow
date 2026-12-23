@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: m.description,
     keywords: lang === 'en'
       ? ['AI automation Bergen', 'business automation Norway', 'AI chatbot Bergen', 'workflow automation', 'Frameflow']
-      : ['AI automasjon Bergen', 'bedriftsautomasjon Norge', 'AI chatbot Bergen', 'arbeidsflyt automatisering', 'Frameflow'],
+      : ['AI-automasjon Bergen', 'bedriftsautomasjon Norge', 'AI chatbot Bergen', 'arbeidsflyt automatisering', 'Frameflow'],
     alternates: buildAlternates('/tjenester/ai-automasjon', '/services/ai-automation', locale),
     openGraph: {
       type: 'website',

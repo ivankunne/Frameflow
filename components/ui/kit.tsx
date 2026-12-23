@@ -74,7 +74,7 @@ export function Crumbs({ items, label }: { items: { name: string; href?: string 
           {i > 0 && <span aria-hidden="true" className="opacity-60">/</span>}
           {href
             ? <Link href={href as any} className="flex min-h-[2rem] items-center underline-offset-4 hover:underline">{name}</Link>
-            : <span className="opacity-75">{name}</span>}
+            : <span>{name}</span>}
         </span>
       ))}
     </nav>

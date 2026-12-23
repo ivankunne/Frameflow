@@ -61,9 +61,9 @@ export default async function PersonvernPage({ params }: Props) {
           </div>
 
           <div>
-            <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">2. Hvilke opplysninger samler vi inn?</h2>
+            <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">2. Hvilke opplysninger samler jeg inn?</h2>
             <p className="mb-4">
-              Vi samler kun inn opplysninger du selv oppgir når du tar kontakt med oss via nettsiden:
+              Jeg samler kun inn opplysninger du selv oppgir når du tar kontakt med meg via nettsiden:
             </p>
             <ul className="flex flex-col gap-2">
               {[
@@ -80,7 +80,7 @@ export default async function PersonvernPage({ params }: Props) {
               ))}
             </ul>
             <p className="mt-4">
-              Vi samler ikke inn personopplysninger automatisk ved vanlig besøk på nettsiden, og vi bruker ikke tredjeparts sporingsverktøy som Google Analytics uten ditt samtykke.
+              Jeg samler ikke inn personopplysninger automatisk ved vanlig besøk på nettsiden, og jeg bruker ikke tredjeparts sporingsverktøy som Google Analytics uten ditt samtykke.
             </p>
           </div>
 
@@ -110,14 +110,14 @@ export default async function PersonvernPage({ params }: Props) {
           <div>
             <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">4. Lagring og sletting</h2>
             <p>
-              Vi lagrer dine opplysninger kun så lenge det er nødvendig for det formålet de ble samlet inn. Henvendelser der det ikke inngås avtale slettes normalt innen 12 måneder. Opplysninger knyttet til aktive kundeforhold oppbevares i henhold til regnskapslovens krav (5 år).
+              Jeg lagrer dine opplysninger kun så lenge det er nødvendig for det formålet de ble samlet inn. Henvendelser der det ikke inngås avtale slettes normalt innen 12 måneder. Opplysninger knyttet til aktive kundeforhold oppbevares i henhold til regnskapslovens krav (5 år).
             </p>
           </div>
 
           <div>
             <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">5. Informasjonskapsler (cookies)</h2>
             <p>
-              Nettsiden bruker funksjonelle informasjonskapsler som er nødvendige for at skjemaer og navigasjon skal fungere. Vi bruker ikke tredjeparts markedsføringscookies uten eksplisitt samtykke. Samtykket ditt lagres i nettleseren din og kan når som helst trekkes tilbake ved å slette nettleserens lagringsdata.
+              Nettsiden bruker funksjonelle informasjonskapsler som er nødvendige for at skjemaer og navigasjon skal fungere. Jeg bruker ikke tredjeparts markedsføringscookies uten eksplisitt samtykke. Samtykket ditt lagres i nettleseren din og kan når som helst trekkes tilbake ved å slette nettleserens lagringsdata.
             </p>
           </div>
 
@@ -128,10 +128,10 @@ export default async function PersonvernPage({ params }: Props) {
             </p>
             <ul className="flex flex-col gap-3">
               {[
-                ['Rett til innsyn', 'Du kan be om å se hvilke opplysninger vi har om deg.'],
+                ['Rett til innsyn', 'Du kan be om å se hvilke opplysninger jeg har om deg.'],
                 ['Rett til retting', 'Du kan be om å korrigere uriktige opplysninger.'],
                 ['Rett til sletting', 'Du kan be om at opplysningene dine slettes («retten til å bli glemt»).'],
-                ['Rett til begrensning', 'Du kan be oss om å begrense behandlingen av dine opplysninger.'],
+                ['Rett til begrensning', 'Du kan be meg om å begrense behandlingen av dine opplysninger.'],
                 ['Rett til å protestere', 'Du kan protestere mot behandling basert på berettiget interesse.'],
                 ['Rett til dataportabilitet', 'Du kan be om å motta dine opplysninger i et maskinlesbart format.'],
               ].map(([tittel, beskrivelse]) => (
@@ -145,16 +145,16 @@ export default async function PersonvernPage({ params }: Props) {
               ))}
             </ul>
             <p className="mt-4">
-              For å utøve dine rettigheter, kontakt oss på{' '}
+              For å utøve dine rettigheter, kontakt meg på{' '}
               <a href="mailto:ivan@frameflow.no" className="font-semibold text-flow underline underline-offset-4">ivan@frameflow.no</a>.
-              Vi svarer innen 30 dager.
+              Jeg svarer innen 30 dager.
             </p>
           </div>
 
           <div>
             <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">7. Klagerett</h2>
             <p>
-              Dersom du mener vi behandler dine personopplysninger i strid med GDPR, har du rett til å klage til{' '}
+              Dersom du mener jeg behandler dine personopplysninger i strid med GDPR, har du rett til å klage til{' '}
               <a
                 href="https://www.datatilsynet.no"
                 target="_blank"
@@ -170,7 +170,7 @@ export default async function PersonvernPage({ params }: Props) {
           <div>
             <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">8. Endringer</h2>
             <p>
-              Vi kan oppdatere denne personvernserklæringen ved behov. Datoen øverst på siden viser når den sist ble oppdatert. Vi oppfordrer deg til å lese erklæringen regelmessig.
+              Jeg kan oppdatere denne personvernserklæringen ved behov. Datoen øverst på siden viser når den sist ble oppdatert. Jeg oppfordrer deg til å lese erklæringen regelmessig.
             </p>
           </div>
 
@@ -178,7 +178,7 @@ export default async function PersonvernPage({ params }: Props) {
 
         <div data-nav="dark" className="rise mt-16 rounded-[2rem] bg-flow p-7 text-white md:p-10">
           <h3 className="display-text text-3xl !font-semibold">Spørsmål om personvern?</h3>
-          <p className="mt-3 text-lg">Ta kontakt med Ivan direkte – vi svarer raskt.</p>
+          <p className="mt-3 text-lg">Ta kontakt med Ivan direkte – jeg svarer raskt.</p>
           <Link href="/kontakt" className="btn-flow mt-7 bg-white text-ink">Ta kontakt</Link>
         </div>
       </div>

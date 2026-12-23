@@ -569,7 +569,7 @@ export function AppMockup({ visible }: { visible: boolean }) {
   )
 }
 
-// ─── 07 AI Automasjon: workflow pipeline ──────────────────────────────────
+// ─── 07 AI-automasjon: workflow pipeline ──────────────────────────────────
 export function AIMockup({ visible }: { visible: boolean }) {
   const steps = [
     { label: 'Ny henvendelse mottatt', color: '#4f46e5', bg: '#eef2ff', border: '#c7d2fe', icon: '↓' },
@@ -580,7 +580,7 @@ export function AIMockup({ visible }: { visible: boolean }) {
   return (
     <div className="h-44 bg-white rounded-xl border border-border overflow-hidden shadow-card">
       <div className="bg-bg-2 border-b border-border px-3 py-2 flex items-center justify-between">
-        <span className="text-[9px] font-bold uppercase tracking-widest text-fg-muted">AI Automasjon</span>
+        <span className="text-[9px] font-bold uppercase tracking-widest text-fg-muted">AI-automasjon</span>
         <div className="flex items-center gap-1.5 bg-green-50 border border-green-200 rounded-full px-2 py-0.5">
           <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
           <span className="text-[9px] font-semibold text-green-700">Aktiv</span>

@@ -6,6 +6,7 @@ import { Accordion, chipClass, Crumbs, Faq, h2Class, industryTone, objectTone, P
 import type { ObjectKey } from '@/components/home/serviceObjects'
 import type { IndustrySlug } from '@/lib/industryContent'
 import { getProject, getBlogPost } from '@/lib/data'
+import { localizeProject } from '@/lib/projectsEn'
 import { serviceName, type ServiceHref } from '@/lib/serviceNames'
 
 interface ServicePageProps {
@@ -62,10 +63,10 @@ export default function ServicePageTemplate({
   breadcrumbLabel,
   breadcrumbHref,
 }: ServicePageProps) {
-  const relatedProject = relatedProjectSlug ? getProject(relatedProjectSlug) : undefined
+  const locale = useLocale()
+  const relatedProject = relatedProjectSlug ? localizeProject(getProject(relatedProjectSlug)!, locale) : undefined
   const relatedBlog = relatedBlogSlug ? getBlogPost(relatedBlogSlug) : undefined
   const t = useTranslations('serviceTemplate')
-  const locale = useLocale()
   const object: ObjectKey = industry ? `butikk-${industry}` : objects[mockupType]
   const field = tone ?? (industry ? industryTone[industry] : objectTone[objects[mockupType]])
 

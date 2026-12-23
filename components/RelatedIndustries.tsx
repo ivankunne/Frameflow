@@ -9,7 +9,7 @@ export default function RelatedIndustries({ current, locale }: { current: Indust
   return (
     <Section tone="soft">
         <p className="mb-5 text-xl font-semibold">
-          {isEn ? 'We also build for' : 'Vi bygger også for'}
+          {isEn ? 'I also build for' : 'Jeg bygger også for'}
         </p>
         <div className="flex flex-wrap gap-3">
           {others.map((i) => (
