@@ -57,6 +57,12 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // Read from disk when a share image is drawn (lib/ogCard.tsx)
+  outputFileTracingIncludes: {
+    '/og': ['./assets/og/**', './public/Wordmark*.png'],
+    '/opengraph-image': ['./assets/og/**', './public/Wordmark*.png'],
+    '/\\[locale\\]/blogg/\\[slug\\]/opengraph-image': ['./assets/og/**', './public/Wordmark*.png'],
+  },
   async headers() {
     return [
       {

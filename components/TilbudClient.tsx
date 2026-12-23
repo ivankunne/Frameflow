@@ -2,8 +2,9 @@
 
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import { serviceHrefs, serviceId, serviceName } from '@/lib/serviceNames'
 import ObjectStage from '@/components/ui/ObjectStage'
 import { fieldClass, labelClass, ObjectFigure, Ticks } from '@/components/ui/kit'
 
@@ -17,6 +18,7 @@ const questionClass = 'display-text mb-8 text-fluid-row !font-semibold outline-n
 
 export default function TilbudClient() {
   const t = useTranslations('quote')
+  const locale = useLocale()
 
   const [step, setStep] = useState<Step>(1)
   const [selectedServices, setSelectedServices] = useState<string[]>([])
@@ -29,12 +31,7 @@ export default function TilbudClient() {
   const [epostError, setEpostError] = useState('')
   const [consent, setConsent] = useState(false)
 
-  const services = [
-    { id: 'webdesign', label: t('service1Label'), description: t('service1Desc') },
-    { id: 'foto-video', label: t('service2Label'), description: t('service2Desc') },
-    { id: 'sosiale-medier', label: t('service3Label'), description: t('service3Desc') },
-    { id: 'branding', label: t('service4Label'), description: t('service4Desc') },
-  ]
+  const services = serviceHrefs.map((href) => ({ id: serviceId(href), label: serviceName(href, locale), description: t(`services.${serviceId(href)}`) }))
 
   const budgets = [
     { id: 'under-10k', label: t('budget1') },

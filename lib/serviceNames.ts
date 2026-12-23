@@ -13,6 +13,10 @@ export const serviceNames = {
 } as const
 
 export type ServiceHref = keyof typeof serviceNames
+export const serviceHrefs = Object.keys(serviceNames) as ServiceHref[]
+
+/** The short id the quote form sends: "/tjenester/seo" is "seo" */
+export const serviceId = (href: ServiceHref) => href.slice('/tjenester/'.length)
 
 export const serviceName = (href: ServiceHref, locale: string) => serviceNames[href][locale === 'en' ? 'en' : 'no']
 

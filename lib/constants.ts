@@ -15,6 +15,7 @@ export const TIKTOK_URL = 'https://tiktok.com/@frameflow.no'
 // Gates analytics (GTM) loading — see CookieBanner.tsx and GoogleTagManager.tsx.
 export const COOKIE_CONSENT_KEY = 'ff_cookie_consent'
 export const CONSENT_ACCEPTED_EVENT = 'ff-consent-accepted'
+export const OPEN_CONSENT_EVENT = 'ff-consent-open'
 
 // ── Navigation ────────────────────────────────────────────────────────────────
 export const NAV_LINKS = [

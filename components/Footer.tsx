@@ -5,10 +5,9 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import CookieSettings from '@/components/CookieSettings'
 import { PHONE, PHONE_HREF, EMAIL, EMAIL_HREF, INSTAGRAM_URL, TIKTOK_URL } from '@/lib/constants'
-import { serviceName, serviceNames, type ServiceHref } from '@/lib/serviceNames'
-
-const serviceLinks = Object.keys(serviceNames) as ServiceHref[]
+import { serviceHrefs, serviceName } from '@/lib/serviceNames'
 
 export default function Footer() {
   const ref = useRef(null)
@@ -144,7 +143,7 @@ export default function Footer() {
           >
             <p className="font-semibold text-white mb-5">{t('servicesTitle')}</p>
             <ul className="flex flex-col md:gap-1.5">
-              {serviceLinks.map((href) => (
+              {serviceHrefs.map((href) => (
                 <li key={href}>
                   <Link href={href} className="inline-flex min-h-[2.75rem] items-center text-base text-white/70 hover:text-white transition-colors md:min-h-[1.75rem]">
                     {serviceName(href, locale)}
@@ -200,6 +199,7 @@ export default function Footer() {
             </div>
             <div className="flex items-center gap-4 flex-wrap">
               <Link href="/personvern" className="inline-flex min-h-[2.75rem] items-center text-xs text-white/70 hover:text-white transition-colors md:min-h-0">{t('privacy')}</Link>
+              <CookieSettings className="inline-flex min-h-[2.75rem] items-center text-xs text-white/70 hover:text-white transition-colors md:min-h-0">{t('cookies')}</CookieSettings>
               <span className="text-xs text-white/20">·</span>
               <p className="text-xs text-white/70">{t('location')}</p>
             </div>

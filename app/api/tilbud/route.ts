@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { serviceHrefs, serviceId, serviceName } from '@/lib/serviceNames'
 
 // ── Input constraints ──────────────────────────────────────────────────────────
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -8,7 +9,6 @@ const MAX_COMPANY     = 200
 const MAX_DESCRIPTION = 4000
 
 // ── Allowed enum values ───────────────────────────────────────────────────────
-const VALID_SERVICES: readonly string[]  = ['webdesign', 'foto-video', 'sosiale-medier', 'branding']
 const VALID_BUDGETS:  readonly string[]  = ['under-10k', '10-25k', '25-50k', 'over-50k']
 const VALID_TIMELINES: readonly string[] = ['asap', '1-2mnd', '3-6mnd', 'fleksibel']
 
@@ -41,12 +41,7 @@ function isRateLimited(ip: string): boolean {
 }
 
 // ── Human-readable labels (safe, hardcoded — never user-controlled) ───────────
-const SERVICE_LABELS: Record<string, string> = {
-  webdesign:       'Webdesign',
-  'foto-video':    'Foto og video',
-  'sosiale-medier':'Sosiale medier',
-  branding:        'Branding',
-}
+const SERVICE_LABELS: Record<string, string> = Object.fromEntries(serviceHrefs.map((href) => [serviceId(href), serviceName(href, 'no')]))
 const BUDGET_LABELS: Record<string, string> = {
   'under-10k': 'Under 10 000 kr',
   '10-25k':    '10 000 – 25 000 kr',
@@ -109,7 +104,7 @@ export async function POST(request: Request) {
 
     // ── Validate enums (whitelist only) ───────────────────────────────────────
     const servicesClean = (services as unknown[]).filter(
-      (s): s is string => typeof s === 'string' && VALID_SERVICES.includes(s)
+      (s): s is string => typeof s === 'string' && Object.hasOwn(SERVICE_LABELS, s)
     )
     if (servicesClean.length === 0) {
       return NextResponse.json({ error: 'Velg minst én tjeneste' }, { status: 400 })

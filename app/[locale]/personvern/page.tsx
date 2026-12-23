@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Crumbs, PageHero } from '@/components/ui/kit'
+import CookieSettings from '@/components/CookieSettings'
+import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF } from '@/lib/constants'
 import { JsonLd } from '@/components/JsonLd'
 import { buildBreadcrumbSchema, HOME_CRUMB } from '@/lib/seo'
 
@@ -28,161 +30,110 @@ export default async function PersonvernPage({ params }: Props) {
     HOME_CRUMB,
     { name: 'Personvern', nameEn: 'Privacy', noPath: '/personvern', enPath: '/privacy' },
   ])
+  const t = await getTranslations({ locale, namespace: 'privacy' })
+  const facts = [
+    [t('orgLabel'), t('orgName')],
+    [t('orgNrLabel'), t('orgNr')],
+    [t('addressLabel'), t('address')],
+    [t('emailLabel'), <a key="email" href={EMAIL_HREF} className={linkClass}>{EMAIL}</a>],
+    [t('phoneLabel'), <a key="phone" href={PHONE_HREF} className={linkClass}>{PHONE}</a>],
+  ]
   return (
     <>
-    <JsonLd data={breadcrumbSchema} />
-    <PageHero
-      tone="sage"
-      label="GDPR-informasjon"
-      title="Personvernserklæring"
-      lead="Sist oppdatert: mars 2026"
-      crumbs={<Crumbs label="Brødsmuler" items={[{ name: 'Hjem', href: '/' }, { name: 'Personvern' }]} />}
-    />
-    <section data-nav="light" className="overflow-clip bg-bg px-6 py-section text-ink">
-      <div className="mx-auto max-w-[46rem]">
-        <div className="space-y-14 text-lg leading-relaxed">
-
-          <div>
-            <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">1. Behandlingsansvarlig</h2>
-            <p>
-              Frameflow v/ Ivan Kunne er behandlingsansvarlig for personopplysninger som samles inn via denne nettsiden.
-            </p>
-            <div className="mt-4 space-y-1 rounded-3xl bg-bg-2 p-7">
-              <p><span className="font-semibold">Organisasjon:</span> Frameflow</p>
-              <p><span className="font-semibold">Org.nr:</span> 936 600 018</p>
-              <p><span className="font-semibold">Adresse:</span> Damsgårdsveien 83a, 5058 Bergen</p>
-              <p><span className="font-semibold">E-post:</span>{' '}
-                <a href="mailto:ivan@frameflow.no" className="font-semibold text-flow underline underline-offset-4">ivan@frameflow.no</a>
-              </p>
-              <p><span className="font-semibold">Telefon:</span>{' '}
-                <a href="tel:+4799853781" className="font-semibold text-flow underline underline-offset-4">+47 99 85 37 81</a>
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">2. Hvilke opplysninger samler jeg inn?</h2>
-            <p className="mb-4">
-              Jeg samler kun inn opplysninger du selv oppgir når du tar kontakt med meg via nettsiden:
-            </p>
-            <ul className="flex flex-col gap-2">
-              {[
-                'Navn',
-                'E-postadresse',
-                'Telefonnummer (valgfritt)',
-                'Bedriftsnavn (valgfritt)',
-                'Innholdet i meldingen eller tilbudsforespørselen din',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 ">
-                  <span aria-hidden="true" className="mt-[0.6em] h-2 w-2 shrink-0 rounded-full bg-flow" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4">
-              Jeg samler ikke inn personopplysninger automatisk ved vanlig besøk på nettsiden, og jeg bruker ikke tredjeparts sporingsverktøy som Google Analytics uten ditt samtykke.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">3. Formål og behandlingsgrunnlag</h2>
-            <p className="mb-4">
-              Opplysningene du oppgir brukes utelukkende til å besvare din henvendelse og eventuelt inngå et samarbeidsforhold.
-            </p>
-            <div className="overflow-hidden rounded-3xl bg-bg-2">
-              <div className="grid grid-cols-2 gap-4 bg-ink px-6 py-4 font-semibold text-white">
-                <span>Formål</span>
-                <span>Behandlingsgrunnlag</span>
+      <JsonLd data={breadcrumbSchema} />
+      <PageHero
+        tone="sage"
+        label={t('sublabel')}
+        title={t('title')}
+        lead={t('updated')}
+        crumbs={<Crumbs label={t('crumbLabel')} items={[{ name: t('crumbHome'), href: '/' }, { name: t('label') }]} />}
+      />
+      <section data-nav="light" className="overflow-clip bg-bg px-6 py-section text-ink">
+        <div className="mx-auto max-w-[46rem]">
+          <div className="space-y-14 text-lg leading-relaxed">
+            <Part title={t('s1Title')}>
+              <p>{t('s1Body')}</p>
+              <div className="mt-4 space-y-1 rounded-3xl bg-bg-2 p-7">
+                {facts.map(([label, value]) => <p key={String(label)}><span className="font-semibold">{label}</span> {value}</p>)}
               </div>
-              {[
-                ['Besvare henvendelser via kontaktskjema', 'Berettiget interesse (GDPR art. 6(1)(f))'],
-                ['Sende tilbud og prisinformasjon', 'Berettiget interesse / forhåndssamtykke'],
-                ['Oppfylle avtaler med kunder', 'Avtalens gjennomføring (GDPR art. 6(1)(b))'],
-              ].map(([formål, grunnlag]) => (
-                <div key={formål} className="grid grid-cols-2 gap-4 border-b border-ink/10 px-6 py-4 last:border-0">
-                  <span>{formål}</span>
-                  <span>{grunnlag}</span>
-                </div>
-              ))}
-            </div>
+            </Part>
+
+            <Part title={t('s2Title')}>
+              <p className="mb-4">{t('s2Intro')}</p>
+              <Bullets items={[t('s2Item1'), t('s2Item2'), t('s2Item3'), t('s2Item4')]} />
+              <p className="mt-4">{t('s2Check')}</p>
+              <p className="mt-4">{t('s2Outro')}</p>
+              <p className="mt-4">{t('s2Providers')}</p>
+            </Part>
+
+            <Part title={t('s3Title')}>
+              <p className="mb-4">{t('s3Body')}</p>
+              <table className="w-full table-fixed overflow-hidden rounded-3xl bg-bg-2 text-left">
+                <thead className="bg-ink text-white">
+                  <tr>{[t('s3ColPurpose'), t('s3ColBasis')].map((c) => <th key={c} scope="col" className="px-4 py-4 font-semibold hyphens-auto [overflow-wrap:anywhere] md:px-6">{c}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {([1, 2, 3, 4, 5] as const).map((n) => (
+                    <tr key={n} className="border-b border-ink/10 align-top last:border-0">
+                      <td className="px-4 py-4 hyphens-auto md:px-6">{t(`s3Row${n}Purpose`)}</td>
+                      <td className="px-4 py-4 hyphens-auto md:px-6">{t(`s3Row${n}Basis`)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Part>
+
+            <Part title={t('s4Title')}><p>{t('s4Body')}</p></Part>
+
+            <Part title={t('s5Title')}>
+              <p>{t('s5Body')}</p>
+              <CookieSettings className="btn-flow mt-6 bg-ink text-white">{t('s5Button')}</CookieSettings>
+            </Part>
+
+            <Part title={t('s6Title')}>
+              <p className="mb-4">{t('s6Intro')}</p>
+              <Bullets items={([1, 2, 3, 4, 5, 6] as const).map((n) => <span key={n}><span className="font-semibold">{t(`r${n}Title`)}: </span>{t(`r${n}Desc`)}</span>)} />
+              <p className="mt-4">{t.rich('s6Outro', { mail: (text) => <a href={EMAIL_HREF} className={linkClass}>{text}</a> })}</p>
+            </Part>
+
+            <Part title={t('s7Title')}>
+              <p>{t.rich('s7Body', { authority: (text) => <a href="https://www.datatilsynet.no" target="_blank" rel="noopener noreferrer" className={linkClass}>{text}</a> })}</p>
+            </Part>
+
+            <Part title={t('s8Title')}><p>{t('s8Body')}</p></Part>
           </div>
 
-          <div>
-            <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">4. Lagring og sletting</h2>
-            <p>
-              Jeg lagrer dine opplysninger kun så lenge det er nødvendig for det formålet de ble samlet inn. Henvendelser der det ikke inngås avtale slettes normalt innen 12 måneder. Opplysninger knyttet til aktive kundeforhold oppbevares i henhold til regnskapslovens krav (5 år).
-            </p>
+          <div data-nav="dark" className="rise mt-16 rounded-[2rem] bg-flow p-7 text-white md:p-10">
+            <h2 className="display-text text-3xl !font-semibold">{t('ctaTitle')}</h2>
+            <p className="mt-3 text-lg">{t('ctaDesc')}</p>
+            <Link href="/kontakt" className="btn-flow mt-7 bg-white text-ink">{t('ctaButton')}</Link>
           </div>
-
-          <div>
-            <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">5. Informasjonskapsler (cookies)</h2>
-            <p>
-              Nettsiden bruker funksjonelle informasjonskapsler som er nødvendige for at skjemaer og navigasjon skal fungere. Jeg bruker ikke tredjeparts markedsføringscookies uten eksplisitt samtykke. Samtykket ditt lagres i nettleseren din og kan når som helst trekkes tilbake ved å slette nettleserens lagringsdata.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">6. Dine rettigheter</h2>
-            <p className="mb-4">
-              Under GDPR har du følgende rettigheter knyttet til dine personopplysninger:
-            </p>
-            <ul className="flex flex-col gap-3">
-              {[
-                ['Rett til innsyn', 'Du kan be om å se hvilke opplysninger jeg har om deg.'],
-                ['Rett til retting', 'Du kan be om å korrigere uriktige opplysninger.'],
-                ['Rett til sletting', 'Du kan be om at opplysningene dine slettes («retten til å bli glemt»).'],
-                ['Rett til begrensning', 'Du kan be meg om å begrense behandlingen av dine opplysninger.'],
-                ['Rett til å protestere', 'Du kan protestere mot behandling basert på berettiget interesse.'],
-                ['Rett til dataportabilitet', 'Du kan be om å motta dine opplysninger i et maskinlesbart format.'],
-              ].map(([tittel, beskrivelse]) => (
-                <li key={tittel} className="flex items-start gap-4">
-                  <span aria-hidden="true" className="mt-[0.6em] h-2 w-2 shrink-0 rounded-full bg-flow" />
-                  <span>
-                    <span className="font-semibold">{tittel}: </span>
-                    <span>{beskrivelse}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4">
-              For å utøve dine rettigheter, kontakt meg på{' '}
-              <a href="mailto:ivan@frameflow.no" className="font-semibold text-flow underline underline-offset-4">ivan@frameflow.no</a>.
-              Jeg svarer innen 30 dager.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">7. Klagerett</h2>
-            <p>
-              Dersom du mener jeg behandler dine personopplysninger i strid med GDPR, har du rett til å klage til{' '}
-              <a
-                href="https://www.datatilsynet.no"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-flow underline underline-offset-4"
-              >
-                Datatilsynet
-              </a>
-              {' '}(datatilsynet.no).
-            </p>
-          </div>
-
-          <div>
-            <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">8. Endringer</h2>
-            <p>
-              Jeg kan oppdatere denne personvernserklæringen ved behov. Datoen øverst på siden viser når den sist ble oppdatert. Jeg oppfordrer deg til å lese erklæringen regelmessig.
-            </p>
-          </div>
-
         </div>
-
-        <div data-nav="dark" className="rise mt-16 rounded-[2rem] bg-flow p-7 text-white md:p-10">
-          <h3 className="display-text text-3xl !font-semibold">Spørsmål om personvern?</h3>
-          <p className="mt-3 text-lg">Ta kontakt med Ivan direkte – jeg svarer raskt.</p>
-          <Link href="/kontakt" className="btn-flow mt-7 bg-white text-ink">Ta kontakt</Link>
-        </div>
-      </div>
-    </section>
+      </section>
     </>
+  )
+}
+
+const linkClass = 'font-semibold text-flow underline underline-offset-4'
+
+function Part({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h2 className="display-text mb-4 text-[clamp(1.75rem,3vw,2.6rem)] !font-semibold">{title}</h2>
+      {children}
+    </div>
+  )
+}
+
+function Bullets({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ul className="flex flex-col gap-3">
+      {items.map((item, i) => (
+        <li key={i} className="flex items-start gap-4">
+          <span aria-hidden="true" className="mt-[0.6em] h-2 w-2 shrink-0 rounded-full bg-flow" />
+          {item}
+        </li>
+      ))}
+    </ul>
   )
 }

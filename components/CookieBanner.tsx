@@ -1,60 +1,72 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import { COOKIE_CONSENT_KEY, CONSENT_ACCEPTED_EVENT } from '@/lib/constants'
+import { COOKIE_CONSENT_KEY, CONSENT_ACCEPTED_EVENT, OPEN_CONSENT_EVENT } from '@/lib/constants'
+
+/** Google's own cookies go when the consent does. They sit on the domain or the host, so both are cleared. */
+function removeAnalyticsCookies() {
+  const root = location.hostname.split('.').slice(-2).join('.')
+  for (const name of document.cookie.split('; ').map((c) => c.split('=')[0])) {
+    if (!/^_g(a|id|at|cl)/.test(name)) continue
+    for (const domain of ['', `; domain=${location.hostname}`, `; domain=.${root}`]) document.cookie = `${name}=; path=/; max-age=0${domain}`
+  }
+}
 
 export default function CookieBanner() {
   const t = useTranslations('cookies')
   const [visible, setVisible] = useState(false)
+  const panel = useRef<HTMLDivElement>(null)
+  const opener = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
-    const consent = localStorage.getItem(COOKIE_CONSENT_KEY)
-    if (!consent) setVisible(true)
+    if (!localStorage.getItem(COOKIE_CONSENT_KEY)) setVisible(true)
+    const open = () => {
+      opener.current = document.activeElement as HTMLElement | null
+      flushSync(() => setVisible(true))
+      panel.current?.focus()
+    }
+    window.addEventListener(OPEN_CONSENT_EVENT, open)
+    return () => window.removeEventListener(OPEN_CONSENT_EVENT, open)
   }, [])
+
+  function close() {
+    setVisible(false)
+    opener.current?.focus({ preventScroll: true })
+    opener.current = null
+  }
 
   function accept() {
     localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted')
     window.dispatchEvent(new Event(CONSENT_ACCEPTED_EVENT))
-    setVisible(false)
+    close()
   }
 
   function reject() {
+    const withdrawn = localStorage.getItem(COOKIE_CONSENT_KEY) === 'accepted'
     localStorage.setItem(COOKIE_CONSENT_KEY, 'rejected')
-    setVisible(false)
+    close()
+    if (withdrawn) {
+      removeAnalyticsCookies()
+      // A script that is already running can only be stopped by loading the page without it
+      location.reload()
+    }
   }
 
   if (!visible) return null
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Informasjonskapsler"
-      className="fixed bottom-0 left-0 right-0 z-[60] p-4 sm:p-6"
-    >
-      <div className="max-w-3xl mx-auto bg-bg border border-border rounded-2xl shadow-card-hover px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
-        <p className="text-[0.8125rem] text-fg-muted flex-1 leading-snug">
+    <div ref={panel} role="dialog" aria-label={t('title')} tabIndex={-1} className="fixed inset-x-0 bottom-0 z-[60] p-3 outline-none sm:p-6">
+      <div className="mx-auto flex max-w-[56rem] flex-col gap-4 rounded-[1.75rem] bg-white p-5 text-ink shadow-card-hover ring-1 ring-ink/10 sm:flex-row sm:items-center sm:gap-8 sm:p-6">
+        <p className="flex-1 text-base leading-snug">
           {t('description')}{' '}
-          <Link href="/personvern" className="text-accent hover:underline font-medium">
-            {t('readMore')}
-          </Link>
-          .
+          <Link href="/personvern" className="font-semibold underline underline-offset-4 hover:no-underline">{t('readMore')}</Link>.
         </p>
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={reject}
-            className="text-sm font-medium text-fg-muted hover:text-fg border border-border px-4 py-2.5 rounded-lg transition-colors min-h-[44px] bg-bg-2"
-          >
-            {t('decline')}
-          </button>
-          <button
-            onClick={accept}
-            className="text-sm font-semibold bg-accent hover:bg-accent-hover text-white px-5 py-2.5 rounded-lg transition-colors min-h-[44px] shadow-blue-sm"
-          >
-            {t('accept')}
-          </button>
+        <div className="flex shrink-0 gap-2.5">
+          <button type="button" onClick={reject} className="btn-flow flex-1 bg-white text-ink ring-1 ring-inset ring-ink/50">{t('decline')}</button>
+          <button type="button" onClick={accept} className="btn-flow flex-1 bg-ink text-white">{t('accept')}</button>
         </div>
       </div>
     </div>
