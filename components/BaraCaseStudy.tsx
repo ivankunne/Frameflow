@@ -1,5 +1,6 @@
 import { Link } from '@/i18n/navigation'
 import CaseChoices from '@/components/CaseChoices'
+import SearchSnippets from '@/components/SearchSnippets'
 import { h2Class, Section, shell } from '@/components/ui/kit'
 
 /** Project body text is Norwegian only, like the other case studies */
@@ -55,22 +56,7 @@ export default function BaraCaseStudy() {
               <p>Forsiden svarer også på det leietakere pleier å lure på, som leieperiode, innflytting og hva som er inkludert.</p>
             </div>
           </div>
-          <ul className="grid gap-4">
-            {snippets.map((s) => (
-              <li key={s.path} className="rise rounded-3xl bg-bg-2 p-6 md:p-8">
-                <p className="text-base text-fg-muted">baraeiendom.no › {s.path}</p>
-                <p className="mt-1 text-xl font-semibold leading-snug text-flow md:text-2xl">{s.title}</p>
-                <p className="mt-2 text-lg leading-snug">{s.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div data-nav="light" className="rise mt-16 grid items-end gap-x-14 gap-y-6 rounded-[2rem] bg-client-bara p-7 text-ink md:mt-24 md:p-14 lg:grid-cols-[auto_1fr]">
-          <p className="display-text whitespace-nowrap text-[clamp(4.5rem,15vw,14rem)] !font-semibold !leading-[0.85] tabular-nums">1 000+</p>
-          <div>
-            <h2 className="display-text text-fluid-row !font-semibold">klikk fra Google på tre måneder</h2>
-            <p className="mt-3 max-w-[46ch] text-lg leading-relaxed">Høsten 2026 klikket folk seg inn på nettsiden fra Google-søk mer enn tusen ganger på tre måneder. Tallet er fra Google Search Console.</p>
-          </div>
+          <SearchSnippets site="baraeiendom.no" items={snippets} />
         </div>
         <div className="mt-10 flex flex-wrap gap-x-8">
           <Link href="/tjenester/webdesign" className="link-flow">Mer om webdesign</Link>

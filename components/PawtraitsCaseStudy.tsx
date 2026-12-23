@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import CaseChoices from '@/components/CaseChoices'
+import SearchSnippets from '@/components/SearchSnippets'
 import GoogleStars from '@/components/ui/GoogleStars'
 import { h2Class, Section, shell } from '@/components/ui/kit'
 import { GOOGLE_PROFILE } from '@/lib/constants'
@@ -23,6 +24,12 @@ const choices = [
   },
 ]
 
+const snippets = [
+  { path: 'agenda', title: 'Fotoshoot voor je huisdier – agenda & locaties | Pawtraits', text: 'Bekijk waar Pawtraits binnenkort fotoshoots houdt in dierenwinkels en tuincentra door heel Nederland en laat je hond, kat of konijn fotograferen.' },
+  { path: 'webshop', title: 'Huisdierportret bestellen – foto\'s van je huisdier | Pawtraits', text: 'Bestel je huisdierportret als losse foto, op kunststof, in een aluminium lijst of als digitaal bestand. Eenvoudig nabestellen met je fotonummer.' },
+  { path: 'voor-de-ondernemer', title: 'Dierenfotograaf in uw winkel – fotodag organiseren | Pawtraits', text: 'Een professionele dierenfotograaf in uw dierenwinkel of tuincentrum? Pawtraits organiseert fotodagen die klanten naar uw winkel trekken. Lees hoe het werkt.' },
+]
+
 const phone = 'overflow-hidden rounded-[clamp(1.25rem,2.6vw,2.5rem)] border-[clamp(0.25rem,0.5vw,0.5rem)] border-ink shadow-[0_2rem_5rem_-1rem_rgb(var(--color-ink)/0.6)]'
 
 export default function PawtraitsCaseStudy() {
@@ -34,7 +41,7 @@ export default function PawtraitsCaseStudy() {
           <h2 className={h2Class}>Før og etter at bildet blir tatt</h2>
           <div className="max-w-[58ch] space-y-5 text-xl leading-relaxed">
             <p>Pawtraits tar portretter av kjæledyr. Ikke i et studio, men i dyrebutikker og hagesentre over hele Nederland, der hunder, papegøyer og slanger får sin tur foran kameraet.</p>
-            <p>Selve fotograferingen klarer de fint selv. Nettsiden tar seg av resten: den viser hvor de kommer neste gang, og lar folk bestille bildet sitt etterpå. Jeg har laget nettside og nettbutikk i Shopify.</p>
+            <p>Selve fotograferingen klarer de fint selv. Nettsiden tar seg av resten: den viser hvor de kommer neste gang, og lar folk bestille bildet sitt etterpå. Jeg har laget nettside og nettbutikk i Shopify, og tatt meg av SEO.</p>
             <a href="https://www.paw-traits.nl" target="_blank" rel="noopener" className="link-flow">Besøk paw-traits.nl</a>
           </div>
         </div>
@@ -46,6 +53,19 @@ export default function PawtraitsCaseStudy() {
           <CaseChoices items={choices} />
         </div>
       </section>
+
+      <Section>
+        <div className="grid items-start gap-x-16 gap-y-12 lg:grid-cols-2">
+          <div className="lg:sticky lg:top-28">
+            <h2 className={h2Class}>Tre slags søk, tre sider</h2>
+            <div className="mt-6 max-w-[54ch] space-y-5 text-xl leading-relaxed">
+              <p>Noen vil vite når fotografen kommer i nærheten. Noen vil bestille et bilde de allerede har tatt. Og noen eier en butikk og vil ha en fotodag hos seg.</p>
+              <p>De søker etter helt forskjellige ting. Derfor har hver av dem fått sin egen side, med en tittel og beskrivelse på nederlandsk som svarer på akkurat det søket.</p>
+            </div>
+          </div>
+          <SearchSnippets site="paw-traits.nl" items={snippets} lang="nl" />
+        </div>
+      </Section>
 
       <section data-nav="dark" className="overflow-clip bg-client-pawtraits-deep py-section text-white">
         <div className={`${shell} grid items-center gap-x-16 gap-y-16 lg:grid-cols-[1.35fr_1fr]`}>
@@ -72,6 +92,7 @@ export default function PawtraitsCaseStudy() {
         <p className="mt-6 max-w-[54ch] text-xl leading-relaxed">Fortell hva du selger og hvordan kundene bestiller i dag, så ser vi på hva nettbutikken må kunne.</p>
         <div className="mt-8 flex flex-wrap gap-x-8">
           <Link href="/tjenester/webdesign" className="link-flow">Mer om webdesign</Link>
+          <Link href="/tjenester/seo" className="link-flow">Mer om SEO</Link>
           <Link href={{ pathname: '/blogg/[slug]', params: { slug: 'nettbutikk-bergen-ehandel' } }} className="link-flow">Les om nettbutikk i Bergen</Link>
         </div>
       </Section>

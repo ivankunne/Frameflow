@@ -11,7 +11,6 @@ export default function HomeTestimonials() {
 
   const testimonials = [
     { quote: t('t1'), name: t('t1Author'), jobTitle: t('t1JobTitle'), company: t('t1Role'), service: t('t1Service'), initials: 'TH' },
-    { quote: t('t2'), name: t('t2Author'), jobTitle: t('t2JobTitle'), company: t('t2Role'), service: t('t2Service'), initials: 'LH' },
   ]
 
   return (

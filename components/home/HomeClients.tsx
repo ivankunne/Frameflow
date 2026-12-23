@@ -8,7 +8,6 @@ import { gsap, useGSAP, MOTION_OK } from './motion'
 
 const quotes = [
   { id: 't3', tone: 'bg-client-pawtraits text-ink', google: true },
-  { id: 't2', tone: 'bg-client-horbit text-ink', google: false },
   { id: 't1', tone: 'bg-client-sportsbytte text-white', google: false },
 ] as const
 

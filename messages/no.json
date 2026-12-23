@@ -138,13 +138,8 @@
       "t1": "Frameflow ga Sportsbytte en profesjonell nettside og en visuell identitet vi er stolte av å vise frem. Resultatet er en moderne plattform som tiltrekker brukere og skaper engasjement – langt bedre enn det vi hadde før.",
       "t1Author": "Thomas H.",
       "t1Role": "Sportsbytte",
-      "t2": "Frameflow leverte en app som teamet vårt faktisk bruker hver dag. Fra idé til ferdig produkt var prosessen strukturert og smidig – Ivan var tett på hele veien, og det merkes i sluttproduktet.",
-      "t2Author": "Lars H.",
-      "t2Role": "h-orbit",
       "t1JobTitle": "Daglig leder",
-      "t1Service": "Web design + Branding",
-      "t2JobTitle": "Medgründer",
-      "t2Service": "App utvikling"
+      "t1Service": "Web design + Branding"
     },
     "faq": {
       "label": "FAQ",
@@ -565,7 +560,7 @@
       "view": "Se prosjektet",
       "baraKind": "Webdesign og SEO",
       "baraDesc": "Eiendomsselskapet bak Kronstadparken i Bergen. Jeg har designet og bygget nettsiden i Webflow, og tatt meg av SEO.",
-      "pawtraitsKind": "Nettside og nettbutikk",
+      "pawtraitsKind": "Nettside, nettbutikk og SEO",
       "pawtraitsDesc": "Fotograf som tar portretter av kjæledyr over hele Nederland. Kundene finner neste fotodag i agendaen og bestiller bildet sitt i nettbutikken.",
       "horbitKind": "App og merkevare",
       "horbitDesc": "Musikkplattform der artister deler låter, finner folk å lage musikk med og oppdager arrangementer.",
