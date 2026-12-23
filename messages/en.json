@@ -15,6 +15,7 @@
     "getQuoteFree": "Get a free quote →",
     "contact": "Contact us",
     "vestland": "Vestland",
+    "siteCheck": "Website check",
     "langSwitch": "NO"
   },
   "footer": {
@@ -60,8 +61,6 @@
       "experienceSub": "In digital marketing and web design",
       "services": "Services under one roof",
       "servicesSub": "Web, SEO, AI, photo, social media and more",
-      "traffic": "More organic traffic",
-      "trafficSub": "Sportsbytte · months after launch",
       "response": "Response time",
       "responseSub": "Reply guaranteed within 24 hours"
     },
@@ -121,8 +120,8 @@
       "label": "Our work",
       "title": "Selected projects",
       "seeAll": "See all projects",
-      "horbitDesc": "Workflow app that brings together tasks, chat and documents. 150+ team members and 5,000+ daily interactions.",
-      "horbitStat": "5,000+ daily interactions",
+      "horbitDesc": "Music platform where artists who are just starting out share music, find collaborators and discover events.",
+      "horbitStat": "Music platform for emerging artists",
       "betlehemDesc": "Ongoing website maintenance and an SEO cleanup for Betlehem, Bergens Indremisjon's Webflow site.",
       "betlehemStat": "SEO review completed"
     },
@@ -195,8 +194,6 @@
     "stat1Sub": "In digital marketing and web design",
     "stat2": "Client satisfaction",
     "stat2Sub": "Based on client reviews",
-    "stat3": "More organic traffic",
-    "stat3Sub": "Sportsbytte · months after launch",
     "readyCta": "Ready for growth?",
     "readyTitle": "Ready to transform your digital presence?",
     "readyDesc": "Contact us for a free consultation. We'll find the right solution for your business.",
@@ -546,6 +543,13 @@
     "home": "Home"
   },
   "homeV2": {
+    "check": {
+      "title": "How is your website doing?",
+      "text": "Type in the address and get an answer right away. Free, no email needed.",
+      "field": "Your website address",
+      "placeholder": "yourbusiness.no",
+      "button": "Check the website"
+    },
     "hero": {
       "quote": "Get a quote",
       "call": "Book a free call"

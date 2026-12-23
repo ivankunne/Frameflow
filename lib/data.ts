@@ -1825,6 +1825,7 @@ export const projects: Project[] = [
       'Ledige lokaler med bilder, areal og kontaktperson',
       'Eget søk som leter i alt innhold på siden',
       'Egne sider for eiendommer, fasiliteter og beliggenhet',
+      '1 244 klikk fra Google-søk 22. september–21. desember 2026',
     ],
     image: {
       src: '/cover-bara.webp',
@@ -1848,6 +1849,7 @@ export const projects: Project[] = [
       { q: 'Hvem er Bara Eiendom?', a: 'Bara Eiendom er et eiendomsselskap i Bergen som utvikler, eier og forvalter næringseiendom, med Kronstadparken som hjertet i porteføljen.' },
       { q: 'Hva har Frameflow laget for Bara Eiendom?', a: 'Frameflow har levert webdesign og SEO. Nettsiden er bygget i Webflow, med ledige lokaler, eiendommer og fasiliteter, og et eget søk som leter i alt innhold på siden.' },
       { q: 'Hvilken plattform er nettsiden bygget på?', a: 'Nettsiden er bygget på Webflow.' },
+      { q: 'Hvor mange finner nettsiden gjennom Google?', a: 'Mellom 22. september og 21. desember 2026 fikk nettsiden 1 244 klikk fra Google-søk, ifølge Google Search Console.' },
     ],
   },
   {
@@ -1878,8 +1880,8 @@ export const projects: Project[] = [
     seo: {
       titleNo: 'h-orbit – Musikkplattform for artister | Frameflow',
       titleEn: 'h-orbit – Music platform for artists | Frameflow',
-      descNo: 'Frameflow bygde h-orbit, en musikkplattform som samler artister og fans. Brukt av 150+ team-medlemmer og 5000+ daglige interaksjoner.',
-      descEn: 'Frameflow built h-orbit, a music platform connecting artists with fans. Used by 150+ team members with 5000+ daily interactions.',
+      descNo: 'Frameflow bygde h-orbit, en musikkplattform for artister i startfasen: del musikk, finn samarbeid og oppdag arrangementer. Se prosjektet.',
+      descEn: 'Frameflow built h-orbit, a music platform for emerging artists: share music, find collaborators and discover events. See the project.',
       keywordsNo: ['h-orbit', 'musikkplattform', 'app utvikling Bergen', 'Frameflow'],
       keywordsEn: ['h-orbit', 'music platform app', 'app development Bergen', 'Frameflow'],
       ogImage: 'https://www.frameflow.no/og?title=h-orbit+%E2%80%93+Musikkplattform+for+artister&label=App+utvikling',

@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { clientTone, Crumbs, CtaPanel, Faq, h2Class, isDark, primaryButton, Section, shell, Ticks, tones } from '@/components/ui/kit'
+import BaraCaseStudy from '@/components/BaraCaseStudy'
 import type { Project } from '@/lib/data'
 
 export default function ProjectPageTemplate({ project }: { project: Project }) {
@@ -48,7 +49,7 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
         )}
       </section>
 
-      <Section>
+      {project.slug === 'bara-eiendom' ? <BaraCaseStudy /> : <Section>
         <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
           {project.challenge && (
             <div>
@@ -67,7 +68,7 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
             <Ticks items={project.results} className="mt-8 md:grid-cols-2" />
           </div>
         )}
-      </Section>
+      </Section>}
 
       {project.faqs && project.faqs.length > 0 && (
         <Section className="!pt-0"><Faq title={t('faqLabel')} items={project.faqs} /></Section>

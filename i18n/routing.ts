@@ -47,6 +47,7 @@ export const routing = defineRouting({
     '/blogg/[slug]': { no: '/blogg/[slug]', en: '/blog/[slug]' },
     '/kontakt': { no: '/kontakt', en: '/contact' },
     '/tilbud': { no: '/tilbud', en: '/quote' },
+    '/nettsidesjekk': { no: '/nettsidesjekk', en: '/website-check' },
     '/personvern': { no: '/personvern', en: '/privacy' },
     '/vestland': { no: '/vestland', en: '/vestland' },
   },

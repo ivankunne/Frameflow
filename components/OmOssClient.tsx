@@ -10,7 +10,6 @@ export default function OmOssClient() {
   const stats: { value: string; label: string; sub: string; tone: Tone }[] = [
     { value: '5+', label: t('stat1'), sub: t('stat1Sub'), tone: 'butter' },
     { value: '98%', label: t('stat2'), sub: t('stat2Sub'), tone: 'coral' },
-    { value: '140%', label: t('stat3'), sub: t('stat3Sub'), tone: 'sky' },
   ]
 
   return (
@@ -43,7 +42,7 @@ export default function OmOssClient() {
             </div>
           </div>
         </div>
-        <div className="mt-20 grid gap-4 md:grid-cols-3 md:gap-6">
+        <div className="mt-20 grid gap-4 md:grid-cols-2 md:gap-6">
           {stats.map((s, i) => (
             <div key={s.label} style={{ '--tilt': i % 2 ? '4deg' : '-4deg' } as React.CSSProperties} className={`${tones[s.tone].field} rise rounded-[2rem] p-7 md:p-10`}>
               <p className="display-text text-[clamp(3.5rem,7vw,7rem)] !font-semibold !leading-none">{s.value}</p>

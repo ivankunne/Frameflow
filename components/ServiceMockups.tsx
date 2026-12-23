@@ -804,7 +804,6 @@ export function AISEOMockup({ visible }: { visible: boolean }) {
 // ─── Marketing: multi-channel dashboard ────────────────────────────────────
 export function MarketingMockup({ visible }: { visible: boolean }) {
   const channels = [
-    { label: 'Nettside', value: '+140%', color: '#2172b5' },
     { label: 'SEO', value: '#1', color: '#166534' },
     { label: 'Sosiale', value: '+890', color: '#7c3aed' },
     { label: 'Branding', value: '100%', color: '#92400e' },

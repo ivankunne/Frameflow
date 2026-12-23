@@ -19,6 +19,7 @@ export default function Footer() {
     { href: '/bransjer' as const, label: tNav('industries') },
     { href: '/vestland' as const, label: tNav('vestland') },
     { href: '/prosjekter' as const, label: tNav('projects') },
+    { href: '/nettsidesjekk' as const, label: tNav('siteCheck') },
     { href: '/blogg' as const, label: tNav('blog') },
     { href: '/kontakt' as const, label: tNav('contact') },
   ]

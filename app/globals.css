@@ -291,6 +291,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .btn-flow, .link-flow, .row-flow::before, .faq-flow::details-content { transition: none; }
 }
+/* Headings that receive focus from script are not controls, so they need no ring */
+[tabindex="-1"]:focus-visible { outline: none !important; }
+
+/* Website check: the bars grow up one by one */
+.check-bar { transform-origin: bottom; animation: checkBar 700ms var(--ease-out) backwards; }
+@keyframes checkBar { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .check-bar { animation: none; } }
+
 @keyframes lineIn {
   from { transform: translateY(105%) rotate(4deg); }
   to   { transform: none; }

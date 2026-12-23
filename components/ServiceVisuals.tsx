@@ -646,7 +646,6 @@ export function AISeoVisual({ visible }: { visible: boolean }) {
 // ── 04 Markedsføring — Multi-channel Campaign Dashboard ──────────────────
 export function MarketingVisual({ visible }: { visible: boolean }) {
   const channels = [
-    { icon: '◎', name: 'Webdesign', metric: '+140%', color: '#2172b5', delay: 0.62 },
     { icon: '◈', name: 'SEO Bergen', metric: '#1', color: '#166534', delay: 0.72 },
     { icon: '◆', name: 'Sosiale medier', metric: '+890', color: '#7c3aed', delay: 0.82 },
     { icon: '★', name: 'Branding', metric: '100%', color: '#92400e', delay: 0.92 },

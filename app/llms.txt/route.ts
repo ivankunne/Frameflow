@@ -83,6 +83,7 @@ function build(): string {
   lines.push('## Kontakt')
   lines.push(`- [Kontakt / book gratis samtale](${BASE}/kontakt)`)
   lines.push(`- [Be om tilbud](${BASE}/tilbud)`)
+  lines.push(`- [Gratis nettsidesjekk](${BASE}/nettsidesjekk): sjekker fart, mobil og synlighet på Google`)
   lines.push(`- [Om oss](${BASE}/om-oss)`)
   lines.push(`- Full AI-oppsummering: [${BASE}/llms-full.txt](${BASE}/llms-full.txt)`)
   lines.push(`- English site: [${BASE}/en](${BASE}/en)`)

@@ -15,6 +15,7 @@
     "getQuoteFree": "Få et gratis tilbud →",
     "contact": "Ta kontakt",
     "vestland": "Vestland",
+    "siteCheck": "Nettsidesjekk",
     "langSwitch": "EN"
   },
   "footer": {
@@ -60,8 +61,6 @@
       "experienceSub": "Med digital markedsføring og webdesign",
       "services": "Tjenester under ett tak",
       "servicesSub": "Web, SEO, AI, foto, sosiale medier og mer",
-      "traffic": "Mer organisk trafikk",
-      "trafficSub": "Sportsbytte · måneder etter lansering",
       "response": "Svartid",
       "responseSub": "Svar garantert innen 24 timer"
     },
@@ -121,8 +120,8 @@
       "label": "Vårt arbeid",
       "title": "Utvalgte prosjekter",
       "seeAll": "Se alle prosjekter",
-      "horbitDesc": "Workflow-app som samler oppgaver, chat og dokumenter. 150+ team-medlemmer og 5000+ daglige interaksjoner.",
-      "horbitStat": "5000+ daglige interaksjoner",
+      "horbitDesc": "Musikkplattform der artister som er i startfasen deler musikk, finner samarbeid og oppdager arrangementer.",
+      "horbitStat": "Musikkplattform for nye artister",
       "betlehemDesc": "Løpende nettsidevedlikehold og SEO-opprydning for Betlehem, Bergens Indremisjon sin Webflow-side.",
       "betlehemStat": "SEO-gjennomgang fullført"
     },
@@ -195,8 +194,6 @@
     "stat1Sub": "Med digital markedsføring og webdesign",
     "stat2": "Kundetilfredshet",
     "stat2Sub": "Basert på kundeevalueringer",
-    "stat3": "Mer organisk trafikk",
-    "stat3Sub": "Sportsbytte · måneder etter lansering",
     "readyCta": "Klar for vekst?",
     "readyTitle": "Klar til å transformere din digitale tilstedeværelse?",
     "readyDesc": "Kontakt oss for en gratis konsultasjon. Vi finner den rette løsningen for din bedrift.",
@@ -546,6 +543,13 @@
     "home": "Hjem"
   },
   "homeV2": {
+    "check": {
+      "title": "Hvordan står det til med nettsiden din?",
+      "text": "Skriv inn adressen og få svar med en gang. Gratis, og uten e-post.",
+      "field": "Adressen til nettsiden",
+      "placeholder": "dinbedrift.no",
+      "button": "Sjekk nettsiden"
+    },
     "hero": {
       "quote": "Be om tilbud",
       "call": "Book en gratis samtale"

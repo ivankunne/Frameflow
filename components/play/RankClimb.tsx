@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Link } from '@/i18n/navigation'
 import { h2Class, Section } from '@/components/ui/kit'
 
 const copy = {
@@ -14,6 +15,7 @@ const copy = {
       ['Andre lokale nettsteder lenker til deg', 'Leverandører, foreninger og lokalavisen.'],
     ],
     note: 'Forenklet illustrasjon. I virkeligheten teller mange flere ting, og ingen kan garantere deg førsteplassen.',
+    check: 'Sjekk din egen nettside gratis',
   },
   en: {
     title: 'What does it take to climb on Google?', lead: 'Tick off what is in place, and watch your business move up.',
@@ -25,6 +27,7 @@ const copy = {
       ['Other local websites link to you', 'Suppliers, associations and the local paper.'],
     ],
     note: 'A simplified illustration. In reality many more things count, and nobody can guarantee you first place.',
+    check: 'Check your own website for free',
   },
 }
 
@@ -68,6 +71,7 @@ export default function RankClimb({ lang }: { lang: 'no' | 'en' }) {
         </div>
       </div>
       <p className="mt-8 max-w-[62ch] text-lg">{t.note}</p>
+      <Link href="/nettsidesjekk" className="btn-flow mt-7 bg-butter text-ink">{t.check}</Link>
     </Section>
   )
 }
