@@ -1,3 +1,4 @@
+import { GOOGLE_PROFILE } from '@/lib/constants'
 export function JsonLd({ data }: { data: object }) {
   // Escape </script> and HTML comment sequences so schema values can never
   // prematurely close the tag or break out into raw markup.
@@ -44,7 +45,7 @@ export const organizationSchema = {
     longitude: 5.320508,
   },
   // Google Business Profile listing (stable CID link, not a search or share URL)
-  hasMap: 'https://www.google.com/maps?cid=14184770104176190311',
+  hasMap: GOOGLE_PROFILE,
   areaServed: [
     { '@type': 'City', name: 'Bergen' },
     { '@type': 'AdministrativeArea', name: 'Vestland' },
@@ -69,7 +70,7 @@ export const organizationSchema = {
     'https://www.instagram.com/frameflow_no/',
     'https://www.tiktok.com/@frameflow.no',
     'https://www.linkedin.com/in/frameflow-ivan-kunne-612106398/',
-    'https://www.google.com/maps?cid=14184770104176190311',
+    GOOGLE_PROFILE,
     'https://data.brreg.no/enhetsregisteret/api/enheter/936600018',
   ],
   founder: {

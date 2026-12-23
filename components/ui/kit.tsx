@@ -15,6 +15,7 @@ export const tones = {
   mint: { field: 'bg-mint text-ink', nav: 'light', row: '--color-mint' },
   blush: { field: 'bg-blush text-ink', nav: 'light', row: '--color-blush' },
   sage: { field: 'bg-client-bara text-ink', nav: 'light', row: '--color-client-bara' },
+  sun: { field: 'bg-client-pawtraits text-ink', nav: 'light', row: '--color-client-pawtraits' },
   wine: { field: 'bg-client-betlehem text-white', nav: 'dark', row: '--color-client-betlehem' },
   pine: { field: 'bg-client-sportsbytte text-white', nav: 'dark', row: '--color-client-sportsbytte' },
 } as const
@@ -40,7 +41,7 @@ export const industryTone = {
 
 /** The colour each client's cover image is shot on, so the image melts into the field */
 export const clientTone = (slug: string): Tone =>
-  ({ 'bara-eiendom': 'sage', betlehem: 'wine', 'h-orbit': 'lavender', sportsbytte: 'pine' } as Record<string, Tone>)[slug] ?? 'sky'
+  ({ 'bara-eiendom': 'sage', pawtraits: 'sun', betlehem: 'wine', 'h-orbit': 'lavender', sportsbytte: 'pine' } as Record<string, Tone>)[slug] ?? 'sky'
 
 export const shell = 'mx-auto max-w-[100rem] px-6 md:px-10'
 export const h2Class = 'display-text text-fluid-title !font-semibold [overflow-wrap:anywhere]'

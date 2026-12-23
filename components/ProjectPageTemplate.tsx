@@ -3,11 +3,16 @@ import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { clientTone, Crumbs, CtaPanel, Faq, h2Class, isDark, primaryButton, Section, shell, Ticks, tones } from '@/components/ui/kit'
 import BaraCaseStudy from '@/components/BaraCaseStudy'
+import PawtraitsCaseStudy from '@/components/PawtraitsCaseStudy'
 import type { Project } from '@/lib/data'
+
+/** Projects with a story of their own; the rest get the short version */
+const stories: Record<string, () => React.JSX.Element> = { 'bara-eiendom': BaraCaseStudy, pawtraits: PawtraitsCaseStudy }
 
 export default function ProjectPageTemplate({ project }: { project: Project }) {
   const t = useTranslations('projectTemplate')
   const tone = clientTone(project.slug)
+  const Story = stories[project.slug]
   const facts = [
     { label: t('labelClient'), value: project.client },
     { label: t('labelLocation'), value: project.location },
@@ -49,7 +54,7 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
         )}
       </section>
 
-      {project.slug === 'bara-eiendom' ? <BaraCaseStudy /> : <Section>
+      {Story ? <Story /> : <Section>
         <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
           {project.challenge && (
             <div>

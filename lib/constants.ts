@@ -40,3 +40,6 @@ export const SERVICE_LINKS = [
   { href: '/tjenester/sosiale-medier', label: 'Sosiale medier' },
   { href: '/tjenester/branding', label: 'Branding' },
 ] as const
+
+/** Frameflow on Google, where the reviews are */
+export const GOOGLE_PROFILE = 'https://www.google.com/maps?cid=14184770104176190311'

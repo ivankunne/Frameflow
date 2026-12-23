@@ -9,7 +9,7 @@ export default function OmOssClient() {
   const t = useTranslations('about')
   const stats: { value: string; label: string; sub: string; tone: Tone }[] = [
     { value: '5+', label: t('stat1'), sub: t('stat1Sub'), tone: 'butter' },
-    { value: '98%', label: t('stat2'), sub: t('stat2Sub'), tone: 'coral' },
+    { value: '100%', label: t('stat2'), sub: t('stat2Sub'), tone: 'coral' },
   ]
 
   return (

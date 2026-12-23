@@ -21,6 +21,8 @@ const TAG_LABEL_EN: Record<string, string> = {
   SEO: 'SEO',
   'Full-stack': 'Full-stack',
   React: 'React',
+  Nettbutikk: 'Online store',
+  Vedlikehold: 'Maintenance',
 }
 
 export default function ProsjekterClient({ projects }: { projects: ProjectCardData[] }) {

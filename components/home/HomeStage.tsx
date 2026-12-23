@@ -14,7 +14,7 @@ import type { FlowScene } from './flowScene'
  */
 
 type Shot = { src: string; w: number; h: number; className: string; depth: number; phone?: boolean }
-type World = { slug: string; name: string; key: 'bara' | 'horbit' | 'betlehem' | 'sportsbytte'; tone: string; nav: 'dark' | 'light'; button: string; shots: Shot[] }
+type World = { slug: string; name: string; key: 'bara' | 'pawtraits' | 'betlehem' | 'horbit'; tone: string; nav: 'dark' | 'light'; button: string; shots: Shot[] }
 
 // Every world: the site on a large screen, a second view behind it, a phone in front
 const SCREEN = 'left-0 top-[4%] w-[112%] md:left-[2%] md:top-[9%] md:w-[108%]'
@@ -31,6 +31,14 @@ const worlds: World[] = [
     ],
   },
   {
+    slug: 'pawtraits', name: 'Pawtraits', key: 'pawtraits', tone: 'bg-client-pawtraits text-ink', nav: 'light', button: 'bg-ink text-white',
+    shots: [
+      { src: 'paw-hjem', w: 1800, h: 1125, className: SCREEN, depth: 0.6 },
+      { src: 'paw-butikk', w: 1800, h: 1150, className: DETAIL, depth: 1.1 },
+      { src: 'paw-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
+    ],
+  },
+  {
     slug: 'betlehem', name: 'Betlehem', key: 'betlehem', tone: 'bg-client-betlehem text-white', nav: 'dark', button: 'bg-white text-ink',
     shots: [
       { src: 'bet-hjem', w: 1800, h: 956, className: SCREEN, depth: 0.6 },
@@ -44,13 +52,6 @@ const worlds: World[] = [
       { src: 'ho-hjem', w: 1800, h: 938, className: SCREEN, depth: 0.6 },
       { src: 'ho-radio', w: 848, h: 534, className: DETAIL, depth: 1.1 },
       { src: 'ho-login-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
-    ],
-  },
-  {
-    slug: 'sportsbytte', name: 'Sportsbytte', key: 'sportsbytte', tone: 'bg-client-sportsbytte text-white', nav: 'dark', button: 'bg-white text-ink',
-    shots: [
-      { src: 'sb-a', w: 1800, h: 1125, className: SCREEN, depth: 0.6 },
-      { src: 'sb-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
     ],
   },
 ]

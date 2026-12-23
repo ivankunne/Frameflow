@@ -1,5 +1,5 @@
-import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
+import CaseChoices from '@/components/CaseChoices'
 import { h2Class, Section, shell } from '@/components/ui/kit'
 
 /** Project body text is Norwegian only, like the other case studies */
@@ -42,19 +42,7 @@ export default function BaraCaseStudy() {
       <section data-nav="light" className="overflow-clip bg-client-bara py-section text-ink">
         <div className={shell}>
           <h2 className={h2Class}>Tre valg som formet siden</h2>
-          <div className="mt-14 grid gap-20 md:mt-20 md:gap-32">
-            {choices.map((c, i) => (
-              <div key={c.src} className={`grid items-center gap-x-14 gap-y-7 ${i % 2 ? 'lg:grid-cols-[1.7fr_1fr]' : 'lg:grid-cols-[1fr_1.7fr]'}`}>
-                <div className={i % 2 ? 'lg:order-2' : undefined}>
-                  <h3 className="display-text text-fluid-row !font-semibold">{c.title}</h3>
-                  <p className="mt-5 max-w-[44ch] text-lg leading-relaxed md:text-xl md:leading-relaxed">{c.text}</p>
-                </div>
-                <div style={{ '--tilt': i % 2 ? '3deg' : '-3deg' } as React.CSSProperties} className="rise overflow-hidden rounded-[1.25rem] shadow-[0_2rem_5rem_-1.5rem_rgb(var(--color-ink)/0.5)] md:rounded-[1.75rem]">
-                  <Image src={`/frames/${c.src}.webp`} alt={c.alt} width={c.w} height={c.h} sizes="(min-width: 1024px) 60vw, 92vw" className="block h-auto w-full" />
-                </div>
-              </div>
-            ))}
-          </div>
+          <CaseChoices items={choices} />
         </div>
       </section>
 
@@ -78,10 +66,10 @@ export default function BaraCaseStudy() {
           </ul>
         </div>
         <div data-nav="light" className="rise mt-16 grid items-end gap-x-14 gap-y-6 rounded-[2rem] bg-client-bara p-7 text-ink md:mt-24 md:p-14 lg:grid-cols-[auto_1fr]">
-          <p className="display-text whitespace-nowrap text-[clamp(4.5rem,15vw,14rem)] !font-semibold !leading-[0.85] tabular-nums">1 244</p>
+          <p className="display-text whitespace-nowrap text-[clamp(4.5rem,15vw,14rem)] !font-semibold !leading-[0.85] tabular-nums">1 000+</p>
           <div>
             <h2 className="display-text text-fluid-row !font-semibold">klikk fra Google på tre måneder</h2>
-            <p className="mt-3 max-w-[46ch] text-lg leading-relaxed">Så mange ganger klikket folk seg inn på nettsiden fra Google-søk mellom 22. september og 21. desember 2026. Tallet er fra Google Search Console.</p>
+            <p className="mt-3 max-w-[46ch] text-lg leading-relaxed">Høsten 2026 klikket folk seg inn på nettsiden fra Google-søk mer enn tusen ganger på tre måneder. Tallet er fra Google Search Console.</p>
           </div>
         </div>
         <div className="mt-10 flex flex-wrap gap-x-8">

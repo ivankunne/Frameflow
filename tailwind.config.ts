@@ -29,6 +29,8 @@ const config: Config = {
         'client-horbit': 'rgb(var(--color-client-horbit) / <alpha-value>)',
         'client-betlehem': 'rgb(var(--color-client-betlehem) / <alpha-value>)',
         'client-bara': 'rgb(var(--color-client-bara) / <alpha-value>)',
+        'client-pawtraits': 'rgb(var(--color-client-pawtraits) / <alpha-value>)',
+        'client-pawtraits-deep': 'rgb(var(--color-client-pawtraits-deep) / <alpha-value>)',
         ink:          'rgb(var(--color-ink) / <alpha-value>)',
         flow:         'rgb(var(--color-flow) / <alpha-value>)',
         coral: 'rgb(var(--color-coral) / <alpha-value>)',
