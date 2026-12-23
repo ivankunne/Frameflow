@@ -6,12 +6,19 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { OTHER_SERVICE, quoteServiceHrefs, serviceId, serviceName } from '@/lib/serviceNames'
 import ObjectStage from '@/components/ui/ObjectStage'
-import { fieldClass, labelClass, ObjectFigure, Ticks } from '@/components/ui/kit'
+import { fieldClass, labelClass, ObjectFigure, objectTone, rowStyle, Ticks } from '@/components/ui/kit'
 
 type Step = 1 | 2 | 3
 
 const optionClass = (on: boolean) =>
   `min-h-[44px] rounded-2xl p-5 text-left transition-colors duration-200 ${on ? 'bg-flow text-white' : 'bg-white ring-1 ring-inset ring-ink/20 hover:bg-butter'}`
+/** A service in its own colour. A chosen one keeps it and gets a tick, so it never looks the same as one you only point at. */
+const serviceClass = (on: boolean) =>
+  `relative flex min-h-[44px] flex-col rounded-2xl p-5 text-left ring-inset transition-colors duration-200 ${on ? 'bg-[rgb(var(--row))] text-[rgb(var(--row-ink))] ring-2 ring-ink' : 'bg-white ring-1 ring-ink/20 [@media(hover:hover)]:hover:bg-[rgb(var(--row))] [@media(hover:hover)]:hover:text-[rgb(var(--row-ink))]'}`
+const serviceTones: Record<(typeof quoteServiceHrefs)[number], (typeof objectTone)[keyof typeof objectTone]> = {
+  '/tjenester/webdesign': objectTone.webdesign, '/tjenester/seo': objectTone.seo, '/tjenester/markedsforing': objectTone.markedsforing,
+  '/tjenester/foto-og-videografi': objectTone.foto, '/tjenester/branding': objectTone.branding,
+}
 const nextClass = 'btn-flow bg-flow text-white disabled:cursor-not-allowed disabled:opacity-50'
 const backClass = 'btn-flow bg-white text-ink ring-1 ring-inset ring-ink/20'
 const questionClass = 'display-text mb-8 text-fluid-row !font-semibold outline-none'
@@ -32,8 +39,8 @@ export default function TilbudClient() {
   const [consent, setConsent] = useState(false)
 
   const services = [
-    ...quoteServiceHrefs.map((href) => ({ id: serviceId(href), label: serviceName(href, locale), description: t(`services.${serviceId(href)}`) })),
-    { id: OTHER_SERVICE, label: t('otherService'), description: t(`services.${OTHER_SERVICE}`) },
+    ...quoteServiceHrefs.map((href) => ({ id: serviceId(href), label: serviceName(href, locale), description: t(`services.${serviceId(href)}`), tone: serviceTones[href] })),
+    { id: OTHER_SERVICE, label: t('otherService'), description: t(`services.${OTHER_SERVICE}`), tone: objectTone.app },
   ]
 
   const budgets = [
@@ -145,9 +152,12 @@ export default function TilbudClient() {
                     {services.map((service) => {
                       const on = selectedServices.includes(service.id)
                       return (
-                        <button key={service.id} type="button" aria-pressed={on} onClick={() => toggleService(service.id)} className={`${optionClass(on)} flex flex-col`}>
-                          <span className="block text-xl font-semibold">{service.label}</span>
+                        <button key={service.id} type="button" aria-pressed={on} onClick={() => toggleService(service.id)} style={rowStyle(service.tone)} className={serviceClass(on)}>
+                          <span className="block pr-7 text-xl font-semibold">{service.label}</span>
                           <span className="mt-1 block leading-relaxed">{service.description}</span>
+                          {on && (
+                            <svg aria-hidden="true" viewBox="0 0 24 24" className="absolute right-4 top-5 h-6 w-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                          )}
                         </button>
                       )
                     })}
