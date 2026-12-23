@@ -1809,6 +1809,47 @@ Vi anbefaler en enkel sjekk hver 1.–2. måned, siden AI-modellene oppdateres o
 
 export const projects: Project[] = [
   {
+    slug: 'bara-eiendom',
+    title: 'Bara Eiendom',
+    client: 'Bara Eiendom',
+    description: 'Ny nettside i Webflow for eiendomsselskapet bak Kronstadparken i Bergen.',
+    fullDescription:
+      'Bara Eiendom utvikler, eier og forvalter næringseiendom i Bergen, med Kronstadparken som hjertet i porteføljen. Frameflow har laget nettsiden deres i Webflow. Den samler ledige lokaler, eiendommer, fasiliteter og beliggenhet på ett sted, og lar bildene av byggene og menneskene der gjøre mye av jobben.',
+    challenge: 'Nettsiden skal hjelpe bedrifter som leter etter lokaler, og samtidig vise livet i Kronstadparken til dem som allerede jobber der. Derfor ligger ledige lokaler og Kronstadparken fremst, med veien videre til areal, adresse og kontaktperson.',
+    tags: ['Webflow', 'Web design'],
+    location: 'Bergen, Norge',
+    year: '2026',
+    results: [
+      'Ny nettside i Webflow',
+      'Ledige lokaler med bilder, areal og kontaktperson',
+      'Eget søk som leter i alt innhold på siden',
+      'Egne sider for eiendommer, fasiliteter og beliggenhet',
+    ],
+    image: {
+      src: '/projects-bara.webp',
+      alt: 'Nettsiden til Bara Eiendom på skjerm og mobil, med Kronstadparken i kveldslys og ledige lokaler',
+    },
+    seo: {
+      titleNo: 'Bara Eiendom – ny nettside i Webflow | Frameflow',
+      titleEn: 'Bara Eiendom – new website in Webflow | Frameflow',
+      descNo: 'Frameflow laget nettsiden til Bara Eiendom i Webflow, med ledige lokaler i Kronstadparken og eget søk. Se prosjektet fra Bergen.',
+      descEn: 'Frameflow built the Bara Eiendom website in Webflow, with available premises in Kronstadparken and a custom search. A project from Bergen.',
+      keywordsNo: ['Bara Eiendom', 'Kronstadparken', 'nettside eiendom', 'Webflow Bergen', 'Frameflow'],
+      keywordsEn: ['Bara Eiendom', 'Kronstadparken', 'real estate website', 'Webflow Bergen', 'Frameflow'],
+      ogImage: 'https://www.frameflow.no/og?title=Bara+Eiendom+%E2%80%93+Ny+nettside+i+Webflow&label=Webflow',
+      schemaName: 'Bara Eiendom – Ny nettside i Webflow',
+      schemaDescription: 'Nettside i Webflow for eiendomsselskapet Bara Eiendom i Bergen, med ledige lokaler og eget søk.',
+      dateCreated: '2026',
+      schemaKeywords: 'Webflow, Web design, eiendom, Bara Eiendom, Kronstadparken, Bergen',
+      schemaLocation: 'Bergen, Norge',
+    },
+    faqs: [
+      { q: 'Hvem er Bara Eiendom?', a: 'Bara Eiendom er et eiendomsselskap i Bergen som utvikler, eier og forvalter næringseiendom, med Kronstadparken som hjertet i porteføljen.' },
+      { q: 'Hva har Frameflow laget for Bara Eiendom?', a: 'Frameflow har laget nettsiden i Webflow, med ledige lokaler, eiendommer og fasiliteter, og et eget søk som leter i alt innhold på siden.' },
+      { q: 'Hvilken plattform er nettsiden bygget på?', a: 'Nettsiden er bygget på Webflow.' },
+    ],
+  },
+  {
     slug: 'h-orbit',
     title: 'h-orbit',
     client: 'h-orbit',
@@ -1830,8 +1871,8 @@ export const projects: Project[] = [
       '1000+ arrangementer oppdaget per måned',
     ],
     image: {
-      src: '/h-orbit-bento-english-fullbleed.png',
-      alt: 'h-orbit-dashboard: avspilling av «Night Light», artist-statistikk med 96 412 månedlige lyttere, artistprofil for Nova Vlecht og kommende arrangementer',
+      src: '/projects-h-orbit.webp',
+      alt: 'h-orbit på skjerm og mobil, med artister og ny musikk',
     },
     seo: {
       titleNo: 'h-orbit – Musikkplattform for artister | Frameflow',
@@ -1871,8 +1912,8 @@ export const projects: Project[] = [
       'Markant økning i brukerregistreringer etter lansering',
     ],
     image: {
-      src: '/sportsbytte-bento-norsk-fullbleed.png',
-      alt: 'Sportsbytte-dashboard: utvalgt annonse for skøyteski, miljøeffekt med 967 videresolgte varer, Bergen Skiklubb-klubbprofil og utstyrsutforskning',
+      src: '/projects-sportsbytte.webp',
+      alt: 'Sportsbytte på skjerm og mobil, med oversikt over idrettsklubbene på markedsplassen',
     },
     seo: {
       titleNo: 'Sportsbytte – webdesign og branding | Frameflow',
@@ -1917,8 +1958,8 @@ export const projects: Project[] = [
       'Stabil, sikker og oppdatert nettsideplattform',
     ],
     image: {
-      src: '/betlehem-forside.png',
-      alt: 'Forsiden til Betlehem, Bergens Indremisjon med kommende arrangementer som Fredagsklubben og YA',
+      src: '/projects-betlehem.webp',
+      alt: 'Nettsiden til Betlehem, Bergens Indremisjon på skjerm og mobil',
     },
     seo: {
       titleNo: 'Betlehem – Webflow-vedlikehold og SEO | Frameflow',

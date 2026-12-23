@@ -7,14 +7,14 @@ import { Link } from '@/i18n/navigation'
 import { gsap, useGSAP, MOTION_OK } from './motion'
 
 const services = [
-  { key: 'webdesign', href: '/tjenester/webdesign', frame: 'betlehem-a' },
-  { key: 'seo', href: '/tjenester/seo', frame: 'sportsbytte-d' },
-  { key: 'branding', href: '/tjenester/branding', frame: 'h-orbit-a' },
+  { key: 'webdesign', href: '/tjenester/webdesign', frame: 'bara-a' },
+  { key: 'seo', href: '/tjenester/seo', frame: 'bet-a' },
+  { key: 'branding', href: '/tjenester/branding', frame: 'sb-a' },
   { key: 'foto', href: '/tjenester/foto-og-videografi', frame: 'ivan' },
-  { key: 'sosiale', href: '/tjenester/sosiale-medier', frame: 'h-orbit-e' },
-  { key: 'markedsforing', href: '/tjenester/markedsforing', frame: 'sportsbytte-b' },
-  { key: 'app', href: '/tjenester/app-utvikling', frame: 'h-orbit-b' },
-  { key: 'ai', href: '/tjenester/ai-automasjon', frame: 'sportsbytte-e' },
+  { key: 'sosiale', href: '/tjenester/sosiale-medier', frame: 'ho-c' },
+  { key: 'markedsforing', href: '/tjenester/markedsforing', frame: 'bara-b' },
+  { key: 'app', href: '/tjenester/app-utvikling', frame: 'ho-a' },
+  { key: 'ai', href: '/tjenester/ai-automasjon', frame: 'bara-d' },
 ] as const
 
 export type ServiceKey = (typeof services)[number]['key']

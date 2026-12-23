@@ -28,6 +28,7 @@ const config: Config = {
         'client-sportsbytte': 'rgb(var(--color-client-sportsbytte) / <alpha-value>)',
         'client-horbit': 'rgb(var(--color-client-horbit) / <alpha-value>)',
         'client-betlehem': 'rgb(var(--color-client-betlehem) / <alpha-value>)',
+        'client-bara': 'rgb(var(--color-client-bara) / <alpha-value>)',
         ink:          'rgb(var(--color-ink) / <alpha-value>)',
         flow:         'rgb(var(--color-flow) / <alpha-value>)',
         amber:        'rgb(var(--color-amber) / <alpha-value>)',

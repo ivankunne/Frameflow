@@ -13,32 +13,44 @@ import type { FlowScene } from './flowScene'
  * markup is a plain stack of sections.
  */
 
-type Shot = { src: string; w: number; h: number; className: string; depth: number; alt?: string }
-type World = { slug: string; name: string; key: 'sportsbytte' | 'horbit' | 'betlehem'; tone: string; nav: 'dark' | 'light'; button: string; shots: Shot[] }
+type Shot = { src: string; w: number; h: number; className: string; depth: number; phone?: boolean }
+type World = { slug: string; name: string; key: 'bara' | 'horbit' | 'betlehem' | 'sportsbytte'; tone: string; nav: 'dark' | 'light'; button: string; shots: Shot[] }
+
+// Every world: the site on a large screen, a second view behind it, a phone in front
+const SCREEN = 'left-0 top-[4%] w-[112%] md:left-[2%] md:top-[9%] md:w-[108%]'
+const DETAIL = 'left-0 bottom-[2%] w-[60%] md:left-[-4%] md:bottom-[3%] md:w-[48%]'
+const PHONE = 'right-[2%] bottom-0 w-[27%] md:right-[1%] md:bottom-[-2%] md:w-[25%]'
 
 const worlds: World[] = [
   {
-    slug: 'sportsbytte', name: 'Sportsbytte', key: 'sportsbytte', tone: 'bg-client-sportsbytte text-white', nav: 'dark', button: 'bg-white text-ink',
+    slug: 'bara-eiendom', name: 'Bara', key: 'bara', tone: 'bg-client-bara text-ink', nav: 'light', button: 'bg-ink text-white',
     shots: [
-      { src: 'sportsbytte-b', w: 720, h: 763, className: 'left-0 top-[4%] w-[46%]', depth: 0.5 },
-      { src: 'sportsbytte-d', w: 720, h: 762, className: 'left-[4%] bottom-[2%] w-[42%]', depth: 1.5 },
-      { src: 'sportsbytte-a', w: 900, h: 1264, className: 'right-0 top-[8%] w-[62%]', depth: 1 },
-    ],
-  },
-  {
-    slug: 'h-orbit', name: 'h-orbit', key: 'horbit', tone: 'bg-client-horbit text-ink', nav: 'light', button: 'bg-ink text-white',
-    shots: [
-      { src: 'h-orbit-c', w: 720, h: 765, className: 'right-0 top-[2%] w-[45%]', depth: 0.5 },
-      { src: 'h-orbit-a', w: 900, h: 1264, className: 'left-[4%] top-[8%] w-[60%]', depth: 1 },
-      { src: 'h-orbit-e', w: 720, h: 764, className: 'right-0 bottom-[3%] w-[45%]', depth: 1.6 },
+      { src: 'bara-a', w: 1800, h: 1100, className: SCREEN, depth: 0.6 },
+      { src: 'bara-b', w: 1200, h: 547, className: DETAIL, depth: 1.1 },
+      { src: 'bara-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
     ],
   },
   {
     slug: 'betlehem', name: 'Betlehem', key: 'betlehem', tone: 'bg-client-betlehem text-white', nav: 'dark', button: 'bg-white text-ink',
     shots: [
-      { src: 'betlehem-c', w: 800, h: 398, className: 'right-0 top-[8%] w-[62%]', depth: 0.5 },
-      { src: 'betlehem-a', w: 1600, h: 747, className: 'left-[-8%] top-[32%] w-[116%] max-w-none', depth: 1 },
-      { src: 'betlehem-b', w: 800, h: 398, className: 'left-[2%] bottom-[6%] w-[58%]', depth: 1.7 },
+      { src: 'bet-a', w: 1800, h: 1125, className: SCREEN, depth: 0.6 },
+      { src: 'bet-cal', w: 1200, h: 727, className: DETAIL, depth: 1.1 },
+      { src: 'bet-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
+    ],
+  },
+  {
+    slug: 'h-orbit', name: 'h-orbit', key: 'horbit', tone: 'bg-client-horbit text-ink', nav: 'light', button: 'bg-ink text-white',
+    shots: [
+      { src: 'ho-a', w: 1800, h: 1125, className: SCREEN, depth: 0.6 },
+      { src: 'ho-b', w: 1300, h: 614, className: DETAIL, depth: 1.1 },
+      { src: 'ho-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
+    ],
+  },
+  {
+    slug: 'sportsbytte', name: 'Sportsbytte', key: 'sportsbytte', tone: 'bg-client-sportsbytte text-white', nav: 'dark', button: 'bg-white text-ink',
+    shots: [
+      { src: 'sb-a', w: 1800, h: 1125, className: SCREEN, depth: 0.6 },
+      { src: 'sb-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
     ],
   },
 ]
@@ -121,13 +133,13 @@ export default function HomeStage() {
   const showWorld = (i: number) => {
     const el = root.current
     if (!el || !window.matchMedia(MOTION_OK).matches) return
-    const total = 1.05 + 2 * 1.35 + 1.45 + 0.35
+    const total = 1.05 + (worlds.length - 1) * 1.35 + 1.45 + 0.35
     const at = (1.05 + i * 1.35 + 1.1) / total
     window.scrollTo({ top: el.offsetTop + at * (el.offsetHeight - window.innerHeight), behavior: 'instant' })
   }
 
   return (
-    <div ref={root} className="relative bg-ink motion-safe:h-[560svh]" data-nav="dark">
+    <div ref={root} className="relative bg-ink motion-safe:h-[670svh]" data-nav="dark">
       <div className="motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-hidden">
         <section className="relative h-svh min-h-[34rem] overflow-hidden text-white">
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 motion-reduce:hidden" />
@@ -157,7 +169,7 @@ export default function HomeStage() {
             data-world-nav={world.nav}
             className={`${world.tone} frame-open relative overflow-hidden motion-safe:absolute motion-safe:inset-0 motion-safe:pointer-events-none motion-safe:opacity-0`}
           >
-            <div data-inner className="mx-auto grid h-full max-w-[100rem] gap-8 px-6 pt-20 pb-24 md:grid-cols-2 md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
+            <div data-inner className="mx-auto grid h-full max-w-[100rem] gap-8 px-6 pt-20 pb-24 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
               <div>
                 <div className="overflow-hidden pb-2"><h3 data-rise className="display-text text-fluid-world !font-semibold !leading-[0.95]">{world.name}</h3></div>
                 <div className="overflow-hidden"><p data-rise className="mt-2 md:mt-4 text-lg md:text-xl font-semibold">{v2(`work.${world.key}Kind`)}</p></div>
@@ -175,8 +187,8 @@ export default function HomeStage() {
               </div>
               <div className="relative min-h-[20rem] md:h-[min(80svh,58vw)] [perspective:1200px]" aria-hidden="true">
                 {world.shots.map((shot) => (
-                  <div key={shot.src} data-shot data-depth={shot.depth} className={`absolute overflow-hidden rounded-[clamp(0.75rem,1.6vw,1.5rem)] ring-1 ring-white/10 shadow-[0_2rem_5rem_-1rem_rgb(var(--color-ink)/0.45)] ${shot.className}`}>
-                    <Image src={`/frames/${shot.src}.webp`} alt="" width={shot.w} height={shot.h} sizes="(min-width: 768px) 32vw, 62vw" className="block h-auto w-full" />
+                  <div key={shot.src} data-shot data-depth={shot.depth} className={`absolute overflow-hidden ${shot.phone ? 'rounded-[clamp(1rem,2.4vw,2.25rem)] border-[clamp(0.2rem,0.45vw,0.45rem)] border-ink' : 'rounded-[clamp(0.6rem,1.2vw,1.25rem)] ring-1 ring-white/10'} shadow-[0_2rem_5rem_-1rem_rgb(var(--color-ink)/0.45)] ${shot.className}`}>
+                    <Image src={`/frames/${shot.src}.webp`} alt="" width={shot.w} height={shot.h} sizes={shot.phone ? '(min-width: 768px) 16vw, 28vw' : '(min-width: 768px) 62vw, 105vw'} className="block h-auto w-full" />
                   </div>
                 ))}
               </div>

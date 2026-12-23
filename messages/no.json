@@ -315,8 +315,8 @@
   },
   "projects": {
     "title": "Utvalgte prosjekter – webdesign og branding",
-    "description": "Se hvordan Frameflow har hjulpet bedrifter i Bergen og internasjonalt med webdesign, app utvikling, branding og Webflow-vedlikehold – blant annet Betlehem, Sportsbytte og h-orbit.",
-    "intro": "Her er et utvalg av prosjekter Ivan har levert gjennom Frameflow. Porteføljen spenner fra løpende Webflow-vedlikehold og SEO for Betlehem (Bergens Indremisjon), via webdesign og branding for Sportsbytte, til app-utvikling for musikkplattformen h-orbit. Hvert prosjekt er bygget med SEO, ytelse og tydelig konvertering som krav fra start – ikke som etterpåklokskap. Se case-sidene for utfordring, løsning og resultater, eller ta kontakt hvis du vil diskutere et lignende oppdrag for bedriften din i Bergen.",
+    "description": "Se hvordan Frameflow har hjulpet bedrifter i Bergen og internasjonalt med webdesign, app utvikling, branding og Webflow-vedlikehold – blant annet Bara Eiendom, Betlehem, Sportsbytte og h-orbit.",
+    "intro": "Her er et utvalg av prosjekter Ivan har levert gjennom Frameflow. Porteføljen spenner fra ny nettside for Bara Eiendom og løpende Webflow-vedlikehold og SEO for Betlehem (Bergens Indremisjon), via webdesign og branding for Sportsbytte, til app-utvikling for musikkplattformen h-orbit. Hvert prosjekt er bygget med SEO, ytelse og tydelig konvertering som krav fra start – ikke som etterpåklokskap. Se case-sidene for utfordring, løsning og resultater, eller ta kontakt hvis du vil diskutere et lignende oppdrag for bedriften din i Bergen.",
     "subtitle": "Se resultater fra prosjekter innen webdesign, app utvikling og branding, bygget med 5+ års erfaring.",
     "label": "Vårt arbeid",
     "h1Part1": "Prosjekter som",
@@ -552,6 +552,8 @@
     "work": {
       "title": "Noe av det jeg har laget",
       "view": "Se prosjektet",
+      "baraKind": "Ny nettside i Webflow",
+      "baraDesc": "Eiendomsselskapet bak Kronstadparken i Bergen. Jeg bygget nettsiden, med ledige lokaler og et søk som leter i alt innhold.",
       "sportsbytteKind": "Nettside og visuell identitet",
       "sportsbytteDesc": "En norsk markedsplass for brukt sportsutstyr. Skiene som står i boden, skal bli noen andres.",
       "horbitKind": "App og merkevare",
