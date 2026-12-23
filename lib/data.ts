@@ -1964,7 +1964,7 @@ export const projects: Project[] = [
     ],
     image: {
       src: '/project-h-orbit.webp',
-      alt: 'h-orbit på skjerm og mobil, med forsiden og innloggingen',
+      alt: 'h-orbit på skjerm og mobil, med forsiden og ny musikk',
     },
     seo: {
       titleNo: 'h-orbit – Musikkplattform for artister | Frameflow',

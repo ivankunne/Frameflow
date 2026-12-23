@@ -65,7 +65,7 @@ const projectsEn: Record<string, EnglishProject> = {
       { q: 'What can you do on h-orbit?', a: 'Artists can create a profile and share their music. Listeners can find artists by place and genre, listen to radio and podcasts and see upcoming events.' },
       { q: 'Where is h-orbit based?', a: 'h-orbit is based in Amsterdam, the Netherlands. Frameflow is based in Bergen, and is just as happy to work with clients elsewhere in Norway and abroad.' },
     ],
-    imageAlt: 'h-orbit on a computer and a phone, showing the front page and the login',
+    imageAlt: 'h-orbit on a computer and a phone, showing the front page and new music',
   },
   sportsbytte: {
     title: 'Sportsbytte',
