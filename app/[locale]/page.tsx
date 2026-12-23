@@ -9,7 +9,6 @@ import {
 import SmoothScroll from '@/components/home/SmoothScroll'
 import HomeStage from '@/components/home/HomeStage'
 import HomeServices from '@/components/home/HomeServices'
-import HomeAbout from '@/components/home/HomeAbout'
 import HomeProcess from '@/components/home/HomeProcess'
 import HomeClients from '@/components/home/HomeClients'
 import HomeFAQ from '@/components/home/HomeFAQ'
@@ -94,7 +93,6 @@ export default async function HomePage({ params }: Props) {
       <SmoothScroll />
       <HomeStage />
       <HomeServices prices={prices} />
-      <HomeAbout />
       <HomeProcess />
       <HomeClients />
       <HomeFAQ />

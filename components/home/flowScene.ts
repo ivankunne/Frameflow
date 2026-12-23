@@ -5,7 +5,7 @@ import {
 
 /** Real project frames, in the order they travel along the stream. */
 const FRAMES = [
-  'stream/bara-a', 'stream/ho-c', 'stream/bet-a', 'stream/sb-c', 'stream/bara-b', 'stream/ho-a', 'ivan',
+  'stream/bara-a', 'stream/ho-c', 'stream/bet-a', 'stream/sb-c', 'stream/bara-b', 'stream/ho-a',
   'stream/bara-c', 'stream/bet-cal', 'stream/ho-b', 'stream/bet-c', 'stream/sb-a', 'stream/bara-d',
 ]
 

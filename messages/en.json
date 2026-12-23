@@ -545,7 +545,6 @@
   },
   "homeV2": {
     "hero": {
-      "photoAlt": "Ivan Kunne, who runs Frameflow, sitting on a swing by a canal",
       "quote": "Get a quote",
       "call": "Book a free call"
     },
@@ -580,13 +579,9 @@
       "app": "App development",
       "appDesc": "From first test version to finished app",
       "markedsforing": "Marketing agency in Bergen",
-      "markedsforingDesc": "Website, SEO, content and ads with one person",
+      "markedsforingDesc": "Website, SEO, content and ads in one place",
       "ai": "AI automation",
       "aiDesc": "Routine tasks that do themselves"
-    },
-    "about": {
-      "more": "More about me",
-      "vestland": "Marketing in Vestland"
     },
     "clients": {
       "title": "From clients"

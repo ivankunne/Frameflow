@@ -10,9 +10,9 @@ const services = [
   { key: 'webdesign', href: '/tjenester/webdesign', frame: 'bara-a' },
   { key: 'seo', href: '/tjenester/seo', frame: 'bet-a' },
   { key: 'branding', href: '/tjenester/branding', frame: 'sb-a' },
-  { key: 'foto', href: '/tjenester/foto-og-videografi', frame: 'ivan' },
+  { key: 'foto', href: '/tjenester/foto-og-videografi', frame: 'bara-b' },
   { key: 'sosiale', href: '/tjenester/sosiale-medier', frame: 'ho-c' },
-  { key: 'markedsforing', href: '/tjenester/markedsforing', frame: 'bara-b' },
+  { key: 'markedsforing', href: '/tjenester/markedsforing', frame: 'bet-cal' },
   { key: 'app', href: '/tjenester/app-utvikling', frame: 'ho-a' },
   { key: 'ai', href: '/tjenester/ai-automasjon', frame: 'bara-d' },
 ] as const
