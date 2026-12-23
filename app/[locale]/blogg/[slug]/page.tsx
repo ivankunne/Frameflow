@@ -254,6 +254,17 @@ export default async function BlogPostPage({ params }: Props) {
     ],
   } : null
 
+  const nettsideMedAiFaqSchema = post.slug === 'lage-nettside-med-ai' ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'nb-NO',
+    mainEntity: [
+      { '@type': 'Question', name: 'Kan jeg lage en nettside gratis med AI?', acceptedAnswer: { '@type': 'Answer', text: 'Du kan ofte lage et utkast gratis. Skal siden ligge på ditt eget domene, må du regne med å betale for domenet og som regel et månedlig abonnement. Sjekk også om du kan flytte siden hvis du vil bytte leverandør.' } },
+      { '@type': 'Question', name: 'Kan en AI-laget nettside rangere på Google?', acceptedAnswer: { '@type': 'Answer', text: 'Ja. Google vurderer om innholdet er nyttig, ikke hvilket verktøy som laget det. Generell tekst som ligner på alle andres, gir likevel få grunner til å vise akkurat din side.' } },
+      { '@type': 'Question', name: 'Kan et byrå bygge videre på en nettside jeg har laget med AI?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, som regel. Noen ganger kan siden forbedres der den er. Andre ganger er det raskere å beholde teksten og strukturen og bygge resten på nytt.' } },
+    ],
+  } : null
+
   const aiSeoSignsFaqSchema = post.slug === 'usynlig-for-chatgpt-bergen' ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -279,6 +290,7 @@ export default async function BlogPostPage({ params }: Props) {
       {aiAutomasjonFaqSchema && <JsonLd data={aiAutomasjonFaqSchema} />}
       {nyNettsideFaqSchema && <JsonLd data={nyNettsideFaqSchema} />}
       {fotoPrisFaqSchema && <JsonLd data={fotoPrisFaqSchema} />}
+      {nettsideMedAiFaqSchema && <JsonLd data={nettsideMedAiFaqSchema} />}
       {aiSeoSignsFaqSchema && <JsonLd data={aiSeoSignsFaqSchema} />}
       <BlogPostClient post={post} relatedPosts={relatedPosts} />
     </>

@@ -46,6 +46,102 @@ export interface Project {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'lage-nettside-med-ai',
+    title: 'Lage nettside med AI: Når holder det, og når trenger du et byrå?',
+    excerpt: 'Du kan lage en nettside med AI på en kveld. Her er hva du får, hva som mangler, og fem ting du må sjekke før du publiserer.',
+    metaTitle: 'Lage nettside med AI: Når holder det for bedriften?',
+    category: 'Webdesign',
+    date: '23. desember 2026',
+    updatedAt: '2026-12-23',
+    readTime: '5 min',
+    relatedService: { title: 'Web design', href: '/tjenester/webdesign' },
+    image: {
+      src: '/blog/lage-nettside-med-ai.png',
+      alt: 'Den generelle setningen «Vi leverer skreddersydde løsninger» er strøket over og erstattet med «Vi legger nytt tak på fire dager»',
+    },
+    content: `
+Kort svar: **ja, du kan lage en helt brukbar nettside med AI.** Trenger du en enkel side som viser hvem du er, hva du gjør og hvordan folk når deg, kan det være nok. Skal nettsiden skaffe deg kunder i konkurranse med andre, er det arbeidet AI ikke gjør for deg som avgjør.
+
+Vi er et [webbyrå i Bergen](/tjenester/webdesign), så vi har en åpenbar interesse i svaret. Derfor begynner vi med når du ikke trenger oss.
+
+## Når holder det å lage nettsiden selv med AI?
+
+Gjør det selv hvis det meste av dette stemmer:
+
+- Du har nettopp startet og vil teste om noen vil kjøpe det du selger
+- Kundene kommer gjennom anbefalinger, og nettsiden skal bare bekrefte at du finnes
+- Du trenger én til fem sider, uten booking, betaling eller kobling til andre systemer
+- Du har tid til å skrive om tekstene og holde siden oppdatert
+
+Da er det bedre å bruke en kveld på en AI-bygger enn å bruke penger på et byrå. Når bedriften vokser, og nettsiden må begynne å hente inn kunder selv, er det på tide å bygge noe skikkelig.
+
+## Hva er AI dårlig på?
+
+### Den vet ikke hva som er spesielt med deg
+
+Be en AI skrive forsiden til et takfirma, og du får gjerne noe som «Vi leverer skreddersydde løsninger med kvalitet i fokus». Det kunne stått hos hvem som helst. «Vi legger nytt tak på fire dager, og rydder hagen før vi drar» kan bare stå hos den som faktisk gjør det.
+
+Den setningen finnes ikke i verktøyet. Den finnes i hodet ditt, eller hos kunden som anbefalte deg videre.
+
+### Den velger det trygge
+
+AI-verktøy har en tendens til å lande på det samme oppsettet: stor overskrift, to knapper, tre kort med ikoner og en rad med tall. Det ser ryddig ut, men det ser også ut som naboen. Ekte bilder av folkene, lokalet og arbeidet gjør ofte mer for inntrykket enn et nytt fargevalg.
+
+### Den kan finne på ting
+
+Sjekk alt som ligner fakta. AI kan fylle tomrom med kundesitater, tall og garantier som ikke stemmer. Når det står på nettsiden din, er det du som har lovet det.
+
+## Straffer Google nettsider laget med AI?
+
+Nei, ikke fordi de er laget med AI. Google skriver at [bruk av AI ikke gir noen spesiell fordel i søk](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content), og at det avgjørende er om innholdet er nyttig for den som leser.
+
+Det Google derimot slår ned på, er [masseproduserte sider som er laget for å påvirke rangeringen](https://developers.google.com/search/docs/essentials/spam-policies), uansett om de er skrevet av folk eller maskiner. Femti nesten like sider med hvert sitt stedsnavn er altså en dårlig idé. Fem sider som svarer skikkelig på det kundene lurer på, er en god en. Mer om det lokale arbeidet finner du i [guiden til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide-2025).
+
+## Fem ting du må sjekke før du publiserer
+
+1. **Les alt høyt.** Stryk setninger en konkurrent kunne brukt uten å endre et ord.
+2. **Kontroller hvert tall, sitat og løfte.** Kan du ikke dokumentere det, skal det bort.
+3. **Send en test gjennom kontaktskjemaet.** Sjekk at meldingen kommer fram, og at den ikke havner i søppelposten.
+4. **Se på informasjonskapslene.** Ny ekomlov har vært i kraft [siden 1. januar 2025](https://www.regjeringen.no/no/aktuelt/endringer-i-lover-og-forskrifter-fra-1.-januar-2025-fra-digitaliserings-og-forvaltningsdepartementet/id3079637/). Bruker du analyse eller annonsesporing, må besøkende si ja først, og det skal være like lett å si nei.
+5. **Bruk siden uten mus.** Kom deg gjennom menyen og skjemaet med bare tastaturet. Krav til universell utforming gjelder også private bedrifter, og AI-generert kode oppfyller dem ikke automatisk.
+
+## Når lønner det seg å bruke et byrå?
+
+Så snart nettsiden skal skaffe kunder, og ikke bare finnes. Det gjelder særlig når:
+
+- Folk finner konkurrentene dine på Google, men ikke deg
+- Du har besøk på siden, men få henvendelser
+- Du trenger booking, nettbutikk eller kobling til systemer du allerede bruker
+- Du har brukt flere kvelder på siden og fortsatt ikke er fornøyd
+
+Det du betaler et byrå for, er ikke å få en side på nett. Det klarer du selv. Du betaler for noen som finner ut hva kundene dine lurer på, skriver det som skiller deg fra de andre, sørger for at Google forstår det, og tar ansvar når noe slutter å virke.
+
+Regn også med din egen tid. Kveldene du bruker på skjemaer, bildestørrelser og informasjonskapsler, er kvelder du ikke bruker på kundene dine. For mange bedrifter er det den dyreste delen av å gjøre det selv.
+
+Hos Frameflow starter en nettside fra 15 000 kr, med fast pris før vi begynner. Hva du får på ulike prisnivåer, står i [prisoversikten for nettsider i Bergen](/blogg/nettside-pris-bergen). Vil du sammenligne flere, har vi skrevet om [hvordan du velger riktig webbyrå](/blogg/webbyraa-bergen-guide).
+
+## Har du allerede laget et utkast?
+
+Da er det ikke bortkastet. Et utkast du er halvveis fornøyd med, er en bedre brief enn et tomt ark, fordi det viser hvilke sider du trenger og hva du prøver å si.
+
+[Send det til oss](/kontakt), så sier vi hva vi ville beholdt, hva vi ville endret og hva det koster å gjøre det ferdig. Vil du heller begynne på nytt, kan du [be om et tilbud](/tilbud). Du får svar innen 24 timer.
+
+## Ofte stilte spørsmål
+
+### Kan jeg lage en nettside gratis med AI?
+
+Du kan ofte lage et utkast gratis. Skal siden ligge på ditt eget domene, må du regne med å betale for domenet og som regel et månedlig abonnement. Sjekk også om du kan flytte siden hvis du vil bytte leverandør.
+
+### Kan en AI-laget nettside rangere på Google?
+
+Ja. Google vurderer om innholdet er nyttig, ikke hvilket verktøy som laget det. Generell tekst som ligner på alle andres, gir likevel få grunner til å vise akkurat din side.
+
+### Kan et byrå bygge videre på en nettside jeg har laget med AI?
+
+Ja, som regel. Noen ganger kan siden forbedres der den er. Andre ganger er det raskere å beholde teksten og strukturen og bygge resten på nytt.
+    `.trim(),
+  },
+  {
     slug: 'markedsforing-vestland-bergen',
     title: 'Markedsføring i Vestland: Hva du trenger når byrået sitter i Bergen',
     excerpt: 'Driver du bedrift i Vestland – i Bergen eller utenfor? Slik henger nettside, SEO, branding og markedsføring sammen når du jobber med et lokalt byrå.',
@@ -436,7 +532,7 @@ Vil du gå dypere i hva som skiller en nettside som selger fra en som bare ser f
 
 ## Steg 5: Velg riktig plattform
 
-Plattformen avgjør hvor rask, sikker og enkel nettsiden blir å eie. WordPress er fleksibelt, men krever løpende vedlikehold. Wix og Squarespace er enkle, men begrenser deg til maler og gir mindre kontroll på SEO. For de fleste bedrifter treffer [Webflow](/tjenester/webflow) midt i blinken: designfrihet og profesjonell kvalitet, uten plugins som ruster.
+Plattformen avgjør hvor rask, sikker og enkel nettsiden blir å eie. WordPress er fleksibelt, men krever løpende vedlikehold. Wix og Squarespace er enkle, men begrenser deg til maler og gir mindre kontroll på SEO. For de fleste bedrifter treffer [Webflow](/tjenester/webflow) midt i blinken: designfrihet og profesjonell kvalitet, uten plugins som ruster. Vurderer du å bygge siden selv, har vi skrevet om [når det holder å lage nettside med AI](/blogg/lage-nettside-med-ai).
 
 Usikker på valget? Vår [komplette guide til Webflow](/blogg/webflow-bergen) sammenligner alternativene grundig.
 

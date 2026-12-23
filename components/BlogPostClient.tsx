@@ -8,22 +8,59 @@ import Image from 'next/image'
 import type { BlogPost } from '@/lib/data'
 
 function renderInline(text: string): React.ReactNode {
-  const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g
+  // Matches **bold** (which may contain links) or [label](href)
+  const tokenRegex = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g
   const parts: React.ReactNode[] = []
   let last = 0
   let m: RegExpExecArray | null
-  while ((m = linkRegex.exec(text)) !== null) {
+  while ((m = tokenRegex.exec(text)) !== null) {
     if (m.index > last) parts.push(text.slice(last, m.index))
     parts.push(
-      <Link key={m.index} href={m[2] as any} className="text-accent hover:underline font-medium">
-        {m[1]}
-      </Link>
+      m[1] !== undefined ? (
+        <strong key={m.index} className="font-semibold text-fg">{renderInline(m[1])}</strong>
+      ) : (
+        <Link key={m.index} href={m[3] as any} className="text-accent hover:underline font-medium">
+          {m[2]}
+        </Link>
+      )
     )
     last = m.index + m[0].length
   }
   if (last < text.length) parts.push(text.slice(last))
-  return parts.length > 1 ? <>{parts}</> : text
+  return <>{parts}</>
 }
+
+type LineKind = 'h2' | 'h3' | 'ul' | 'ol' | 'table' | 'p'
+type Block = { kind: LineKind; lines: string[] }
+
+function lineKind(line: string): LineKind {
+  if (line.startsWith('## ')) return 'h2'
+  if (line.startsWith('### ')) return 'h3'
+  if (line.startsWith('- ')) return 'ul'
+  if (/^\d+\. /.test(line)) return 'ol'
+  if (line.startsWith('|')) return 'table'
+  return 'p'
+}
+
+// Groups consecutive lines of the same kind, so a heading or list never swallows its neighbours.
+function parseBlocks(content: string): Block[] {
+  const blocks: Block[] = []
+  for (const chunk of content.split('\n\n')) {
+    let current: Block | null = null
+    for (const line of chunk.split('\n').map((l) => l.trim()).filter(Boolean)) {
+      const kind = lineKind(line)
+      if (current && current.kind === kind && kind !== 'h2' && kind !== 'h3') {
+        current.lines.push(line)
+      } else {
+        current = { kind, lines: [line] }
+        blocks.push(current)
+      }
+    }
+  }
+  return blocks
+}
+
+const tableCells = (row: string) => row.replace(/^\||\|$/g, '').split('|').map((c) => c.trim())
 
 export default function BlogPostClient({
   post,
@@ -37,11 +74,7 @@ export default function BlogPostClient({
   const contentRef = useRef(null)
   const contentInView = useInView(contentRef, { once: true })
 
-  // Convert markdown-ish content to HTML paragraphs
-  const paragraphs = post.content
-    .split('\n\n')
-    .map((block) => block.trim())
-    .filter(Boolean)
+  const blocks = parseBlocks(post.content)
 
   return (
     <>
@@ -139,40 +172,79 @@ export default function BlogPostClient({
             transition={{ duration: 0.6 }}
             className="prose-custom"
           >
-            {paragraphs.map((block, i) => {
-              if (block.startsWith('## ')) {
+            {blocks.map(({ kind, lines }, i) => {
+              if (kind === 'h2') {
                 return (
-                  <h2
-                    key={i}
-                    className="display-text text-2xl lg:text-3xl text-fg mt-12 mb-4 first:mt-0"
-                  >
-                    {block.replace('## ', '')}
+                  <h2 key={i} className="display-text text-2xl lg:text-3xl text-fg mt-12 mb-4 first:mt-0">
+                    {lines[0].slice(3)}
                   </h2>
                 )
               }
-              if (block.startsWith('### ')) {
+              if (kind === 'h3') {
                 return (
                   <h3 key={i} className="font-sans font-semibold text-fg text-xl mt-8 mb-3">
-                    {block.replace('### ', '')}
+                    {lines[0].slice(4)}
                   </h3>
                 )
               }
-              if (block.startsWith('- ')) {
-                const items = block.split('\n').filter((l) => l.startsWith('- '))
+              if (kind === 'ul') {
                 return (
                   <ul key={i} className="flex flex-col gap-2 my-6 ml-4">
-                    {items.map((item, j) => (
+                    {lines.map((item, j) => (
                       <li key={j} className="flex items-start gap-3 text-fg-muted">
-                        <span className="w-1 h-1 rounded-full bg-accent mt-2 shrink-0" />
-                        {renderInline(item.replace('- ', ''))}
+                        <span className="w-1 h-1 rounded-full bg-accent mt-2.5 shrink-0" />
+                        <span>{renderInline(item.slice(2))}</span>
                       </li>
                     ))}
                   </ul>
                 )
               }
+              if (kind === 'ol') {
+                return (
+                  <ol
+                    key={i}
+                    start={parseInt(lines[0], 10)}
+                    className="list-decimal flex flex-col gap-3 my-6 pl-6 text-fg-muted leading-relaxed marker:text-accent marker:font-semibold"
+                  >
+                    {lines.map((item, j) => (
+                      <li key={j} className="pl-2">{renderInline(item.replace(/^\d+\. /, ''))}</li>
+                    ))}
+                  </ol>
+                )
+              }
+              if (kind === 'table') {
+                const [head, ...body] = lines.filter((l) => !/^\|[\s:|-]+\|$/.test(l)).map(tableCells)
+                return (
+                  <div key={i} className="my-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Tabell">
+                    <table className="w-full text-left text-sm border-collapse">
+                      <thead>
+                        <tr className="border-b-2 border-fg">
+                          {head.map((c, j) => (
+                            <th key={j} scope="col" className="py-3 pr-6 font-semibold text-fg align-bottom">{renderInline(c)}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {body.map((row, r) => (
+                          <tr key={r} className="border-b border-border">
+                            {row.map((c, j) => (
+                              <td key={j} className={`py-3 pr-6 align-top ${j === 0 ? 'text-fg font-medium' : 'text-fg-muted'}`}>{renderInline(c)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )
+              }
               return (
                 <p key={i} className="text-fg-muted leading-relaxed my-5">
-                  {renderInline(block)}
+                  {lines.map((line, j) => (
+                    <React.Fragment key={j}>
+                      {j > 0 && <br />}
+                      {renderInline(line)}
+                    </React.Fragment>
+                  ))}
                 </p>
               )
             })}
