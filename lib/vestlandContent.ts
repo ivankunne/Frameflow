@@ -78,19 +78,19 @@ export const vestlandContent = {
     faqs: [
       {
         q: 'Jobber Frameflow bare i Bergen?',
-        a: 'Jeg er basert i Bergen og de fleste kundene er der. Jeg tar gjerne på meg digitalt arbeid for bedrifter andre steder i Vestland, og vurderer foto/video utenfor byen per prosjekt.',
+        a: 'Nei. Jeg holder til i Bergen, og de fleste kundene mine er her. Men det digitale jobber jeg like gjerne med for bedrifter andre steder i Vestland. Foto og video utenfor byen ser vi på fra gang til gang.',
       },
       {
         q: 'Har du kunder over hele Vestland?',
-        a: 'Nei – og jeg later ikke som noe annet. Betlehem / Bergens Indremisjon er et eksempel på et prosjekt i Bergen (som ligger i Vestland). Vokser listen, oppdaterer jeg den ærlig.',
+        a: 'Nei, og jeg later ikke som noe annet. Betlehem / Bergens Indremisjon er et eksempel på et prosjekt i Bergen, som ligger i Vestland. Når listen vokser, står det her.',
       },
       {
         q: 'Kan du lage nettside hvis jeg ligger utenfor Bergen?',
-        a: 'Ja. Webdesign, Webflow-vedlikehold og SEO fungerer godt på avstand. Jeg bruker videomøter, delte dokumenter og tydelige milepæler.',
+        a: 'Ja. Webdesign, Webflow-vedlikehold og SEO fungerer godt på avstand. Vi snakkes på video, deler dokumenter og avtaler tydelige milepæler, så du alltid vet hvor langt jeg er kommet.',
       },
       {
         q: 'Hva koster det?',
-        a: 'Webdesign starter typisk fra rundt 15 000 NOK avhengig av omfang. Be om et konkret tilbud – jeg svarer innen 24 timer.',
+        a: 'Webdesign starter som regel fra rundt 15 000 NOK, avhengig av omfanget. Fortell meg hva du trenger, så svarer jeg innen 24 timer.',
       },
     ],
     ctaTitle: 'Skal vi snakke om prosjektet ditt i Vestland?',
@@ -175,19 +175,19 @@ export const vestlandContent = {
     faqs: [
       {
         q: 'Does Frameflow only work in Bergen?',
-        a: 'I am based in Bergen and most clients are there. I gladly take on digital work for businesses elsewhere in Vestland, and assess photo/video outside the city per project.',
+        a: 'No. I am based in Bergen, and most of my clients are here. But I am just as happy to do digital work for businesses elsewhere in Vestland. Photo and video outside the city we look at case by case.',
       },
       {
         q: 'Do you have clients across all of Vestland?',
-        a: 'No — and I will not pretend otherwise. Betlehem / Bergens Indremisjon is an example of a Bergen project (which sits in Vestland). If that list grows, I will update it honestly.',
+        a: 'No, and I will not pretend otherwise. Betlehem / Bergens Indremisjon is an example of a project in Bergen, which is in Vestland. When the list grows, you will see it here.',
       },
       {
         q: 'Can you build a website if I am outside Bergen?',
-        a: 'Yes. Web design, Webflow maintenance and SEO work well remotely. I use video calls, shared docs and clear milestones.',
+        a: 'Yes. Web design, Webflow maintenance and SEO work well remotely. We talk on video, share documents and agree on clear milestones, so you always know how far I have come.',
       },
       {
         q: 'What does it cost?',
-        a: 'Web design typically starts around NOK 15,000 depending on scope. Request a concrete quote — I reply within 24 hours.',
+        a: 'Web design usually starts from around NOK 15,000, depending on the scope. Tell me what you need, and I reply within 24 hours.',
       },
     ],
     ctaTitle: 'Shall we talk about your Vestland project?',

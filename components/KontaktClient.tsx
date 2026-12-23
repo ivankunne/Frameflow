@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
 import { fieldClass, labelClass, PageHero } from '@/components/ui/kit'
-import { PHONE, PHONE_HREF, EMAIL, EMAIL_HREF, ADDRESS, ADDRESS_MAPS_HREF, INSTAGRAM_URL } from '@/lib/constants'
+import { PHONE, PHONE_HREF, EMAIL, EMAIL_HREF, ADDRESS, ADDRESS_MAPS_HREF } from '@/lib/constants'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -49,7 +49,6 @@ export default function KontaktClient() {
     { label: t('labelPhone'), value: PHONE, href: PHONE_HREF },
     { label: t('labelEmail'), value: EMAIL, href: EMAIL_HREF },
     { label: t('labelAddress'), value: ADDRESS, href: ADDRESS_MAPS_HREF },
-    { label: t('labelInstagram'), value: '@frameflow.no', href: INSTAGRAM_URL },
     { label: t('labelHours'), value: t('hoursValue'), href: undefined },
   ]
 
