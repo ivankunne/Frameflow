@@ -6,21 +6,37 @@ import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from '@/components/home/motio
 
 /*
  * One shared background for every page. Where two neighbouring sections have different
- * colours, the background melts from one to the other while the first floats away and
- * the next comes forward, as in the project show. With reduced motion, or before the
- * script runs, every section simply keeps its own colour.
+ * colours of the same kind (both light or both dark), the whole background melts from one
+ * to the other. Between a light and a dark section the text of one cannot be read on the
+ * other, so there the colours stay with their sections and blend only in the empty space
+ * between them. With reduced motion, or before the script runs, every section simply keeps
+ * its own colour.
  *
  * A section takes part by being an outermost [data-nav] element. The first one leads
  * (on the homepage: the last project) and the footer closes.
  */
 
 // Where the top of the next section is on the screen (1 = bottom, 0 = top) while each part happens
-const SOFT = { melt: [0.9, 0.3], leave: [0.62, 0.22], arrive: [0.88, 0.5] }
-/** Between a light and a dark colour the text waits until it can be read on the new one */
-const FLIP = { melt: [0.9, 0.4], leave: [0.72, 0.36], arrive: [0.7, 0.42] }
+const MELT = [0.9, 0.3]
+const LEAVE = [0.4, 0.05]
+const ARRIVE = [0.98, 0.7]
+/** The blend between a light and a dark section: at most this part of the screen on each side */
+const BLEND = 0.3
+/** Distance between the blend and the nearest text or picture */
+const CLEAR = 12
+const SOLID = 'h1,h2,h3,h4,p,a,li,dt,dd,label,button,input,textarea,summary,img,video,canvas,svg'
+/** Smooth start and end, so the blend has no visible edges */
+const EASE = [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1]
 const DRIFT = 48
+/** The layer reaches this part of the screen past the top and bottom (inset-y -12vh) */
+const BLEED = 0.12
 /** Colours closer than this (white and soft grey) melt without anything floating */
 const ALIKE = 24
+
+type RGB = number[]
+
+const mix = (a: RGB, b: RGB, t: number) => a.map((c, k) => c + (b[k] - c) * t)
+const css = (c: RGB) => `rgb(${c.map(Math.round).join(' ')})`
 
 const isDark = ([r, g, b]: number[]) => r * 0.2126 + g * 0.7152 + b * 0.0722 < 120
 
@@ -49,7 +65,7 @@ export default function Flow({ children }: { children: React.ReactNode }) {
       const content = parts.map((el) => (el === lead || el === footer ? ([...el.children] as HTMLElement[]) : [el]))
       const joints = parts.flatMap((_, i) => {
         const gap = i ? Math.max(...colours[i].map((c, k) => Math.abs(c - colours[i - 1][k]))) : 0
-        return gap ? [{ i, top: 0, floats: gap > ALIKE, pace: isDark(colours[i]) === isDark(colours[i - 1]) ? SOFT : FLIP }] : []
+        return gap ? [{ i, top: 0, above: 0, below: 0, floats: gap > ALIKE, flips: isDark(colours[i]) !== isDark(colours[i - 1]) }] : []
       })
       parts.slice(1).forEach((el) => { el.style.backgroundColor = 'transparent' })
       content.flat().forEach((el) => { el.dataset.flow = '' })
@@ -57,23 +73,36 @@ export default function Flow({ children }: { children: React.ReactNode }) {
       const draw = () => {
         const y = window.scrollY
         const h = window.innerHeight
-        let colour = colours[0]
+        // One colour per run of sections of the same kind, with the place where each run starts
+        const runs = [{ colour: colours[0], from: -Infinity, above: 0, below: 0 }]
         const seen = parts.map(() => 1)
         const drift = parts.map(() => 0)
-        for (const { i, top, floats, pace } of joints) {
+        for (const { i, top, above, below, floats, flips } of joints) {
           const at = (top - y) / h
-          const melt = ramp(pace.melt, at)
-          // Melts on from the colour of this moment: short sections can overlap
-          if (melt > 0) colour = colour.map((c, k) => c + (colours[i][k] - c) * melt)
+          if (flips) {
+            runs.push({ colour: colours[i], from: top - y, above, below })
+          } else {
+            // Melts on from the colour of this moment: short sections can overlap
+            const run = runs[runs.length - 1]
+            run.colour = mix(run.colour, colours[i], ramp(MELT, at))
+            if (floats) seen[i - 1] = Math.min(seen[i - 1], 1 - ramp(LEAVE, at))
+          }
           if (!floats) continue
-          const here = ramp(pace.arrive, at)
-          seen[i - 1] = Math.min(seen[i - 1], 1 - ramp(pace.leave, at))
+          const here = ramp(ARRIVE, at)
           seen[i] = Math.min(seen[i], here)
           drift[i] = 1 - here
         }
-        const paint = `rgb(${colour.map(Math.round).join(' ')})`
-        layer.current!.style.backgroundColor = paint
-        lead.style.backgroundColor = paint
+        const near = runs.filter((run, i) => {
+          const next = runs[i + 1]
+          return run.from - run.above < h * (1 + BLEED) && (!next || next.from + next.below > -h * BLEED)
+        })
+        const stops = near.slice(1).flatMap((run, i) => EASE.map((t, k) => {
+          const place = run.from - run.above + (run.above + run.below) * (k / (EASE.length - 1)) + h * BLEED
+          return `${css(mix(near[i].colour, run.colour, t))} ${place.toFixed(1)}px`
+        }))
+        layer.current!.style.backgroundColor = css(near[0].colour)
+        layer.current!.style.backgroundImage = stops.length ? `linear-gradient(${stops.join(',')})` : ''
+        lead.style.backgroundColor = world ? css(runs[0].colour) : 'transparent'
         parts.forEach((_, i) => content[i].forEach((el) => {
           el.style.opacity = seen[i] === 1 ? '' : String(seen[i])
           // Individual property: leaves the transforms of the sections' own movements alone
@@ -82,9 +111,19 @@ export default function Flow({ children }: { children: React.ReactNode }) {
       }
       const measure = () => {
         // The drift moves an arriving section, so it is taken off the measured place
+        const h = window.innerHeight
         joints.forEach((j) => {
           const moved = parts[j.i] === footer ? 0 : parseFloat(parts[j.i].style.translate.split(' ')[1]) || 0
           j.top = parts[j.i].getBoundingClientRect().top - moved + window.scrollY
+          if (!j.flips) return
+          const boxes = (el: HTMLElement) => [...el.querySelectorAll(SOLID)].map((x) => x.getBoundingClientRect()).filter((x) => x.width && x.height)
+          const edge = j.top - window.scrollY
+          const last = Math.max(...boxes(parts[j.i - 1]).map((x) => x.bottom))
+          const first = Math.min(...boxes(parts[j.i]).map((x) => x.top - moved))
+          const room = (space: number) => gsap.utils.clamp(0, h * BLEND, space - CLEAR)
+          // The project show paints its own colour, so there the blend sits below it
+          j.above = parts[j.i - 1] === world ? 0 : room(edge - last)
+          j.below = room(first - edge)
         })
         draw()
       }
@@ -95,8 +134,9 @@ export default function Flow({ children }: { children: React.ReactNode }) {
       measure()
       return () => {
         watch.disconnect()
-        ;[...parts, ...content.flat()].forEach((el) => {
+        ;[layer.current!, ...parts, ...content.flat()].forEach((el) => {
           el.style.backgroundColor = ''
+          el.style.backgroundImage = ''
           el.style.opacity = ''
           el.style.translate = ''
           delete el.dataset.flow
