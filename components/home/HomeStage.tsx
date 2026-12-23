@@ -10,7 +10,7 @@ import { landing } from './landing'
 
 /*
  * One continuous shot: the coil of frames unrolls, Bara's frame grows until it is
- * the first project, and the next projects follow it past like frames on the same strip. With reduced motion the same
+ * the first project, and the next projects float forward out of the depth in the same way. With reduced motion the same
  * markup is a plain stack of sections.
  */
 
@@ -27,42 +27,42 @@ const worlds: World[] = [
     slug: 'bara-eiendom', name: 'Bara', key: 'bara', tone: 'bg-client-bara text-ink', nav: 'light', button: 'bg-ink text-white',
     shots: [
       { src: 'bara-hjem', w: 1800, h: 986, className: SCREEN, depth: 0.6 },
-      { src: 'bara-park', w: 1200, h: 546, className: DETAIL, depth: 1.1 },
-      { src: 'bara-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
+      { src: 'bara-lokaler', w: 1800, h: 1070, className: DETAIL, depth: 1.1 },
+      { src: 'bara-reise-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
     ],
   },
   {
     slug: 'pawtraits', name: 'Pawtraits', key: 'pawtraits', tone: 'bg-client-pawtraits text-ink', nav: 'light', button: 'bg-ink text-white',
     shots: [
       { src: 'paw-hjem', w: 1800, h: 1125, className: SCREEN, depth: 0.6 },
-      { src: 'paw-butikk', w: 1800, h: 1150, className: DETAIL, depth: 1.1 },
+      { src: 'paw-produkt', w: 1800, h: 1125, className: DETAIL, depth: 1.1 },
       { src: 'paw-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
     ],
   },
   {
     slug: 'betlehem', name: 'Betlehem', key: 'betlehem', tone: 'bg-client-betlehem text-white', nav: 'dark', button: 'bg-white text-ink',
     shots: [
-      { src: 'bet-hjem', w: 1800, h: 956, className: SCREEN, depth: 0.6 },
-      { src: 'bet-cal', w: 1200, h: 727, className: DETAIL, depth: 1.1 },
+      { src: 'bet-hjertet', w: 1800, h: 960, className: SCREEN, depth: 0.6 },
+      { src: 'bet-uke', w: 1060, h: 836, className: DETAIL, depth: 1.1 },
       { src: 'bet-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
     ],
   },
   {
     slug: 'h-orbit', name: 'h-orbit', key: 'horbit', tone: 'bg-client-horbit text-ink', nav: 'light', button: 'bg-ink text-white',
     shots: [
-      { src: 'ho-hjem', w: 1800, h: 938, className: SCREEN, depth: 0.6 },
+      { src: 'ho-artister', w: 1800, h: 963, className: SCREEN, depth: 0.6 },
       { src: 'ho-radio', w: 848, h: 534, className: DETAIL, depth: 1.1 },
-      { src: 'ho-login-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
+      { src: 'ho-musikk-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
     ],
   },
 ]
 
 // Timeline: when each project starts to arrive, how long that takes, and the hold at the end
-const STARTS = [1.25, 2.75, 4.05, 5.35]
+const STARTS = [1.25, 2.8, 4.2, 5.6]
 const PASS = 0.8
 const TOTAL = STARTS[STARTS.length - 1] + PASS + 0.35
-// Further forward travels further, so the pictures of one project pass at different speeds
-const PACE = [1, 1.22, 1.5]
+// Further forward travels further, so the pictures of one project move at different speeds
+const PACE = [1, 1.35, 1.8]
 
 /** From the picture's own place on the page back to where the 3D stream shows it. */
 function handover(panel: HTMLElement, shot: HTMLElement) {
@@ -142,12 +142,12 @@ export default function HomeStage() {
         const at = STARTS[i]
         const first = i === 0
         const shots = panel.querySelectorAll<HTMLElement>('[data-shot]')
-        const text = at + (first ? 0.35 : 0.42)
+        const text = at + (first ? 0.35 : 0.44)
         // Opacity, not visibility: links in unopened projects must stay reachable by keyboard
-        tl.fromTo(panel, { opacity: 0 }, { opacity: 1, duration: first ? 0.04 : 0.01 }, at)
+        tl.fromTo(panel, { opacity: 0 }, { opacity: 1, duration: first ? 0.04 : PASS * 0.75, ease: first ? 'none' : 'sine.inOut' }, at)
           .set(panel, { pointerEvents: 'auto' }, at + 0.4)
-          .fromTo(panel.querySelectorAll('[data-rise]'), { yPercent: 110 }, { yPercent: 0, duration: 0.4, stagger: 0.06, ease: 'power3.out' }, text)
-          .fromTo(panel.querySelector('[data-late]'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, text + 0.15)
+          .fromTo(panel.querySelectorAll('[data-rise]'), { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.42, stagger: 0.06, ease: 'sine.out' }, text)
+          .fromTo(panel.querySelector('[data-late]'), { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.42, ease: 'sine.out' }, text + 0.18)
 
         if (first) {
           tl.fromTo(panel, { '--o': 1 }, { '--o': 0, duration: 0.85, ease: 'power1.out' }, at)
@@ -167,17 +167,20 @@ export default function HomeStage() {
           return
         }
 
-        // The next frame follows the last one past, and its colour comes along at the same speed
+        // One project floats up and away while the next comes forward out of the depth.
+        // The colours melt into each other; there is never an edge.
         const last = panels[i - 1]
         const pass = { duration: PASS, ease: 'sine.inOut' }
-        tl.fromTo(panel, { '--o': 1, '--x': 1 }, { '--o': 0, '--x': 0, ...pass }, at)
-          .fromTo(last, { '--x': 0 }, { '--x': -1, immediateRender: false, ...pass }, at)
-          .to(last.querySelectorAll('[data-rise]'), { yPercent: -135, duration: 0.28, stagger: 0.03, ease: 'power2.in' }, at)
-          .to(last.querySelector('[data-late]'), { opacity: 0, duration: 0.2 }, at)
+        tl.to(last.querySelectorAll('[data-rise]'), { opacity: 0, y: -28, duration: 0.32, stagger: 0.03, ease: 'sine.in' }, at)
+          .to(last.querySelector('[data-late]'), { opacity: 0, y: -28, duration: 0.32, ease: 'sine.in' }, at)
+          .fromTo(last, { '--away': 0 }, { '--away': 1, immediateRender: false, ...pass }, at)
+          .to(last.querySelectorAll('[data-shot]'), { opacity: 0, duration: 0.42, stagger: 0.04, ease: 'sine.inOut' }, at + 0.02)
           .set(last, { opacity: 0 }, at + PASS)
-        shots.forEach((shot) => {
+          .fromTo(panel, { '--far': 1 }, { '--far': 0, duration: PASS + 0.2, ease: 'sine.out' }, at)
+        shots.forEach((shot, n) => {
           const depth = Number(shot.dataset.depth)
           tl.fromTo(shot, { yPercent: 5 * depth, rotationY: -5 * depth }, { yPercent: -7 * depth, rotationY: -5 * depth, duration: (STARTS[i + 1] ?? TOTAL - PASS) + PASS - at }, at)
+            .fromTo(shot, { opacity: 0 }, { opacity: 1, duration: 0.42, ease: 'sine.inOut' }, at + 0.34 + n * 0.06)
         })
       })
       tl.to({}, { duration: 0.01 }, TOTAL - 0.01)
@@ -194,7 +197,7 @@ export default function HomeStage() {
   }
 
   return (
-    <div ref={root} className="relative bg-ink motion-safe:h-[450svh]" data-nav="dark">
+    <div ref={root} className="relative bg-ink motion-safe:h-[466svh]" data-nav="dark">
       <div className="motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-hidden">
         <section className="relative h-svh min-h-[34rem] motion-safe:min-h-0 overflow-hidden text-white">
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 motion-reduce:hidden" />
@@ -231,13 +234,13 @@ export default function HomeStage() {
             key={world.slug}
             data-world
             data-world-nav={world.nav}
-            className={`${world.tone} ${i === 0 ? 'frame-open' : 'frame-follow'} relative overflow-hidden motion-safe:absolute motion-safe:inset-0 motion-safe:pointer-events-none motion-safe:opacity-0`}
+            className={`${world.tone} ${i === 0 ? 'frame-open' : ''} relative overflow-hidden motion-safe:absolute motion-safe:inset-0 motion-safe:pointer-events-none motion-safe:opacity-0`}
           >
             <div data-inner className="world-grid mx-auto grid h-full max-w-[100rem] gap-8 px-6 pt-24 pb-24 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
               <div>
-                <div className="overflow-hidden pb-2"><h3 data-rise className="display-text text-fluid-world !font-semibold !leading-[0.95]">{world.name}</h3></div>
-                <div className="overflow-hidden"><p data-rise className="mt-2 md:mt-4 text-lg md:text-xl font-semibold">{v2(`work.${world.key}Kind`)}</p></div>
-                <div className="overflow-hidden"><p data-rise className="mt-3 md:mt-6 text-lg md:text-xl leading-snug max-w-[34ch]">{v2(`work.${world.key}Desc`)}</p></div>
+                <div className="pb-2"><h3 data-rise className="display-text text-fluid-world !font-semibold !leading-[0.95]">{world.name}</h3></div>
+                <div><p data-rise className="mt-2 md:mt-4 text-lg md:text-xl font-semibold">{v2(`work.${world.key}Kind`)}</p></div>
+                <div><p data-rise className="mt-3 md:mt-6 text-lg md:text-xl leading-snug max-w-[34ch]">{v2(`work.${world.key}Desc`)}</p></div>
                 <div data-late>
                 <Link
                   href={{ pathname: '/prosjekter/[slug]', params: { slug: world.slug } }}
@@ -251,7 +254,7 @@ export default function HomeStage() {
               </div>
               <div className="relative min-h-[20rem] md:h-[min(80svh,58vw)] [perspective:1200px]" aria-hidden="true">
                 {world.shots.map((shot, n) => (
-                  <div key={shot.src} className="frame-pass absolute inset-0" style={{ '--pace': PACE[n] } as React.CSSProperties}>
+                  <div key={shot.src} className="frame-float absolute inset-0" style={{ '--pace': PACE[n] } as React.CSSProperties}>
                   <div data-shot data-depth={shot.depth} className={`absolute overflow-hidden ${shot.phone ? 'rounded-[clamp(1rem,2.4vw,2.25rem)] border-[clamp(0.2rem,0.45vw,0.45rem)] border-ink' : 'rounded-[clamp(0.6rem,1.2vw,1.25rem)] ring-1 ring-white/10'} shadow-[0_2rem_5rem_-1rem_rgb(var(--color-ink)/0.45)] ${shot.className}`}>
                     <Image src={`/frames/${shot.src}.webp`} alt="" width={shot.w} height={shot.h} sizes={shot.phone ? '(min-width: 768px) 16vw, 28vw' : '(min-width: 768px) 62vw, 105vw'} className="block h-auto w-full" />
                   </div>

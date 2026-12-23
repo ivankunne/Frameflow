@@ -163,16 +163,13 @@ body {
   --o: 0;
   clip-path: inset(calc(var(--iy, 36%) * var(--o)) calc(var(--ix, 38%) * var(--o)) round calc(var(--ir, 1.75rem) * var(--o)));
 }
-/* The next project follows the last one past: its colour enters behind a leaning edge
-   while --o runs 1 to 0, and its pictures travel with --x (1 = right of the screen, -1 = left). */
-.frame-follow {
-  --o: 0;
-  --edge: calc(var(--o) * 108%);
-  clip-path: polygon(var(--edge) 0, 100% 0, 100% 100%, calc(var(--edge) - 8%) 100%);
-}
+/* Pictures in the project show: --far 1 to 0 brings them forward out of the depth,
+   --away 0 to 1 lets them float up and back. --pace keeps them at different speeds. */
 @media (prefers-reduced-motion: no-preference) {
-  .frame-pass {
-    transform: translate3d(calc(var(--x, 0) * var(--pace, 1) * 100vw), 0, 0) rotateY(calc(var(--x, 0) * -24deg));
+  .frame-float {
+    transform:
+      translate3d(0, calc((var(--far, 0) * 16svh - var(--away, 0) * 18svh) * var(--pace, 1)), calc((var(--far, 0) * -520px - var(--away, 0) * 420px) / var(--pace, 1)))
+      rotateX(calc(var(--far, 0) * -7deg + var(--away, 0) * 6deg));
     transform-style: preserve-3d;
     will-change: transform;
   }
