@@ -21,7 +21,7 @@ interface ServicePageProps {
   relatedProjectSlug?: string
   /** Slug of a blog post to cross-link from this service page. */
   relatedBlogSlug?: string
-  mockupType: 'web' | 'photo' | 'social' | 'brand' | 'app' | 'seo' | 'marketing' | 'ai' | 'aiseo' | 'industry'
+  mockupType: 'web' | 'photo' | 'social' | 'brand' | 'app' | 'seo' | 'marketing' | 'ai' | 'aiseo' | 'shop' | 'industry'
   pricingFrom?: string
   /** Overrides the "per prosjekt, eks. mva" label under the price (e.g. for monthly retainers). */
   pricingUnit?: string
@@ -39,7 +39,7 @@ interface ServicePageProps {
 }
 
 const objects = {
-  web: 'webdesign', photo: 'foto', social: 'sosiale', brand: 'branding', app: 'app', seo: 'seo', marketing: 'markedsforing', ai: 'ai', aiseo: 'aiseo', industry: 'butikk',
+  web: 'webdesign', photo: 'foto', social: 'sosiale', brand: 'branding', app: 'app', seo: 'seo', marketing: 'markedsforing', ai: 'ai', aiseo: 'aiseo', shop: 'butikk', industry: 'butikk',
 } as const satisfies Record<ServicePageProps['mockupType'], ObjectKey>
 
 export default function ServicePageTemplate({

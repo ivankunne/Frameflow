@@ -1,5 +1,5 @@
 import { blogPosts, projects } from '@/lib/data'
-import { webdesign, webflow, seo, appUtvikling, fotoOgVideografi, sosialeMedier, branding, markedsforing, aiAutomasjon } from '@/lib/serviceContent'
+import { webdesign, webflow, shopify, seo, appUtvikling, fotoOgVideografi, sosialeMedier, branding, markedsforing, aiAutomasjon } from '@/lib/serviceContent'
 import { aiSeo } from '@/lib/aiSeoContent'
 import { industryList, industries } from '@/lib/industryContent'
 
@@ -13,6 +13,7 @@ const BASE = 'https://www.frameflow.no'
 const SERVICES = [
   { slug: 'webdesign', content: webdesign },
   { slug: 'webflow', content: webflow },
+  { slug: 'shopify', content: shopify },
   { slug: 'app-utvikling', content: appUtvikling },
   { slug: 'sosiale-medier', content: sosialeMedier },
   { slug: 'branding', content: branding },
@@ -28,7 +29,7 @@ function build(): string {
   lines.push('# Frameflow – Markedsføringsbyrå og webbyrå i Bergen')
   lines.push('')
   lines.push(
-    '> Frameflow er et markedsføringsbyrå og webbyrå i Bergen, Norge (org.nr. 936 600 018), grunnlagt av Ivan Kunne. Jeg hjelper bedrifter i Bergen, Vestland og Norge med webdesign (Webflow/Next.js), SEO, foto & video, sosiale medier, branding, apputvikling og AI-automasjon. Ingen oppstartsgebyr. Svar innen 24 timer. Telefon +47 99 85 37 81 · ivan@frameflow.no · Damsgårdsveien 83a, 5058 Bergen.',
+    '> Frameflow er et markedsføringsbyrå og webbyrå i Bergen, Norge (org.nr. 936 600 018), grunnlagt av Ivan Kunne. Jeg hjelper bedrifter i Bergen, Vestland og Norge med webdesign (Webflow/Next.js), nettbutikk (Shopify), SEO, foto & video, sosiale medier, branding, apputvikling og AI-automasjon. Ingen oppstartsgebyr. Svar innen 24 timer. Telefon +47 99 85 37 81 · ivan@frameflow.no · Damsgårdsveien 83a, 5058 Bergen.',
   )
   lines.push('')
 

@@ -135,7 +135,7 @@ export default function PawtraitsCaseStudy() {
         <h2 className={h2Class}>{c.sell}</h2>
         <p className="mt-6 max-w-[54ch] text-xl leading-relaxed">{c.sellText}</p>
         <div className="mt-8 flex flex-wrap gap-x-8">
-          <Link href="/tjenester/webdesign" className="link-flow">{c.more} {serviceNameInText('/tjenester/webdesign', lang)}</Link>
+          <Link href="/tjenester/shopify" className="link-flow">{c.more} {serviceNameInText('/tjenester/shopify', lang)}</Link>
           <Link href="/tjenester/seo" className="link-flow">{c.more} {serviceNameInText('/tjenester/seo', lang)}</Link>
           {lang === 'no' && <Link href={{ pathname: '/blogg/[slug]', params: { slug: 'nettbutikk-bergen-ehandel' } }} className="link-flow">Les om nettbutikk i Bergen</Link>}
         </div>

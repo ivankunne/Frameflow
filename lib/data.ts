@@ -694,7 +694,7 @@ Les mer om min [Webflow-utvikling i Bergen](/tjenester/webflow), eller [ta konta
     date: '8. mai 2026',
     updatedAt: '2026-05-08',
     readTime: '8 min',
-    relatedService: { href: '/tjenester/webdesign' },
+    relatedService: { href: '/tjenester/shopify' },
     image: { src: '/blog/nettbutikk-bergen-ehandel.png', alt: 'Illustrasjon av en nettbutikk med produktkort og handlevogn-elementer' },
     content: `
 ## Nettbutikk i Bergen: muligheter og utfordringer
@@ -726,6 +726,8 @@ I tillegg kommer månedlige kostnader:
 
 Fordeler: Enkelt å bruke, rask oppsett, mange integrasjoner
 Ulemper: Månedlig kostnad, transaksjonskostnader, begrenset tilpassing
+
+Jeg har laget nettbutikk i Shopify for [Pawtraits](/prosjekter/pawtraits). Se hva som inngår når jeg bygger [nettbutikk i Shopify](/tjenester/shopify).
 
 ### WooCommerce (WordPress)
 

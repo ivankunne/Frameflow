@@ -2,6 +2,7 @@
 export const serviceNames = {
   '/tjenester/webdesign': { no: 'Webdesign', en: 'Web design' },
   '/tjenester/webflow': { no: 'Webflow', en: 'Webflow' },
+  '/tjenester/shopify': { no: 'Shopify', en: 'Shopify' },
   '/tjenester/seo': { no: 'SEO', en: 'SEO' },
   '/tjenester/markedsforing': { no: 'Markedsføring', en: 'Marketing' },
   '/tjenester/app-utvikling': { no: 'Apputvikling', en: 'App development' },
@@ -27,5 +28,5 @@ export const serviceName = (href: ServiceHref, locale: string) => serviceNames[h
 /** The name inside a sentence: "webdesign", but still "SEO" and "AI-automasjon" */
 export const serviceNameInText = (href: ServiceHref, locale: string) => {
   const name = serviceName(href, locale)
-  return /^([A-Z]{2}|Webflow)/.test(name) ? name : name[0].toLowerCase() + name.slice(1)
+  return /^([A-Z]{2}|Webflow|Shopify)/.test(name) ? name : name[0].toLowerCase() + name.slice(1)
 }

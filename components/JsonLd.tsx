@@ -91,6 +91,7 @@ export const organizationSchema = {
   knowsAbout: [
     'Webdesign',
     'Webflow',
+    'Shopify',
     'Next.js',
     'Digital markedsføring',
     'Sosiale medier',

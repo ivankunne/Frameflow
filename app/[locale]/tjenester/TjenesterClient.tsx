@@ -26,7 +26,15 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Responsivt design', 'SEO-optimalisering', 'Core Web Vitals', 'CMS-integrasjon', 'Analytics-oppsett'],
     },
     {
-      number: '02', visual: 'app',
+      number: '02', visual: 'butikk',
+      href: '/tjenester/shopify',
+      pricingFrom: 'Fra 20 000 kr',
+      title: 'Nettbutikker du kan drive selv',
+      description: 'Nettbutikk i Shopify for bedrifter i Bergen og resten av landet. Jeg designer butikken rundt varene dine og setter opp betaling, frakt og SEO, så du kan bruke tiden på å selge.',
+      includes: ['Design og oppsett i Shopify', 'Vipps og kort', 'Frakt og levering', 'SEO for produkter', 'Opplæring'],
+    },
+    {
+      number: '03', visual: 'app',
       href: '/tjenester/app-utvikling',
       pricingFrom: 'Fra 45 000 kr',
       title: 'Apper som løser reelle problemer',
@@ -34,7 +42,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Full-stack utvikling', 'API design og integrasjon', 'Database design', 'Responsiv design', 'Testing og kvalitetssikring', 'Deployment og hosting'],
     },
     {
-      number: '03', visual: 'foto',
+      number: '04', visual: 'foto',
       href: '/tjenester/foto-og-videografi',
       pricingFrom: 'Fra 4 500 kr',
       title: 'Innhold som stopper scrollingen og selger',
@@ -42,7 +50,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Produktfotografering', 'Video for sosiale medier', 'Reels og TikTok', 'Redigering', 'Alle formater'],
     },
     {
-      number: '04', visual: 'markedsforing',
+      number: '05', visual: 'markedsforing',
       href: '/tjenester/markedsforing',
       pricingFrom: 'Fra 4 500 kr/mnd',
       title: 'Markedsføringsbyrå Bergen – ett byrå, alle kanaler',
@@ -50,7 +58,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Webdesign og SEO', 'Sosiale medier', 'Branding og logo', 'Foto og video', 'Google Ads', 'Månedlig rapportering'],
     },
     {
-      number: '05', visual: 'sosiale',
+      number: '06', visual: 'sosiale',
       href: '/tjenester/sosiale-medier',
       pricingFrom: 'Fra 3 500 kr/mnd',
       title: 'Sosiale medier som vokser, engasjerer og konverterer',
@@ -58,7 +66,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Innholdskalender', 'Instagram, TikTok, LinkedIn', 'Hashtag-strategi', 'Community management', 'Månedlig rapportering'],
     },
     {
-      number: '06', visual: 'branding',
+      number: '07', visual: 'branding',
       href: '/tjenester/branding',
       pricingFrom: 'Fra 8 000 kr',
       title: 'En merkevare som skiller seg ut og huskes',
@@ -66,7 +74,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Logo og identitet', 'Fargepalett og typografi', 'Brand guidelines', 'Visittkort', 'Digitale maler'],
     },
     {
-      number: '07', visual: 'seo',
+      number: '08', visual: 'seo',
       href: '/tjenester/seo',
       pricingFrom: 'Fra 4 500 kr/mnd',
       title: 'SEO som gir deg kunder fra Google',
@@ -74,7 +82,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Teknisk SEO-revisjon', 'Lokal SEO Bergen', 'Søkeordsanalyse', 'Innholdsoptimalisering', 'Google Search Console'],
     },
     {
-      number: '08', visual: 'ai',
+      number: '09', visual: 'ai',
       href: '/tjenester/ai-automasjon',
       pricingFrom: 'Fra 8 000 kr',
       title: 'Automasjon som jobber mens du sover',
@@ -82,7 +90,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Automatisk henvendelseshåndtering', 'AI-chatbot 24/7', 'Lead-kvalifisering', 'CRM-integrasjon', 'E-postsekvenser', 'Make / n8n / Zapier'],
     },
     {
-      number: '09', visual: 'aiseo',
+      number: '10', visual: 'aiseo',
       href: '/tjenester/ai-seo',
       pricingFrom: 'Fra 6 500 kr/mnd',
       title: 'Bli merkevaren AI-søkemotorene anbefaler',
@@ -100,7 +108,15 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Responsive design', 'SEO optimisation', 'Core Web Vitals', 'CMS integration', 'Analytics setup'],
     },
     {
-      number: '02', visual: 'app',
+      number: '02', visual: 'butikk',
+      href: '/tjenester/shopify',
+      pricingFrom: 'From 20,000 kr',
+      title: 'Online stores you can run yourself',
+      description: 'Shopify stores for businesses in Bergen and the rest of Norway. I design the store around your products and set up payment, shipping and SEO, so you can spend your time selling.',
+      includes: ['Design and setup in Shopify', 'Vipps and cards', 'Shipping and delivery', 'SEO for products', 'Training'],
+    },
+    {
+      number: '03', visual: 'app',
       href: '/tjenester/app-utvikling',
       pricingFrom: 'From 45,000 kr',
       title: 'Apps that solve real problems',
@@ -108,7 +124,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Full-stack development', 'API design and integration', 'Database design', 'Responsive design', 'Testing and QA', 'Deployment and hosting'],
     },
     {
-      number: '03', visual: 'foto',
+      number: '04', visual: 'foto',
       href: '/tjenester/foto-og-videografi',
       pricingFrom: 'From 4,500 kr',
       title: 'Content that stops the scroll and sells',
@@ -116,7 +132,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Product photography', 'Video for social media', 'Reels and TikTok', 'Editing', 'All formats'],
     },
     {
-      number: '04', visual: 'markedsforing',
+      number: '05', visual: 'markedsforing',
       href: '/tjenester/markedsforing',
       pricingFrom: 'From 4,500 kr/mo',
       title: 'Marketing agency Bergen – one agency, all channels',
@@ -124,7 +140,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Web design and SEO', 'Social media', 'Branding and logo', 'Photo and video', 'Google Ads', 'Monthly reporting'],
     },
     {
-      number: '05', visual: 'sosiale',
+      number: '06', visual: 'sosiale',
       href: '/tjenester/sosiale-medier',
       pricingFrom: 'From 3,500 kr/mo',
       title: 'Social media that grows, engages and converts',
@@ -132,7 +148,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Content calendar', 'Instagram, TikTok, LinkedIn', 'Hashtag strategy', 'Community management', 'Monthly reporting'],
     },
     {
-      number: '06', visual: 'branding',
+      number: '07', visual: 'branding',
       href: '/tjenester/branding',
       pricingFrom: 'From 8,000 kr',
       title: 'A brand that stands out and is remembered',
@@ -140,7 +156,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Logo and identity', 'Colour palette and typography', 'Brand guidelines', 'Business cards', 'Digital templates'],
     },
     {
-      number: '07', visual: 'seo',
+      number: '08', visual: 'seo',
       href: '/tjenester/seo',
       pricingFrom: 'From 4,500 kr/mo',
       title: 'SEO that brings you customers from Google',
@@ -148,7 +164,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Technical SEO audit', 'Local SEO Bergen', 'Keyword analysis', 'Content optimisation', 'Google Search Console'],
     },
     {
-      number: '08', visual: 'ai',
+      number: '09', visual: 'ai',
       href: '/tjenester/ai-automasjon',
       pricingFrom: 'From 8,000 kr',
       title: 'Automation that works while you sleep',
@@ -156,7 +172,7 @@ const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
       includes: ['Automatic enquiry handling', 'AI chatbot 24/7', 'Lead qualification', 'CRM integration', 'Email sequences', 'Make / n8n / Zapier'],
     },
     {
-      number: '09', visual: 'aiseo',
+      number: '10', visual: 'aiseo',
       href: '/tjenester/ai-seo',
       pricingFrom: 'From NOK 6,500/mo',
       title: 'Become the brand AI search engines recommend',

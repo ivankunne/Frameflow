@@ -45,7 +45,7 @@ const byLabel: Record<string, keyof typeof looks> = {
   Webdesign: 'webdesign', 'Web design': 'webdesign', Webflow: 'webdesign', SEO: 'seo', Branding: 'branding',
   'Foto & Video': 'foto', 'Photo & Video': 'foto', 'Foto og video': 'foto', 'Sosiale medier': 'sosiale', 'Social media': 'sosiale',
   'Digital markedsføring': 'markedsforing', 'Digital marketing': 'markedsforing', Markedsføring: 'markedsforing',
-  Apputvikling: 'app', 'App development': 'app', 'AI-automasjon': 'ai', 'AI Automation': 'ai', 'AI SEO': 'aiseo', Nettbutikk: 'nettbutikk',
+  Apputvikling: 'app', 'App development': 'app', 'AI-automasjon': 'ai', 'AI Automation': 'ai', 'AI SEO': 'aiseo', Nettbutikk: 'nettbutikk', Shopify: 'nettbutikk',
   Tannlege: 'tannlege', Dentist: 'tannlege', Eiendomsmegler: 'eiendomsmegler', 'Real estate': 'eiendomsmegler', Advokat: 'advokat', 'Law firm': 'advokat',
   Restaurant: 'restaurant', Frisør: 'frisor', Hairdresser: 'frisor', Fysioterapeut: 'fysioterapeut', Physiotherapist: 'fysioterapeut',
   Håndverker: 'handverker', Tradesperson: 'handverker', Regnskapsfører: 'regnskapsforer', Accountant: 'regnskapsforer',

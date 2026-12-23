@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { webdesign } from '@/lib/serviceContent'
 import ServicePageTemplate from '@/components/ServicePageTemplate'
-import WebdesignSections from '@/components/WebdesignSections'
-import { webdesignGuide } from '@/lib/webdesignGuideContent'
+import PlatformChoice from '@/components/PlatformChoice'
+import { webdesignPlatforms } from '@/lib/platformContent'
 import ResizeSite from '@/components/play/ResizeSite'
 import { JsonLd } from '@/components/JsonLd'
 import { buildAlternates, buildBreadcrumbSchema, HOME_CRUMB, SERVICES_CRUMB, ogLocale, schemaLanguage } from '@/lib/seo'
@@ -95,7 +95,7 @@ export default async function WebdesignPage({ params }: Props) {
         faqs={c.faqs}
       >
         <ResizeSite lang={lang} />
-        <WebdesignSections content={webdesignGuide[lang]} />
+        <PlatformChoice content={webdesignPlatforms[lang]} />
         <IndustriesShowcase locale={locale} />
       </ServicePageTemplate>
     </>

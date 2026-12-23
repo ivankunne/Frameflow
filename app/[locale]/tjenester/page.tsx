@@ -35,8 +35,8 @@ const serviceListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Tjenester – Frameflow Bergen',
-  description: 'Digitale tjenester for bedrifter i Bergen: webdesign, SEO, AI-automasjon, apputvikling, foto og videografi, sosiale medier og branding.',
-  numberOfItems: 10,
+  description: 'Digitale tjenester for bedrifter i Bergen: webdesign, nettbutikk i Shopify, SEO, AI-automasjon, apputvikling, foto og videografi, sosiale medier og branding.',
+  numberOfItems: 11,
   itemListElement: [
     {
       '@type': 'ListItem',
@@ -166,6 +166,19 @@ const serviceListSchema = {
         provider: { '@id': 'https://www.frameflow.no/#organization' },
         areaServed: { '@type': 'City', name: 'Bergen' },
         offers: { '@type': 'Offer', priceCurrency: 'NOK', priceSpecification: { '@type': 'PriceSpecification', minPrice: 6500 } },
+      },
+    },
+    {
+      '@type': 'ListItem',
+      position: 11,
+      item: {
+        '@type': 'Service',
+        name: 'Shopify-byrå i Bergen',
+        description: 'Design og bygging av nettbutikker i Shopify, med Vipps, kort og SEO på plass.',
+        url: 'https://www.frameflow.no/tjenester/shopify',
+        provider: { '@id': 'https://www.frameflow.no/#organization' },
+        areaServed: { '@type': 'City', name: 'Bergen' },
+        offers: { '@type': 'Offer', priceCurrency: 'NOK', priceSpecification: { '@type': 'PriceSpecification', minPrice: 20000 } },
       },
     },
   ],
