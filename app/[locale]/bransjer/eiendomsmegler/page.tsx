@@ -85,7 +85,7 @@ export default async function EiendomsmeglerPage({ params }: Props) {
         process={c.process}
         relatedServices={c.relatedServices}
         mockupType="industry"
-        tone="coral"
+        industry="eiendomsmegler"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
         breadcrumbLabel={lang === 'en' ? 'Industries' : 'Bransjer'}

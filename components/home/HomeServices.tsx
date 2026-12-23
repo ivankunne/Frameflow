@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import ObjectStage from '@/components/ui/ObjectStage'
+import PeekList from '@/components/ui/PeekList'
 import { objectTone, rowStyle } from '@/components/ui/kit'
 import { gsap, useGSAP, MOTION_OK } from './motion'
 
@@ -35,63 +35,6 @@ export default function HomeServices({ prices }: { prices: Record<ServiceKey, st
         })
       })
     })
-    // The service's object trails the cursor and leans into the movement. Sideways it
-    // stays in the free lane left of the descriptions, so it never covers the text.
-    mm.add(`${MOTION_OK} and (hover: hover) and (min-width: 1024px)`, () => {
-      const list = root.current!.querySelector<HTMLElement>('[data-list]')!
-      const peek = root.current!.querySelector<HTMLElement>('[data-peek]')!
-      const objects = gsap.utils.toArray<HTMLElement>('[data-peek-object]')
-      gsap.set(peek, { xPercent: -50, yPercent: -50, scale: 0.3, autoAlpha: 0 })
-      gsap.set(objects, { scale: 0 })
-      const x = gsap.quickTo(peek, 'x', { duration: 0.6, ease: 'power3' })
-      const y = gsap.quickTo(peek, 'y', { duration: 0.6, ease: 'power3' })
-      const lean = gsap.quickTo(peek, 'rotation', { duration: 0.5, ease: 'power3' })
-      const text = list.querySelector<HTMLElement>('[data-text]')!
-      const laneX = (cursor: number) => {
-        const centre = text.getBoundingClientRect().left - innerWidth * 0.105
-        return centre + (cursor - centre) * 0.06
-      }
-      let lastX = 0
-      let shown = -1
-      const show = (i: number) => {
-        if (i === shown) return
-        shown = i
-        objects.forEach((el, j) => {
-          const canvas = el.querySelector('canvas')!
-          if (j === i) canvas.dataset.on = 'true'
-          else delete canvas.dataset.on
-          gsap.to(el, { scale: j === i ? 1 : 0, rotation: j === i ? 0 : 25, duration: j === i ? 0.6 : 0.25, ease: j === i ? 'back.out(1.6)' : 'power2.in', overwrite: true })
-        })
-      }
-      const move = (e: PointerEvent) => {
-        x(laneX(e.clientX)); y(e.clientY)
-        lean(gsap.utils.clamp(-16, 16, (e.clientX - lastX) * 0.9))
-        lastX = e.clientX
-      }
-      const enter = (e: PointerEvent) => {
-        lastX = e.clientX
-        gsap.set(peek, { x: laneX(e.clientX), y: e.clientY })
-        gsap.to(peek, { scale: 1, autoAlpha: 1, duration: 0.45, ease: 'power3.out' })
-      }
-      const leave = () => {
-        show(-1)
-        gsap.to(peek, { scale: 0.3, autoAlpha: 0, duration: 0.3, ease: 'power2.in' })
-      }
-      const over = (e: PointerEvent) => {
-        const row = (e.target as Element).closest<HTMLElement>('[data-row]')
-        if (row) show(Number(row.dataset.row))
-      }
-      list.addEventListener('pointermove', move)
-      list.addEventListener('pointerenter', enter)
-      list.addEventListener('pointerleave', leave)
-      list.addEventListener('pointerover', over)
-      return () => {
-        list.removeEventListener('pointermove', move)
-        list.removeEventListener('pointerenter', enter)
-        list.removeEventListener('pointerleave', leave)
-        list.removeEventListener('pointerover', over)
-      }
-    })
     return () => mm.revert()
   }, { scope: root })
 
@@ -103,7 +46,7 @@ export default function HomeServices({ prices }: { prices: Record<ServiceKey, st
           <p className="max-w-[36ch] text-lg text-fg-muted">{t('intro')}</p>
         </div>
       </div>
-      <ObjectStage>
+      <PeekList objects={services.map((s) => s.key)}>
         <ul data-list className="border-t border-ink/15">
           {services.map(({ key, href }, i) => (
             <li key={key} data-row={i} className="border-b border-ink/15 [perspective:900px]">
@@ -121,14 +64,7 @@ export default function HomeServices({ prices }: { prices: Record<ServiceKey, st
             </li>
           ))}
         </ul>
-        <div data-peek aria-hidden="true" className="invisible fixed left-0 top-0 z-30 hidden aspect-square w-[21vw] max-w-[21rem] pointer-events-none lg:block motion-reduce:!hidden">
-          {services.map(({ key }) => (
-            <div key={key} data-peek-object className="absolute inset-0">
-              <canvas data-object={key} data-solo="" className="h-full w-full" />
-            </div>
-          ))}
-        </div>
-      </ObjectStage>
+      </PeekList>
       <div className="mx-auto mt-8 flex max-w-[100rem] flex-wrap gap-x-8 px-6 md:px-10">
         <Link href="/tjenester" className="link-flow">{t('all')}</Link>
         <Link href="/bransjer" className="link-flow">{t('industries')}</Link>

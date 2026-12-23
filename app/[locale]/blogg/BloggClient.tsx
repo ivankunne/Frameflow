@@ -20,7 +20,7 @@ export default function BloggClient() {
         <div className="mx-auto max-w-[100rem] px-6 md:px-10">
           <Link href={`/blogg/${featured.slug}` as any} className="group grid items-center gap-x-14 gap-y-7 lg:grid-cols-[1.4fr_1fr]">
             {featured.image && (
-              <span className="relative block aspect-video overflow-hidden rounded-[2rem]">
+              <span data-morph="" className="relative block aspect-video overflow-hidden rounded-[2rem]">
                 <Image src={featured.image.src} alt={featured.image.alt} fill sizes="(min-width: 1024px) 56vw, 92vw" className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]" priority />
               </span>
             )}
@@ -35,7 +35,7 @@ export default function BloggClient() {
           <div className="mt-24 grid gap-x-6 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
             {rest.map((post) => (
               <Link key={post.slug} href={`/blogg/${post.slug}` as any} className="rise group block">
-                <span className="relative block aspect-video overflow-hidden rounded-3xl bg-sky">
+                <span data-morph="" className="relative block aspect-video overflow-hidden rounded-3xl bg-sky">
                   {post.image
                     ? <Image src={post.image.src} alt={post.image.alt} fill sizes="(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 92vw" className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.05]" />
                     : <Image src={`/objects/${/foto/i.test(post.category) ? 'foto' : 'bok'}.webp`} alt="" fill sizes="(min-width: 1024px) 31vw, 92vw" className="object-contain p-4" />}

@@ -3,6 +3,7 @@ import { seo } from '@/lib/serviceContent'
 import { seoGuide } from '@/lib/seoGuideContent'
 import ServicePageTemplate from '@/components/ServicePageTemplate'
 import SeoGuideSections from '@/components/SeoGuideSections'
+import RankClimb from '@/components/play/RankClimb'
 import { JsonLd } from '@/components/JsonLd'
 import { buildAlternates, buildBreadcrumbSchema, HOME_CRUMB, SERVICES_CRUMB, ogLocale, schemaLanguage } from '@/lib/seo'
 import { setRequestLocale } from 'next-intl/server'
@@ -91,6 +92,7 @@ export default async function SEOPage({ params }: Props) {
         pricingFactors={c.pricingFactors}
         faqs={c.faqs}
       >
+        <RankClimb lang={lang} />
         <SeoGuideSections content={seoGuide[lang]} />
       </ServicePageTemplate>
     </>

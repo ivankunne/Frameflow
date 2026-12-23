@@ -1,15 +1,12 @@
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
-import { Crumbs, CtaPanel, Faq, h2Class, isDark, primaryButton, Section, shell, Ticks, tones, type Tone } from '@/components/ui/kit'
+import { clientTone, Crumbs, CtaPanel, Faq, h2Class, isDark, primaryButton, Section, shell, Ticks, tones } from '@/components/ui/kit'
 import type { Project } from '@/lib/data'
-
-// The cover images are shot on these same colours, so the image melts into the page
-const clientTone: Record<string, Tone> = { 'bara-eiendom': 'sage', betlehem: 'wine', 'h-orbit': 'lavender', sportsbytte: 'pine' }
 
 export default function ProjectPageTemplate({ project }: { project: Project }) {
   const t = useTranslations('projectTemplate')
-  const tone = clientTone[project.slug] ?? 'sky'
+  const tone = clientTone(project.slug)
   const facts = [
     { label: t('labelClient'), value: project.client },
     { label: t('labelLocation'), value: project.location },
@@ -47,7 +44,7 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
           </div>
         </div>
         {project.image && (
-          <Image src={project.image.src} alt={project.image.alt} width={2720} height={1616} sizes="100vw" priority className="mx-auto mt-6 h-auto w-full max-w-[120rem] md:mt-10" />
+          <Image data-morph-to="" src={project.image.src} alt={project.image.alt} width={2720} height={1616} sizes="100vw" priority className="mx-auto mt-6 h-auto w-full max-w-[120rem] md:mt-10" />
         )}
       </section>
 

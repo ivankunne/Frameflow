@@ -2,8 +2,9 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
-import { Accordion, chipClass, Crumbs, Faq, h2Class, objectTone, PageHero, primaryButton, Section, Ticks, type Tone } from '@/components/ui/kit'
+import { Accordion, chipClass, Crumbs, Faq, h2Class, industryTone, objectTone, PageHero, primaryButton, Section, Ticks, type Tone } from '@/components/ui/kit'
 import type { ObjectKey } from '@/components/home/serviceObjects'
+import type { IndustrySlug } from '@/lib/industryContent'
 import { getProject, getBlogPost } from '@/lib/data'
 
 interface ServicePageProps {
@@ -25,6 +26,8 @@ interface ServicePageProps {
   /** Overrides the generic price-factor accordion items with service-specific ones. */
   pricingFactors?: { title: string; body: string }[]
   faqs?: { q: string; a: string }[]
+  /** Industry pages: picks the shop with that sign, and its colour */
+  industry?: IndustrySlug
   /** Colour of the page's opening field; defaults to the object's own */
   tone?: Tone
   children?: React.ReactNode
@@ -33,9 +36,9 @@ interface ServicePageProps {
   breadcrumbHref?: string
 }
 
-const objects: Record<ServicePageProps['mockupType'], ObjectKey> = {
+const objects = {
   web: 'webdesign', photo: 'foto', social: 'sosiale', brand: 'branding', app: 'app', seo: 'seo', marketing: 'markedsforing', ai: 'ai', aiseo: 'aiseo', industry: 'butikk',
-}
+} as const satisfies Record<ServicePageProps['mockupType'], ObjectKey>
 
 export default function ServicePageTemplate({
   label,
@@ -53,6 +56,7 @@ export default function ServicePageTemplate({
   pricingFactors,
   faqs,
   tone,
+  industry,
   children,
   breadcrumbLabel,
   breadcrumbHref,
@@ -60,8 +64,8 @@ export default function ServicePageTemplate({
   const relatedProject = relatedProjectSlug ? getProject(relatedProjectSlug) : undefined
   const relatedBlog = relatedBlogSlug ? getBlogPost(relatedBlogSlug) : undefined
   const t = useTranslations('serviceTemplate')
-  const object = objects[mockupType]
-  const field = tone ?? objectTone[object]
+  const object: ObjectKey = industry ? `butikk-${industry}` : objects[mockupType]
+  const field = tone ?? (industry ? industryTone[industry] : objectTone[objects[mockupType]])
 
   const related = [
     relatedProject && { label: t('caseStudy'), title: relatedProject.title, text: relatedProject.description, image: relatedProject.image, href: { pathname: '/prosjekter/[slug]' as const, params: { slug: relatedProject.slug } } },

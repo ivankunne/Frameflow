@@ -84,7 +84,7 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost;
           <div className="relative">
             <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1/2 ${tones[tone].field}`} />
             <div className={`${shell} relative`}>
-              <div className="relative aspect-video overflow-hidden rounded-[2rem]">
+              <div data-morph-to="" className="relative aspect-video overflow-hidden rounded-[2rem]">
                 <Image src={post.image.src} alt={post.image.alt} fill sizes="(min-width: 1600px) 95rem, 95vw" className="object-cover" priority />
               </div>
             </div>
@@ -211,7 +211,7 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost;
               {relatedPosts.map((p) => (
                 <Link key={p.slug} href={`/blogg/${p.slug}` as any} className="rise group block">
                   {p.image && (
-                    <span className="relative block aspect-video overflow-hidden rounded-3xl">
+                    <span data-morph="" className="relative block aspect-video overflow-hidden rounded-3xl">
                       <Image src={p.image.src} alt={p.image.alt} fill sizes="(min-width: 768px) 31vw, 92vw" className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.05]" />
                     </span>
                   )}

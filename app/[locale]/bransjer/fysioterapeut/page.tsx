@@ -85,7 +85,7 @@ export default async function FysioterapeutPage({ params }: Props) {
         process={c.process}
         relatedServices={c.relatedServices}
         mockupType="industry"
-        tone="mint"
+        industry="fysioterapeut"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
         breadcrumbLabel={lang === 'en' ? 'Industries' : 'Bransjer'}

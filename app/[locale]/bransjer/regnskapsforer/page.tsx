@@ -85,7 +85,7 @@ export default async function RegnskapsforerPage({ params }: Props) {
         process={c.process}
         relatedServices={c.relatedServices}
         mockupType="industry"
-        tone="butter"
+        industry="regnskapsforer"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
         breadcrumbLabel={lang === 'en' ? 'Industries' : 'Bransjer'}

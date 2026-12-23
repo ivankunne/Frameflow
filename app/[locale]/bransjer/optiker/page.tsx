@@ -85,7 +85,7 @@ export default async function OptikerPage({ params }: Props) {
         process={c.process}
         relatedServices={c.relatedServices}
         mockupType="industry"
-        tone="sky"
+        industry="optiker"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
         breadcrumbLabel={lang === 'en' ? 'Industries' : 'Bransjer'}

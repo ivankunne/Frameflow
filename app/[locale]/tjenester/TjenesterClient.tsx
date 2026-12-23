@@ -1,8 +1,8 @@
 import { useTranslations, useLocale } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import Deck from '@/components/ui/Deck'
 import ObjectStage from '@/components/ui/ObjectStage'
 import { CtaPanel, h2Class, ObjectFigure, objectTone, PageHero, primaryButton, Ticks, tones } from '@/components/ui/kit'
-import type { ObjectKey } from '@/components/home/serviceObjects'
 
 type ServiceEntry = {
   number: string
@@ -12,7 +12,7 @@ type ServiceEntry = {
   href: string
   description: string
   includes: readonly string[]
-  visual: ObjectKey
+  visual: keyof typeof objectTone
 }
 
 const servicesData: Record<'no' | 'en', ServiceEntry[]> = {
@@ -179,7 +179,8 @@ export default function TjenesterClient() {
         </ul>
       </PageHero>
 
-      <ObjectStage className="overflow-clip bg-bg px-3 py-section md:px-10">
+      <ObjectStage className="bg-bg px-3 py-section md:px-10">
+        <Deck>
         {services.map((service, i) => {
           const tone = objectTone[service.visual]
           return (
@@ -187,25 +188,26 @@ export default function TjenesterClient() {
               key={service.number}
               data-tile
               data-nav={tones[tone].nav}
-              style={{ '--tilt': i % 2 ? '2deg' : '-2deg' } as React.CSSProperties}
-              className={`${tones[tone].field} rise mx-auto mb-4 grid max-w-[95rem] items-center gap-x-16 gap-y-6 rounded-[2rem] p-7 last:mb-0 md:mb-6 md:p-14 lg:grid-cols-[1.35fr_1fr]`}
+              style={{ '--i': i } as React.CSSProperties}
+              className={`${tones[tone].field} deck-card mx-auto mb-4 grid max-w-[95rem] items-center gap-x-16 gap-y-6 rounded-[2rem] p-7 last:mb-0 md:mb-6 md:p-14 lg:py-9 lg:grid-cols-[1.35fr_1fr]`}
             >
               <div className={i % 2 ? 'lg:order-2' : ''}>
                 <p className="flex flex-wrap justify-between gap-x-8 text-lg font-semibold md:text-xl">
                   <span>{service.shortTitle}</span>
                   <span className="tabular-nums">{service.pricingFrom}</span>
                 </p>
-                <h2 className={`${h2Class} mt-5 !text-[clamp(2rem,4vw,4rem)] hyphens-auto`}>{service.title}</h2>
+                <h2 className={`${h2Class} mt-5 !text-[clamp(2rem,4vw,4rem)] lg:!text-[clamp(2.25rem,min(4vw,6vh),4rem)] hyphens-auto`}>{service.title}</h2>
                 <p className="mt-5 max-w-[56ch] text-lg leading-relaxed md:text-xl md:leading-relaxed">{service.description}</p>
-                <Ticks items={service.includes} className="mt-7 sm:grid-cols-2" />
-                <Link href={service.href as any} className={`${primaryButton(tone)} mt-9`}>
+                <Ticks items={service.includes} className="mt-7 lg:mt-5 sm:grid-cols-2" />
+                <Link href={service.href as any} className={`${primaryButton(tone)} mt-9 lg:mt-6`}>
                   {t('readMore')} {service.shortTitle.toLowerCase()}
                 </Link>
               </div>
-              <ObjectFigure name={service.visual} className="mx-auto w-[80%] max-w-[34rem] lg:w-full max-lg:row-start-1" />
+              <ObjectFigure name={service.visual} className="mx-auto w-[80%] max-w-[34rem] lg:w-full lg:max-w-[min(34rem,62vh)] max-lg:row-start-1" />
             </section>
           )
         })}
+        </Deck>
       </ObjectStage>
 
       <CtaPanel tone="flow" title={t('ctaH2')} text={t('ctaDesc')}>

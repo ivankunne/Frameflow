@@ -1,10 +1,9 @@
 import { useTranslations, useLocale } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
-import { CtaPanel, PageHero, primaryButton, rowStyle, type Tone } from '@/components/ui/kit'
+import PeekList from '@/components/ui/PeekList'
+import { CtaPanel, industryTone, ObjectFigure, PageHero, primaryButton, rowStyle } from '@/components/ui/kit'
 import { industryList, industries } from '@/lib/industryContent'
-
-const rowTones: Tone[] = ['flow', 'butter', 'coral', 'mint', 'lavender', 'sky']
 
 export default function BransjerClient() {
   const t = useTranslations('industries.index')
@@ -21,19 +20,21 @@ export default function BransjerClient() {
       </ObjectStage>
 
       <section data-nav="light" className="overflow-clip bg-bg py-section text-ink">
-        <ul className="border-t border-ink/15">
+        <PeekList objects={industryList.map((i) => `butikk-${i.slug}` as const)}>
+        <ul data-list className="border-t border-ink/15">
           {industryList.map((item, i) => {
             const content = industries[item.slug][lang]
             const label = lang === 'en' ? item.labelEn : item.labelNo
             return (
-              <li key={item.slug} className="border-b border-ink/15">
-                <Link href={item.href as any} style={rowStyle(rowTones[i % rowTones.length])} className="row-flow group relative block overflow-hidden focus-visible:outline-offset-[-4px]">
-                  <span className="rise relative mx-auto grid max-w-[100rem] gap-x-12 gap-y-3 px-6 py-7 md:px-10 lg:grid-cols-[1fr_1fr] lg:py-10">
+              <li key={item.slug} data-row={i} className="border-b border-ink/15">
+                <Link href={item.href as any} data-tile style={rowStyle(industryTone[item.slug])} className="row-flow group relative block overflow-hidden focus-visible:outline-offset-[-4px]">
+                  <span className="relative mx-auto grid max-w-[100rem] grid-cols-[1fr_7rem] items-center gap-x-5 gap-y-3 px-6 py-7 md:grid-cols-[1fr_11rem] md:px-10 lg:grid-cols-[1.15fr_14vw_1fr] lg:gap-x-8 lg:py-9 min-[1600px]:grid-cols-[1.15fr_15rem_1fr]">
                     <span className="block">
                       <span className="flex gap-x-6 text-lg font-semibold"><span>{label}</span><span className="tabular-nums">{content.pricingFrom}</span></span>
                       <h2 className="display-text mt-2 text-fluid-row !font-semibold hyphens-auto transition-transform duration-500 ease-out motion-safe:lg:group-hover:translate-x-5">{content.title}</h2>
                     </span>
-                    <span className="block">
+                    <ObjectFigure name={`butikk-${item.slug}`} className="w-full lg:hidden" />
+                    <span data-text className="block max-lg:col-span-2 lg:col-start-3">
                       <span className="block max-w-[58ch] text-lg leading-relaxed">{content.description}</span>
                       <span className="mt-3 block font-semibold underline underline-offset-4">{t('ctaLabel')} {label.toLowerCase()}</span>
                     </span>
@@ -43,6 +44,7 @@ export default function BransjerClient() {
             )
           })}
         </ul>
+        </PeekList>
       </section>
 
       <CtaPanel tone="ink" title={t('ctaH2')} text={t('ctaDesc')}>

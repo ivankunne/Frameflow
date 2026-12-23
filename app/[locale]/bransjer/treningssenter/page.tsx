@@ -85,7 +85,7 @@ export default async function TreningssenterPage({ params }: Props) {
         process={c.process}
         relatedServices={c.relatedServices}
         mockupType="industry"
-        tone="mint"
+        industry="treningssenter"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
         breadcrumbLabel={lang === 'en' ? 'Industries' : 'Bransjer'}

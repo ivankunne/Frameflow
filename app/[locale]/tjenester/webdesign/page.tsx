@@ -3,6 +3,7 @@ import { webdesign } from '@/lib/serviceContent'
 import ServicePageTemplate from '@/components/ServicePageTemplate'
 import WebdesignSections from '@/components/WebdesignSections'
 import { webdesignGuide } from '@/lib/webdesignGuideContent'
+import ResizeSite from '@/components/play/ResizeSite'
 import { JsonLd } from '@/components/JsonLd'
 import { buildAlternates, buildBreadcrumbSchema, HOME_CRUMB, SERVICES_CRUMB, ogLocale, schemaLanguage } from '@/lib/seo'
 import IndustriesShowcase from '@/components/IndustriesShowcase'
@@ -93,6 +94,7 @@ export default async function WebdesignPage({ params }: Props) {
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
       >
+        <ResizeSite lang={lang} />
         <WebdesignSections content={webdesignGuide[lang]} />
         <IndustriesShowcase locale={locale} />
       </ServicePageTemplate>

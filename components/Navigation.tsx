@@ -128,7 +128,7 @@ export default function Navigation() {
   return (
     <>
       {/* Always on screen: solid, so it reads the same over every section */}
-      <header className="fixed inset-x-3 top-3 z-50 mx-auto max-w-[95rem] rounded-2xl bg-bg text-ink shadow-[0_0_0_1px_rgb(var(--color-ink)/0.08),0_0.75rem_2rem_-0.75rem_rgb(var(--color-ink)/0.35)] md:inset-x-10">
+      <header className="site-nav fixed inset-x-3 top-3 z-50 mx-auto max-w-[95rem] rounded-2xl bg-bg text-ink shadow-[0_0_0_1px_rgb(var(--color-ink)/0.08),0_0.75rem_2rem_-0.75rem_rgb(var(--color-ink)/0.35)] md:inset-x-10">
         <nav className="flex h-14 items-center justify-between gap-4 pl-5 pr-1.5">
           <Link href="/" className="flex min-h-[44px] shrink-0 items-center" aria-label={t('backToHome')}>
             <Wordmark />

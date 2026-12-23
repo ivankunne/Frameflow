@@ -340,32 +340,171 @@ function aiseo(): ServiceObject {
   }
 }
 
-/** A shop with a striped awning, for the industry pages */
-function butikk(): ServiceObject {
+/** A shop front. Each industry hangs its own sign above the awning. */
+const shop = (awningTone: Tone, plate: Tone, symbol: (sign: Group) => void) => (): ServiceObject => {
   const group = new Group()
   add(group, box(3, 2, 1.3, 0.1), paint('white'), 0, -0.35)
   add(group, box(3.4, 0.2, 1.7, 0.08), paint('ink'), 0, -1.42)
   add(group, box(1.35, 1.0, 0.12, 0.05), paint('blue', 0.12), 0.62, -0.42, 0.65)
   add(group, box(1.5, 0.14, 0.3, 0.05), paint('butter'), 0.62, -0.99, 0.7)
   const door = new Group()
-  add(door, box(0.8, 1.35, 0.1, 0.05), paint('coral'), 0.4, 0)
+  add(door, box(0.8, 1.35, 0.1, 0.05), paint(awningTone), 0.4, 0)
   add(door, new SphereGeometry(0.06, 20, 14), paint('butter'), 0.66, 0, 0.09)
   door.position.set(-1.22, -0.65, 0.68)
   group.add(door)
   const awning = new Group()
-  for (let i = 0; i < 7; i++) add(awning, box(0.47, 0.14, 1.0, 0.06), paint(i % 2 ? 'white' : 'coral'), -1.41 + i * 0.47, 0, 0.45)
+  for (let i = 0; i < 7; i++) add(awning, box(0.47, 0.14, 1.0, 0.06), paint(i % 2 ? 'white' : awningTone), -1.41 + i * 0.47, 0, 0.45)
   awning.position.set(0, 0.68, 0.5)
   group.add(awning)
-  const sign = add(group, box(1.9, 0.56, 0.2, 0.09), paint('butter'), 0, 1.1, 0.45)
-  add(group, box(1.2, 0.12, 0.1, 0.05), paint('ink'), 0, 1.1, 0.58)
+  const sign = new Group()
+  add(sign, disc(0.82, 0.2), paint(plate))
+  const icon = new Group()
+  symbol(icon)
+  icon.position.z = 0.16
+  sign.add(icon)
+  sign.position.set(0, 1.42, 0.5)
+  group.add(sign)
   return {
     group,
     update: (t, h) => {
       door.rotation.y = -h * 1.15
       awning.rotation.x = 0.5 + 0.04 * Math.sin(t * 1.5) - h * 0.22
-      sign.rotation.z = 0.02 * Math.sin(t * 1.7) * (1 + h * 2)
-      group.rotation.set(0.24, -0.5 + 0.08 * Math.sin(t * 0.6), 0)
-      group.scale.setScalar(0.9)
+      sign.rotation.set(0, 0.35 + 0.1 * Math.sin(t * 1.1) + h * 0.15 * Math.sin(t * 5), 0.03 * Math.sin(t * 1.7))
+      sign.scale.setScalar(1 + h * 0.14)
+      group.rotation.set(0.2, -0.5 + 0.08 * Math.sin(t * 0.6), 0)
+      group.position.y = -0.18
+      group.scale.setScalar(0.81)
+    },
+  }
+}
+
+const poly = (points: [number, number][]) => {
+  const s = new Shape()
+  points.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)))
+  return s
+}
+const ring = (r: number, tube: number) => new TorusGeometry(r, tube, 18, 48)
+
+const shops = {
+  butikk: shop('coral', 'white', (g) => {
+    add(g, extrude(heartShape(0.42), 0.1, 0.03), paint('coral'))
+  }),
+  'butikk-tannlege': shop('blue', 'blue', (g) => {
+    const s = new Shape()
+    s.moveTo(0, 0.34).bezierCurveTo(0.2, 0.52, 0.52, 0.44, 0.46, 0.08).bezierCurveTo(0.42, -0.14, 0.36, -0.5, 0.22, -0.5)
+      .bezierCurveTo(0.1, -0.5, 0.14, -0.14, 0, -0.14).bezierCurveTo(-0.14, -0.14, -0.1, -0.5, -0.22, -0.5)
+      .bezierCurveTo(-0.36, -0.5, -0.42, -0.14, -0.46, 0.08).bezierCurveTo(-0.52, 0.44, -0.2, 0.52, 0, 0.34)
+    add(g, extrude(s, 0.14, 0.05), paint('white', 0.2))
+  }),
+  'butikk-eiendomsmegler': shop('blue', 'butter', (g) => {
+    add(g, box(0.66, 0.5, 0.18, 0.04), paint('white'), 0, -0.16)
+    add(g, extrude(poly([[-0.52, 0], [0.52, 0], [0, 0.44]]), 0.2, 0.03), paint('coral'), 0, 0.28, 0.02)
+    add(g, box(0.18, 0.3, 0.08, 0.03), paint('ink'), 0, -0.26, 0.09)
+  }),
+  'butikk-advokat': shop('ink', 'butter', (g) => {
+    add(g, box(0.09, 0.9, 0.09, 0.04), paint('ink'), 0, 0)
+    add(g, box(0.5, 0.1, 0.14, 0.04), paint('ink'), 0, -0.46)
+    add(g, box(1.02, 0.09, 0.09, 0.04), paint('ink'), 0, 0.32).rotation.z = 0.12
+    ;[[-0.46, 0], [0.46, 0.11]].forEach(([x, y]) => {
+      add(g, box(0.03, 0.3, 0.03, 0.01), paint('ink'), x, y + 0.12)
+      add(g, disc(0.2, 0.1), paint('coral'), x, y - 0.1).scale.y = 0.55
+    })
+  }),
+  'butikk-restaurant': shop('mint', 'white', (g) => {
+    add(g, box(0.1, 0.92, 0.08, 0.04), paint('ink'), -0.26, -0.02)
+    add(g, box(0.36, 0.1, 0.08, 0.04), paint('ink'), -0.26, 0.12)
+    ;[-0.13, 0, 0.13].forEach((x) => add(g, box(0.07, 0.36, 0.08, 0.03), paint('ink'), -0.26 + x, 0.3))
+    add(g, box(0.1, 0.46, 0.08, 0.04), paint('coral'), 0.26, -0.26)
+    add(g, box(0.17, 0.56, 0.06, 0.03), paint('ink'), 0.29, 0.22)
+  }),
+  'butikk-frisor': shop('coral', 'butter', (g) => {
+    ;[1, -1].forEach((side) => {
+      const half = new Group()
+      add(half, box(0.1, 0.72, 0.07, 0.03), paint('ink'), 0, 0.24)
+      add(half, ring(0.17, 0.055), paint('coral'), side * 0.08, -0.34)
+      half.rotation.z = side * 0.38
+      half.position.z = side * 0.04
+      g.add(half)
+    })
+    add(g, disc(0.06, 0.2), paint('white'))
+  }),
+  'butikk-fysioterapeut': shop('blue', 'white', (g) => {
+    // Someone stretching (a red cross would be a protected emblem)
+    const limb = (x: number, y: number, length: number, angle: number, tone: Tone = 'coral') => { add(g, box(0.15, length, 0.15, 0.07), paint(tone), x, y).rotation.z = angle }
+    add(g, new SphereGeometry(0.15, 28, 20), paint('coral'), 0.12, 0.42)
+    limb(-0.02, 0.06, 0.52, -0.2)
+    limb(0.3, 0.2, 0.5, -1.15)
+    limb(-0.26, 0.3, 0.46, 1.1)
+    limb(-0.26, -0.32, 0.52, -0.75, 'ink')
+    limb(0.14, -0.34, 0.5, 0.75, 'ink')
+  }),
+  'butikk-handverker': shop('blue', 'butter', (g) => {
+    const hammer = new Group()
+    add(hammer, box(0.13, 0.95, 0.12, 0.05), paint('coral'), 0, -0.1)
+    add(hammer, box(0.62, 0.24, 0.22, 0.05), paint('ink'), 0.02, 0.36)
+    hammer.rotation.z = -0.6
+    g.add(hammer)
+  }),
+  'butikk-regnskapsforer': shop('blue', 'white', (g) => {
+    ;([['coral', 0.3], ['lavender', 0.52], ['blue', 0.8]] as [Tone, number][]).forEach(([tone, h], i) =>
+      add(g, box(0.22, h, 0.18, 0.05), paint(tone), -0.32 + i * 0.32, -0.4 + h / 2))
+  }),
+  'butikk-treningssenter': shop('coral', 'ink', (g) => {
+    const bar = new Group()
+    add(bar, box(1.1, 0.1, 0.1, 0.04), paint('white'))
+    ;[[0.3, 0.56], [0.46, 0.38]].forEach(([x, h]) => [1, -1].forEach((s) => add(bar, box(0.13, h, 0.3, 0.05), paint('coral'), s * x)))
+    bar.rotation.z = 0.35
+    g.add(bar)
+  }),
+  'butikk-bilverksted': shop('coral', 'white', (g) => {
+    add(g, box(1.06, 0.26, 0.22, 0.09), paint('blue'), 0, -0.06)
+    add(g, box(0.6, 0.28, 0.2, 0.09), paint('blue'), -0.04, 0.16)
+    add(g, box(0.46, 0.15, 0.1, 0.03), paint('white'), -0.04, 0.17, 0.08)
+    ;[-0.3, 0.3].forEach((x) => { add(g, disc(0.15, 0.14), paint('ink'), x, -0.2, 0.1); add(g, disc(0.06, 0.18), paint('white'), x, -0.2, 0.1) })
+  }),
+  'butikk-veterinaer': shop('blue', 'butter', (g) => {
+    add(g, new SphereGeometry(0.28, 32, 24), paint('ink'), 0, -0.17).scale.set(1.15, 0.9, 0.5)
+    ;[[-0.4, 0.08], [-0.15, 0.32], [0.15, 0.32], [0.4, 0.08]].forEach(([x, y]) => { add(g, new SphereGeometry(0.13, 24, 18), paint('ink'), x, y).scale.set(0.9, 1.2, 0.7) })
+  }),
+  'butikk-optiker': shop('coral', 'butter', (g) => {
+    ;[-0.3, 0.3].forEach((x) => { add(g, ring(0.23, 0.055), paint('ink'), x, 0); add(g, disc(0.2, 0.04), paint('white', 0.08), x, 0) })
+    add(g, box(0.18, 0.08, 0.08, 0.03), paint('ink'), 0, 0.05)
+  }),
+}
+
+/** Bryggen: the wharf in Bergen, its gables hopping along the quay */
+function bryggen(): ServiceObject {
+  const group = new Group()
+  add(group, box(4, 0.3, 1.9, 0.1), paint('blue', 0.15), 0, -1.35, 0.35)
+  add(group, box(3.7, 0.16, 1.1, 0.05), paint('butter'), 0, -1.12, -0.05)
+  const houses = ([['coral', 1.75], ['white', 1.45], ['butter', 1.9], ['lavender', 1.55]] as [Tone, number][]).map(([tone, h], i) => {
+    const w = 0.84
+    const house = new Group()
+    add(house, extrude(poly([[-w / 2, 0], [w / 2, 0], [w / 2, h - 0.45], [0, h], [-w / 2, h - 0.45]]), 0.8, 0.02), paint(tone), 0, h / 2)
+    ;[1, -1].forEach((s) => { add(house, box(0.68, 0.08, 1.02, 0.03), paint('ink'), s * 0.22, h - 0.2, 0).rotation.z = s * -0.82 })
+    for (let row = 0; row < 2; row++) [-0.2, 0.2].forEach((x) => add(house, box(0.2, 0.26, 0.06, 0.02), paint(tone === 'white' ? 'blue' : 'white'), x, h - 0.75 - row * 0.42, 0.43))
+    add(house, box(0.12, 0.12, 0.06, 0.02), paint('ink'), 0, h - 0.35, 0.43)
+    house.position.set(-1.34 + i * 0.9, -1.04, -0.05)
+    group.add(house)
+    return house
+  })
+  const boat = new Group()
+  add(boat, extrude(poly([[-0.42, 0.12], [0.42, 0.12], [0.28, -0.12], [-0.28, -0.12]]), 0.22, 0.04), paint('white'))
+  add(boat, box(0.05, 0.62, 0.05, 0.02), paint('ink'), 0, 0.4)
+  add(boat, extrude(poly([[0, 0], [0.36, 0], [0, 0.46]]), 0.02, 0.015), paint('coral'), 0.22, 0.42)
+  group.add(boat)
+  return {
+    group,
+    update: (t, h) => {
+      houses.forEach((house, i) => {
+        house.position.y = -1.04 + h * 0.32 * Math.max(0, Math.sin(t * 5 - i * 0.9))
+        house.rotation.z = 0.012 * Math.sin(t * 1.3 + i)
+      })
+      boat.position.set(1.15 * Math.sin(t * 0.35), -1.0 + 0.03 * Math.sin(t * 2.2), 1.0)
+      boat.rotation.z = 0.06 * Math.sin(t * 1.8)
+      group.rotation.set(0.22, -0.38 + 0.08 * Math.sin(t * 0.5), 0)
+      group.position.y = 0.2
+      group.scale.setScalar(0.82)
     },
   }
 }
@@ -508,7 +647,7 @@ function tilbud(): ServiceObject {
   }
 }
 
-export const serviceObjects = { webdesign, seo, branding, foto, sosiale, markedsforing, app, ai, aiseo, butikk, brev, fjell, bok, prosjekter, tilbud }
+export const serviceObjects = { webdesign, seo, branding, foto, sosiale, markedsforing, app, ai, aiseo, ...shops, bryggen, brev, fjell, bok, prosjekter, tilbud }
 export type ObjectKey = keyof typeof serviceObjects
 
 export function disposeObjects(objects: ServiceObject[]) {

@@ -5,7 +5,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
-import { CtaPanel, PageHero, primaryButton } from '@/components/ui/kit'
+import { clientTone, CtaPanel, PageHero, primaryButton, tones } from '@/components/ui/kit'
 import type { Project } from '@/lib/data'
 
 /** What a card needs; the page passes only this, so the full articles stay on the server */
@@ -43,8 +43,8 @@ export default function ProsjekterClient({ projects }: { projects: ProjectCardDa
       </ObjectStage>
 
       <section data-nav="light" className="overflow-clip bg-bg py-section text-ink">
-        <div className="mx-auto max-w-[100rem] px-6 md:px-10">
-          <div className="mb-12 flex flex-wrap gap-2">
+        <div className="mx-auto max-w-[120rem] px-3 md:px-6">
+          <div className="mb-8 px-3 md:px-4 flex flex-wrap gap-2">
             {[null, ...tags].map((tag) => (
               <button
                 key={tag ?? 'all'}
@@ -58,25 +58,35 @@ export default function ProsjekterClient({ projects }: { projects: ProjectCardDa
             ))}
           </div>
 
-          <div className="grid gap-x-6 gap-y-16 md:grid-cols-2">
-            {shown.map((project, i) => (
-              <Link
-                key={project.slug}
-                href={{ pathname: '/prosjekter/[slug]', params: { slug: project.slug } }}
-                style={{ '--tilt': i % 2 ? '2deg' : '-2deg' } as React.CSSProperties}
-                className={`rise group block ${i % 2 ? 'md:mt-24' : ''}`}
-              >
-                {project.image && (
-                  <span className="relative block aspect-[2720/1616] overflow-hidden rounded-[1.75rem]">
-                    <Image src={project.image.src} alt={project.image.alt} fill priority={i === 0} sizes="(min-width: 768px) 47vw, 92vw" className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]" />
+          <div className="grid gap-4 md:gap-6">
+            {shown.map((project, i) => {
+              const tone = clientTone(project.slug)
+              return (
+                <Link
+                  key={project.slug}
+                  href={{ pathname: '/prosjekter/[slug]', params: { slug: project.slug } }}
+                  data-nav={tones[tone].nav}
+                  className={`${tones[tone].field} group relative grid overflow-hidden rounded-[2rem] lg:min-h-[min(44rem,82vh)] ${i % 2 ? 'lg:grid-cols-[1.75fr_1fr]' : 'lg:grid-cols-[1fr_1.75fr]'}`}
+                >
+                  <span className={`relative z-10 flex flex-col gap-4 p-7 md:p-12 lg:justify-between lg:pr-0 ${i % 2 ? 'lg:order-2 lg:pl-4 lg:pr-12' : ''}`}>
+                    <span className="text-lg font-semibold">{project.tags.join(', ')}</span>
+                    <span className="block">
+                      <h2 className="display-text text-[clamp(2.25rem,4.4vw,4.75rem)] !font-semibold !leading-[1]">{project.title}</h2>
+                      <span className="mt-4 block max-w-[40ch] text-lg leading-relaxed md:text-xl md:leading-relaxed">{project.description}</span>
+                      {project.result && <span className="mt-4 block text-lg font-semibold">{project.result}</span>}
+                      <span aria-hidden="true" className="mt-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-ink transition-[width] duration-500 ease-out motion-safe:group-hover:w-28">
+                        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
+                      </span>
+                    </span>
                   </span>
-                )}
-                <span className="mt-6 block text-lg font-semibold">{project.tags.join(', ')}</span>
-                <h2 className="display-text mt-1 text-fluid-row !font-semibold underline-offset-[0.15em] group-hover:underline">{project.title}</h2>
-                <span className="mt-3 block max-w-[52ch] text-lg leading-relaxed">{project.description}</span>
-                {project.result && <span className="mt-3 block text-lg font-semibold text-flow">{project.result}</span>}
-              </Link>
-            ))}
+                  {project.image && (
+                    <span className="flex items-end overflow-clip">
+                      <Image data-morph="" src={project.image.src} alt={project.image.alt} width={2720} height={1616} priority={i === 0} sizes="(min-width: 1024px) 62vw, 95vw" className="h-auto w-full transition-transform duration-1000 ease-out motion-safe:group-hover:scale-[1.05]" />
+                    </span>
+                  )}
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import type { ObjectKey } from '@/components/home/serviceObjects'
+import type { IndustrySlug } from '@/lib/industryContent'
 
 /** The parts every page is built from. No hooks, so they render on the server. */
 
@@ -26,19 +27,29 @@ export const primaryButton = (tone?: Tone) => `btn-flow ${tone && isDark(tone) ?
 export const rowStyle = (tone: Tone) =>
   ({ '--row': `var(${tones[tone].row})`, '--row-ink': isDark(tone) ? '255 255 255' : 'var(--color-ink)' }) as React.CSSProperties
 
-export const objectTone: Record<ObjectKey, Tone> = {
+export const objectTone = {
   webdesign: 'flow', seo: 'butter', branding: 'lavender', foto: 'sky', sosiale: 'coral', markedsforing: 'ink', app: 'mint', ai: 'blush',
   aiseo: 'lavender', butikk: 'sky', brev: 'coral', fjell: 'mint', bok: 'butter', prosjekter: 'blush', tilbud: 'sky',
-}
+} as const satisfies Partial<Record<ObjectKey, Tone>>
+
+/** One colour per industry, shared by the list and the page */
+export const industryTone = {
+  tannlege: 'lavender', eiendomsmegler: 'coral', advokat: 'sky', restaurant: 'butter', frisor: 'mint', fysioterapeut: 'blush',
+  handverker: 'sky', regnskapsforer: 'lavender', treningssenter: 'coral', bilverksted: 'butter', veterinaer: 'mint', optiker: 'blush',
+} as const satisfies Record<IndustrySlug, Tone>
+
+/** The colour each client's cover image is shot on, so the image melts into the field */
+export const clientTone = (slug: string): Tone =>
+  ({ 'bara-eiendom': 'sage', betlehem: 'wine', 'h-orbit': 'lavender', sportsbytte: 'pine' } as Record<string, Tone>)[slug] ?? 'sky'
 
 export const shell = 'mx-auto max-w-[100rem] px-6 md:px-10'
 export const h2Class = 'display-text text-fluid-title !font-semibold [overflow-wrap:anywhere]'
 export const bodyClass = 'text-lg leading-relaxed'
 
 /** A 3D object: a still from the server, a live canvas when an ObjectStage surrounds it */
-export function ObjectFigure({ name, className = '', priority = false }: { name: ObjectKey; className?: string; priority?: boolean }) {
+export function ObjectFigure({ name, className = '', priority = false, hero = false }: { name: ObjectKey; className?: string; priority?: boolean; hero?: boolean }) {
   return (
-    <div aria-hidden="true" className={`relative aspect-square ${className}`}>
+    <div aria-hidden="true" {...(hero ? { 'data-morph-to': '' } : { 'data-morph': '' })} className={`relative aspect-square ${className}`}>
       <canvas data-object={name} className="peer absolute inset-0 h-full w-full opacity-0 data-[ready]:opacity-100" />
       <Image src={`/objects/${name}.webp`} alt="" fill priority={priority} sizes="(min-width: 1024px) 36vw, 70vw" className="object-contain peer-data-[ready]:opacity-0" />
     </div>
@@ -85,7 +96,7 @@ export function PageHero({ tone, label, title, lead, object, crumbs, children }:
           {lead && <p className="mt-6 max-w-[44ch] text-xl leading-snug md:text-2xl md:leading-snug">{lead}</p>}
           {children}
         </div>
-        {object && <ObjectFigure name={object} priority className="mx-auto w-[70%] max-w-[34rem] lg:w-full" />}
+        {object && <ObjectFigure name={object} priority hero className="mx-auto w-[70%] max-w-[34rem] lg:w-full" />}
       </div>
     </section>
   )

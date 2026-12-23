@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import ObjectStage from '@/components/ui/ObjectStage'
 import { CtaPanel, h2Class, PageHero, primaryButton, Section, tones, type Tone } from '@/components/ui/kit'
 import { PHONE, PHONE_HREF, EMAIL, EMAIL_HREF } from '@/lib/constants'
 
@@ -14,12 +15,14 @@ export default function OmOssClient() {
 
   return (
     <>
-      <PageHero tone="mint" label={t('label')} title={t('subtitle')} lead={t('description')}>
+      <ObjectStage>
+      <PageHero tone="mint" label={t('label')} title={t('subtitle')} lead={t('description')} object="bryggen">
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
           <Link href="/kontakt" className={primaryButton('mint')}>{t('contact')}</Link>
           <Link href="/vestland" className="link-flow">{t('vestlandLink').replace(' →', '')}</Link>
         </div>
       </PageHero>
+      </ObjectStage>
 
       <Section>
         <div className="grid items-center gap-x-20 gap-y-10 lg:grid-cols-[1fr_1.6fr]">
