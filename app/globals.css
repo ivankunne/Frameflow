@@ -163,6 +163,20 @@ body {
   --o: 0;
   clip-path: inset(calc(var(--iy, 36%) * var(--o)) calc(var(--ix, 38%) * var(--o)) round calc(var(--ir, 1.75rem) * var(--o)));
 }
+/* The next project follows the last one past: its colour enters behind a leaning edge
+   while --o runs 1 to 0, and its pictures travel with --x (1 = right of the screen, -1 = left). */
+.frame-follow {
+  --o: 0;
+  --edge: calc(var(--o) * 108%);
+  clip-path: polygon(var(--edge) 0, 100% 0, 100% 100%, calc(var(--edge) - 8%) 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame-pass {
+    transform: translate3d(calc(var(--x, 0) * var(--pace, 1) * 100vw), 0, 0) rotateY(calc(var(--x, 0) * -24deg));
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+}
 /* A phone held sideways: little height, so everything sits tighter and side by side */
 @media (max-height: 30rem) and (orientation: landscape) {
   .hero-copy.hero-copy { justify-content: flex-end; padding-bottom: 1.25rem; }

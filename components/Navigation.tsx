@@ -142,7 +142,7 @@ export default function Navigation() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex min-h-[44px] items-center rounded-xl px-3 text-[0.95rem] font-semibold transition-colors lg:px-4 ${isActive ? 'bg-flow/10 text-flow' : 'hover:bg-ink/5'}`}
+                  className={`flex min-h-[44px] items-center whitespace-nowrap rounded-xl px-2 text-[0.95rem] font-semibold transition-colors lg:px-4 ${isActive ? 'bg-flow/10 text-flow' : 'hover:bg-ink/5'}`}
                 >
                   {link.label}
                 </Link>
