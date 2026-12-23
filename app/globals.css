@@ -174,6 +174,8 @@ body {
     will-change: transform;
   }
 }
+/* Never dim a section that someone is using with the keyboard */
+.home-flow [data-mood]:has(:focus-visible) { opacity: 1 !important; translate: none !important; }
 /* A phone held sideways: little height, so everything sits tighter and side by side */
 @media (max-height: 30rem) and (orientation: landscape) {
   .hero-copy.hero-copy { justify-content: flex-end; padding-bottom: 1.25rem; }
@@ -212,7 +214,10 @@ body {
   60%  { clip-path: inset(0 round 3rem); }
   to   { transform: none; clip-path: inset(0 round 0rem); }
 }
-.ribbon-draw { clip-path: inset(0 -20% var(--b, -40%) -20%); }
+.ribbon-draw {
+  --edge: calc(100% - var(--b, -40%));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--edge) - 14%), transparent var(--edge));
+}
 
 .btn-flow {
   display: inline-flex;

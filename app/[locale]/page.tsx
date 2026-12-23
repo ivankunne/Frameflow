@@ -7,6 +7,7 @@ import {
   webdesign, seo, branding, fotoOgVideografi, sosialeMedier, appUtvikling, markedsforing, aiAutomasjon,
 } from '@/lib/serviceContent'
 import SmoothScroll from '@/components/home/SmoothScroll'
+import HomeFlow from '@/components/home/HomeFlow'
 import HomeStage from '@/components/home/HomeStage'
 import HomeServices from '@/components/home/HomeServices'
 import HomeCheck from '@/components/home/HomeCheck'
@@ -93,13 +94,15 @@ export default async function HomePage({ params }: Props) {
       <JsonLd data={personSchema} />
       <JsonLd data={faqSchema} />
       <SmoothScroll />
-      <HomeStage />
-      <HomeServices prices={prices} />
-      <HomeCheck />
-      <HomeAgency />
-      <HomeProcess />
-      <HomeClients />
-      <HomeFAQ />
+      <HomeFlow>
+        <HomeStage />
+        <HomeServices prices={prices} />
+        <HomeCheck />
+        <HomeAgency />
+        <HomeProcess />
+        <HomeClients />
+        <HomeFAQ />
+      </HomeFlow>
     </>
   )
 }

@@ -9,7 +9,7 @@ export default function HomeFAQ() {
   const v2 = useTranslations('homeV2.faq')
 
   return (
-    <section data-nav="light" className="bg-bg text-ink pb-section">
+    <section data-mood data-nav="light" className="bg-bg text-ink pb-section">
       <div className="mx-auto grid max-w-[100rem] gap-x-8 gap-y-10 px-6 md:px-10 lg:grid-cols-[1fr_1.6fr]">
         <div className="self-start lg:sticky lg:top-28">
           <h2 className="display-text text-fluid-title !font-semibold">{v2('title')}</h2>
