@@ -21,6 +21,7 @@
     "available": "Available for new projects",
     "cta": "Let's create\nsomething great.",
     "bookCall": "Book a free call →",
+    "getQuote": "Get a quote",
     "orgNote": "Org.nr: 936 600 018 · Registered in Norway",
     "description": "Marketing agency in Bergen. We help businesses grow with web design, content and branding that converts.",
     "followInstagram": "Follow Frameflow on Instagram",
@@ -526,7 +527,7 @@
     "title": "Terms of Sale"
   },
   "sticky": {
-    "cta": "Ready to get started?",
+    "quote": "Get a quote",
     "btn": "Book a free call →"
   },
   "availability": {
@@ -567,6 +568,7 @@
       "from": "from",
       "all": "See all services",
       "industries": "Browse by industry",
+      "quote": "Get a quote",
       "webdesign": "Web design in Bergen",
       "webdesignDesc": "Fast, conversion-focused websites for Bergen businesses with SEO built in from day one",
       "seo": "SEO",

@@ -113,9 +113,9 @@ export default function HomeStage() {
         tl.fromTo(panel, { opacity: 0 }, { opacity: 1, duration: 0.1 }, at)
           .fromTo(panel, { '--o': 1 }, { '--o': 0, duration: 0.75, ease: 'power2.inOut' }, at)
           .set(panel, { pointerEvents: 'auto' }, at + 0.4)
-          .fromTo(panel.querySelector('[data-late]'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, at + 0.68)
+          .fromTo(panel.querySelector('[data-late]'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, at + 0.5)
           .fromTo(panel.querySelector('[data-inner]'), { scale: 1.35 }, { scale: 1, duration: 0.9, ease: 'power2.out' }, at)
-          .fromTo(panel.querySelectorAll('[data-rise]'), { yPercent: 110 }, { yPercent: 0, duration: 0.4, stagger: 0.07, ease: 'power3.out' }, at + 0.45)
+          .fromTo(panel.querySelectorAll('[data-rise]'), { yPercent: 110 }, { yPercent: 0, duration: 0.4, stagger: 0.07, ease: 'power3.out' }, at + 0.35)
         shots.forEach((shot) => {
           const depth = Number(shot.dataset.depth)
           tl.fromTo(shot,
@@ -139,11 +139,12 @@ export default function HomeStage() {
   }
 
   return (
-    <div ref={root} className="relative bg-ink motion-safe:h-[670svh]" data-nav="dark">
+    <div ref={root} className="relative bg-ink motion-safe:h-[470svh]" data-nav="dark">
       <div className="motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-hidden">
         <section className="relative h-svh min-h-[34rem] overflow-hidden text-white">
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 motion-reduce:hidden" />
-          <div className="relative mx-auto flex h-full max-w-[100rem] flex-col justify-end px-6 pb-28 md:justify-center md:px-10 md:pb-0 pointer-events-none">
+          <div aria-hidden="true" data-hero-text className="absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-ink from-35% via-ink/75 via-70% to-transparent md:hidden" />
+          <div className="relative mx-auto flex h-full max-w-[100rem] flex-col justify-end px-6 pb-28 max-md:[@media(max-height:42rem)]:pb-7 md:justify-center md:px-10 md:pb-0 pointer-events-none">
             <h1 className="display-text text-fluid-hero !font-semibold !leading-[0.95] !tracking-[-0.045em]">
               {[t('h1Line1'), t('h1Line2'), t('h1Line3')].map((line, i) => (
                 <span key={line} data-line className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
@@ -151,12 +152,20 @@ export default function HomeStage() {
                 </span>
               ))}
             </h1>
-            <div data-hero-text className="mt-7 md:mt-10 max-w-[27rem] pointer-events-auto">
-              <p className="text-lg md:text-xl leading-snug text-white/85">{t('description')}</p>
-              <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <div data-hero-text className="mt-7 max-md:[@media(max-height:42rem)]:mt-4 md:mt-10 max-w-[27rem] pointer-events-auto">
+              <p className="text-xl max-md:[@media(max-height:42rem)]:text-lg leading-snug text-white/85">{t('description')}</p>
+              <div className="mt-7 max-md:[@media(max-height:42rem)]:mt-4 flex flex-wrap items-center gap-x-7 gap-y-3">
                 <Link href="/tilbud" className="btn-flow bg-white text-ink">{v2('hero.quote')}</Link>
                 <Link href="/kontakt" className="link-flow">{v2('hero.call')}</Link>
               </div>
+              <ul className="mt-6 max-md:[@media(max-height:42rem)]:mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.95rem] text-white/85">
+                {[t('trust1'), t('trust2'), t('trust3')].map((promise) => (
+                  <li key={promise} className="flex items-center gap-2">
+                    <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 shrink-0 fill-none stroke-current stroke-2"><path d="M1.5 6.5 4.5 9.5 10.5 2.5" /></svg>
+                    {promise}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>

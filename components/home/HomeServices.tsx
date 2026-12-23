@@ -65,7 +65,8 @@ export default function HomeServices({ prices }: { prices: Record<ServiceKey, st
           ))}
         </ul>
       </PeekList>
-      <div className="mx-auto mt-8 flex max-w-[100rem] flex-wrap gap-x-8 px-6 md:px-10">
+      <div className="mx-auto mt-10 flex max-w-[100rem] flex-wrap items-center gap-x-8 gap-y-3 px-6 md:px-10">
+        <Link href="/tilbud" className="btn-flow bg-flow text-white">{t('quote')}</Link>
         <Link href="/tjenester" className="link-flow">{t('all')}</Link>
         <Link href="/bransjer" className="link-flow">{t('industries')}</Link>
       </div>

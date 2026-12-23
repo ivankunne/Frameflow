@@ -62,19 +62,17 @@ export default function Footer() {
               className="flex flex-col gap-4 shrink-0"
             >
               <div className="flex flex-col sm:flex-row gap-3">
+                <Link href="/tilbud" className="btn-flow justify-center bg-flow text-white">
+                  {t('getQuote')}
+                </Link>
                 <Link
                   href="/kontakt"
                   className="btn-flow justify-center bg-white text-ink"
                 >
                   {t('bookCall')}
                 </Link>
-                <a
-                  href={EMAIL_HREF}
-                  className="btn-flow justify-center bg-flow text-white"
-                >
-                  {EMAIL}
-                </a>
               </div>
+              <a href={EMAIL_HREF} className="link-flow self-center text-white lg:self-end">{EMAIL}</a>
               <p className="text-xs text-white/70 text-center sm:text-right">{t('orgNote')}</p>
             </motion.div>
           </div>

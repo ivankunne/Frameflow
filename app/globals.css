@@ -37,7 +37,7 @@
 
   /* Fluid type and rhythm (homepage) */
   --text-hero:     clamp(2.3rem, max(8.6vw, min(11.8vw, 2.9rem)), 9rem);
-  --text-world:    clamp(2.8rem, 6.8vw, 7.25rem);
+  --text-world:    clamp(2.8rem, 5.8vw, 6.25rem);
   --text-title:    clamp(2.5rem, 5.6vw, 5.5rem);
   --text-page:     clamp(2.5rem, 5vw, 5.25rem);
   --text-lead:     clamp(1.6rem, 3.3vw, 3.25rem);

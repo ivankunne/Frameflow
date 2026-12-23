@@ -21,6 +21,7 @@
     "available": "Tilgjengelig for nye prosjekter",
     "cta": "La oss skape\nnoe bra.",
     "bookCall": "Book gratis samtale →",
+    "getQuote": "Be om tilbud",
     "orgNote": "Org.nr: 936 600 018 · Registrert i Brønnøysundregistrene",
     "description": "Markedsføringsbyrå i Bergen. Vi hjelper bedrifter å vokse med webdesign, innhold og branding som konverterer.",
     "followInstagram": "Følg Frameflow på Instagram",
@@ -49,7 +50,7 @@
       "contact": "Ta kontakt",
       "getQuote": "Be om tilbud →",
       "trust1": "Fast pris – ingen overraskelser",
-      "trust2": "Fornøyd garanti",
+      "trust2": "Fornøydgaranti",
       "trust3": "Oppstart innen 48 timer",
       "speedBadge": "Lastet på 0.8s",
       "lastProjects": "Siste prosjekter · Bergen, Norge"
@@ -401,7 +402,7 @@
     "contactPrompt": "Vil du bare ta en prat først?",
     "contactCta": "Book en gratis samtale →",
     "guarantee1": "Fast pris – ingen overraskelser",
-    "guarantee2": "Fornøyd garanti",
+    "guarantee2": "Fornøydgaranti",
     "guarantee3": "Oppstart innen 48 timer",
     "nextTitle": "Hva skjer videre?",
     "next1Label": "Vi gjennomgår",
@@ -526,7 +527,7 @@
     "title": "Salgsvilkår"
   },
   "sticky": {
-    "cta": "Klar for å starte?",
+    "quote": "Få tilbud",
     "btn": "Book gratis samtale →"
   },
   "availability": {
@@ -567,6 +568,7 @@
       "from": "fra",
       "all": "Se alle tjenester",
       "industries": "Se etter bransje",
+      "quote": "Be om tilbud",
       "webdesign": "Webdesign i Bergen",
       "webdesignDesc": "Raske, konverteringsfokuserte nettsider for Bergen-bedrifter med SEO innebygd fra dag én",
       "seo": "SEO",
