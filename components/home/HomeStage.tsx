@@ -52,7 +52,7 @@ const worlds: World[] = [
     shots: [
       { src: 'ho-artister', w: 1800, h: 963, className: SCREEN, depth: 0.6 },
       { src: 'ho-radio', w: 848, h: 534, className: DETAIL, depth: 1.1 },
-      { src: 'ho-musikk-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
+      { src: 'ho-musikk-d', w: 614, h: 1329, className: PHONE, depth: 1.6, phone: true },
     ],
   },
 ]
