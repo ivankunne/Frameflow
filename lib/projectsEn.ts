@@ -58,11 +58,11 @@ const projectsEn: Record<string, EnglishProject> = {
     fullDescription: 'h-orbit is a music platform for emerging artists. I built an intuitive app where musicians can share their music, find other artists to work with, and discover events and opportunities in music, all in one place.',
     challenge: 'Young musicians had no single place to share their music, find collaborators and discover relevant events. They had to use several platforms (SoundCloud, Instagram, email) and often missed opportunities.',
     location: 'Amsterdam, the Netherlands',
-    results: ['2000+ artists on the platform', '500+ collaborations started', '98% app uptime and stability', '1000+ events discovered per month'],
+    results: ['Artist profiles with their own music', 'Search for artists by place and genre', 'Events, radio and podcasts in one place', 'A visual identity of its own, on phone and computer'],
     faqs: [
       { q: 'What is h-orbit?', a: 'h-orbit is a music platform for artists, built by Frameflow. Musicians can share their music, find people to work with and discover events, all in one place.' },
       { q: 'Which services did Frameflow deliver to h-orbit?', a: 'Frameflow took care of app development and branding for h-orbit, from idea to launched platform.' },
-      { q: 'What results has h-orbit achieved?', a: 'h-orbit has over 2000 artists on the platform, 500+ collaborations started, 98% app uptime and over 1000 events discovered per month.' },
+      { q: 'What can you do on h-orbit?', a: 'Artists can create a profile and share their music. Listeners can find artists by place and genre, listen to radio and podcasts and see upcoming events.' },
       { q: 'Where is h-orbit based?', a: 'h-orbit is based in Amsterdam, the Netherlands. Frameflow is based in Bergen, and is just as happy to work with clients elsewhere in Norway and abroad.' },
     ],
     imageAlt: 'h-orbit on a computer and a phone, showing the front page and the login',

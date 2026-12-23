@@ -559,11 +559,11 @@ export function AppMockup({ visible }: { visible: boolean }) {
         transition={{ duration: 0.3, delay: 0.82 }}
         className="bg-white border-t border-border px-3 py-1.5 flex justify-around text-[8px] text-fg-muted"
       >
-        <span>2.4k artists</span>
+        <span>Artists</span>
         <span>•</span>
-        <span>500+ collabs</span>
+        <span>Radio</span>
         <span>•</span>
-        <span>1k+ events</span>
+        <span>Events</span>
       </motion.div>
     </div>
   )

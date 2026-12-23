@@ -1957,10 +1957,10 @@ export const projects: Project[] = [
     location: 'Amsterdam, Nederland',
     year: '2026',
     results: [
-      '2000+ artister på plattformen',
-      '500+ samarbeidsprosjekter startet',
-      '98% app uptime og stabilitet',
-      '1000+ arrangementer oppdaget per måned',
+      'Artistprofiler med egen musikk',
+      'Søk etter artister på sted og sjanger',
+      'Arrangementer, radio og podkaster på samme sted',
+      'Egen visuell identitet, på mobil og skjerm',
     ],
     image: {
       src: '/cover-h-orbit.webp',
@@ -1983,7 +1983,7 @@ export const projects: Project[] = [
     faqs: [
       { q: 'Hva er h-orbit?', a: 'h-orbit er en musikkplattform for artister, bygget av Frameflow. Plattformen lar musikere dele musikken sin, finne samarbeidspartnere og oppdage arrangementer – alt på ett sted.' },
       { q: 'Hvilke tjenester leverte Frameflow til h-orbit?', a: 'Frameflow sto for apputvikling og branding av h-orbit, fra idé til lansert plattform.' },
-      { q: 'Hvilke resultater har h-orbit oppnådd?', a: 'h-orbit har over 2000 artister på plattformen, 500+ samarbeidsprosjekter startet, 98% app-oppetid og over 1000 arrangementer oppdaget per måned.' },
+      { q: 'Hva kan man gjøre på h-orbit?', a: 'Artister kan lage en profil og dele musikken sin. Lytterne kan finne artister etter sted og sjanger, høre radio og podkaster og se kommende arrangementer.' },
       { q: 'Hvor er h-orbit basert?', a: 'h-orbit er basert i Amsterdam, Nederland. Frameflow har base i Bergen, men jobber like gjerne med kunder i resten av Norge og internasjonalt.' },
     ],
   },

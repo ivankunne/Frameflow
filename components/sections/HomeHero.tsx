@@ -118,8 +118,7 @@ export default function HomeHero() {
                   </div>
                 </div>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-sm font-bold text-cyan-700">2 000+</span>
-                  <span className="text-[9px] text-fg-muted">artister</span>
+                  <span className="text-[9px] text-fg-muted">Musikkplattform</span>
                 </div>
               </div>
             </div>
