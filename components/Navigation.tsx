@@ -7,11 +7,11 @@ import { useLocale, useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 
-function Wordmark({ white = false }: { white?: boolean }) {
+function Wordmark() {
   const t = useTranslations('nav')
   return (
     <Image
-      src={white ? '/Wordmark-white.png' : '/Wordmark.png'}
+      src="/Wordmark.png"
       alt={t('wordmarkAlt')}
       width={140}
       height={32}
@@ -26,7 +26,7 @@ const LANGUAGES = [
   { code: 'en', flag: '/united-kingdom.png', label: 'English' },
 ] as const
 
-function LangDropdown({ locale, onSwitch, plain = false }: { locale: string; onSwitch: (code: string) => void; plain?: boolean }) {
+function LangDropdown({ locale, onSwitch, up = false }: { locale: string; onSwitch: (code: string) => void; up?: boolean }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -44,14 +44,12 @@ function LangDropdown({ locale, onSwitch, plain = false }: { locale: string; onS
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(v => !v)}
-        className={`flex items-center gap-1.5 font-semibold transition-all ${
-          plain ? 'min-h-[44px] px-3 text-sm opacity-80 hover:opacity-100' : 'min-h-[36px] text-xs text-fg-muted hover:text-fg border border-fg/15 hover:border-fg/30 bg-bg-2 px-3 py-1.5 rounded-lg'
-        }`}
+        className="flex min-h-[44px] items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink/5"
         aria-haspopup="listbox"
         aria-expanded={open}
       >
         <Image src={current.flag} alt={current.label} width={18} height={18} className="rounded-sm object-cover" />
-        <span>{current.label}</span>
+        <span className={up ? '' : 'sr-only'}>{current.label}</span>
         <svg
           className={`w-3 h-3 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
           fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}
@@ -67,7 +65,7 @@ function LangDropdown({ locale, onSwitch, plain = false }: { locale: string; onS
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.15 }}
             role="listbox"
-            className="absolute right-0 mt-1.5 w-36 bg-bg border border-border rounded-xl shadow-card-hover overflow-hidden z-50"
+            className={`absolute ${up ? 'left-0 bottom-full mb-1.5' : 'right-0 mt-3'} w-36 bg-bg border border-border rounded-xl shadow-card-hover overflow-hidden z-50`}
           >
             {LANGUAGES.map(lang => (
               <li key={lang.code}>
@@ -99,19 +97,12 @@ function LangDropdown({ locale, onSwitch, plain = false }: { locale: string; onS
 }
 
 export default function Navigation() {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
   const params = useParams()
   const router = useRouter()
   const locale = useLocale()
   const t = useTranslations('nav')
-  // On the redesigned homepage the header takes its colours from the section beneath it
-  const isHome = pathname === '/'
-  const [overDark, setOverDark] = useState(true)
-  const [hidden, setHidden] = useState(false)
-  const dark = isHome && overDark && !menuOpen
-
   const links = [
     { href: '/om-oss' as const, label: t('about') },
     { href: '/tjenester' as const, label: t('services') },
@@ -126,23 +117,6 @@ export default function Navigation() {
     router.replace({ pathname, params } as any, { locale: code })
   }
 
-  useEffect(() => {
-    let lastY = window.scrollY
-    const onScroll = () => {
-      const y = window.scrollY
-      setScrolled(y > 40)
-      if (!isHome) return
-      if (Math.abs(y - lastY) > 4) { setHidden(y > lastY && y > 200); lastY = y }
-      const under = document.elementsFromPoint(window.innerWidth / 2, 32)
-        .map((el) => el.closest<HTMLElement>('[data-world-nav], [data-nav], footer'))
-        .find(Boolean)
-      setOverDark(!under || (under.dataset.worldNav ?? under.dataset.nav) !== 'light')
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', onScroll); setHidden(false) }
-  }, [isHome])
-
   useEffect(() => { setMenuOpen(false) }, [pathname])
 
   useEffect(() => {
@@ -153,73 +127,50 @@ export default function Navigation() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 focus-within:translate-y-0 ${hidden && !menuOpen ? '-translate-y-full' : ''} ${
-          isHome && !menuOpen
-            ? `${dark ? 'text-white' : 'text-ink'} ${scrolled ? (dark ? 'bg-ink/60 backdrop-blur-lg' : 'bg-bg/80 backdrop-blur-lg') : 'bg-transparent'}`
-            : scrolled
-            ? 'bg-bg/95 backdrop-blur-md border-b border-border shadow-[0_1px_8px_rgba(0,0,0,0.06)]'
-            : 'bg-transparent'
-        }`}
-      >
-        <nav className={`${isHome ? 'max-w-[100rem] px-6 md:px-10' : 'max-w-7xl px-6 lg:px-8'} mx-auto h-16 flex items-center justify-between`}>
-          {/* Logo */}
-          <Link href="/" className="flex items-center shrink-0" aria-label={t('backToHome')}>
-            <Wordmark white={dark} />
+      {/* Always on screen: solid, so it reads the same over every section */}
+      <header className="fixed inset-x-3 top-3 z-50 mx-auto max-w-[95rem] rounded-2xl bg-bg text-ink shadow-[0_0_0_1px_rgb(var(--color-ink)/0.08),0_0.75rem_2rem_-0.75rem_rgb(var(--color-ink)/0.35)] md:inset-x-10">
+        <nav className="flex h-14 items-center justify-between gap-4 pl-5 pr-1.5">
+          <Link href="/" className="flex min-h-[44px] shrink-0 items-center" aria-label={t('backToHome')}>
+            <Wordmark />
           </Link>
 
-          {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden items-center md:flex">
             {links.map((link) => {
               const isActive = pathname === link.href || pathname.startsWith(link.href + '/')
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative text-sm transition-colors ${
-                    isHome ? 'font-medium opacity-80 hover:opacity-100' : isActive ? 'text-accent font-semibold' : 'text-fg-muted font-medium hover:text-fg'
-                  }`}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex min-h-[44px] items-center rounded-xl px-3 text-[0.95rem] font-semibold transition-colors lg:px-4 ${isActive ? 'bg-flow/10 text-flow' : 'hover:bg-ink/5'}`}
                 >
                   {link.label}
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accent rounded-full" />
-                  )}
                 </Link>
               )
             })}
           </div>
 
-          {/* Desktop CTA + lang switcher */}
-          <div className="hidden lg:flex items-center gap-3">
-            <LangDropdown locale={locale} onSwitch={switchLocale} plain={isHome} />
-            <Link
-              href="/kontakt"
-              className={`text-sm font-semibold transition-all min-h-[44px] flex items-center ${
-                isHome ? 'px-3' : 'text-fg hover:text-accent border border-fg/15 hover:border-accent/50 bg-bg-2 px-5 py-2 rounded-lg shadow-card'
-              }`}
-            >
+          <div className="hidden items-center gap-1 md:flex">
+            <LangDropdown locale={locale} onSwitch={switchLocale} />
+            <Link href="/kontakt" className="hidden min-h-[44px] items-center rounded-xl px-4 text-[0.95rem] font-semibold transition-colors hover:bg-ink/5 lg:flex">
               {t('bookCall')}
             </Link>
-            <Link
-              href="/tilbud"
-              className={`text-sm font-semibold px-5 py-2 transition-colors min-h-[44px] flex items-center ${
-                isHome ? (dark ? 'bg-white text-ink rounded-xl' : 'bg-ink text-white rounded-xl') : 'text-white bg-accent hover:bg-accent-hover rounded-lg shadow-blue-sm'
-              }`}
-            >
+            <Link href="/tilbud" className="flex min-h-[44px] items-center whitespace-nowrap rounded-xl bg-flow px-4 text-[0.95rem] font-semibold text-white transition-colors hover:bg-ink lg:px-5">
               {t('getQuote')}
             </Link>
           </div>
 
-          {/* Burger */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden w-10 h-10 flex flex-col gap-[5px] items-center justify-center rounded-lg border border-border bg-bg-2 hover:bg-white shadow-card hover:shadow-card-hover transition-all duration-200"
+            className="flex min-h-[44px] items-center gap-2.5 rounded-xl bg-ink px-4 text-[0.95rem] font-semibold text-white md:hidden"
             aria-label={menuOpen ? t('closeMenu') : t('openMenu')}
             aria-expanded={menuOpen}
           >
-            <span className={`block w-[18px] h-[1.5px] bg-fg rounded-full transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-[6.5px]' : ''}`} />
-            <span className={`block w-[18px] h-[1.5px] bg-fg rounded-full transition-all duration-300 ${menuOpen ? 'opacity-0 scale-x-0' : ''}`} />
-            <span className={`block w-[18px] h-[1.5px] bg-fg rounded-full transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-[6.5px]' : ''}`} />
+            {t('menu')}
+            <span aria-hidden="true" className="flex flex-col gap-[5px]">
+              <span className={`block h-0.5 w-[18px] rounded-full bg-current transition-transform duration-300 ${menuOpen ? 'translate-y-[3.5px] rotate-45' : ''}`} />
+              <span className={`block h-0.5 w-[18px] rounded-full bg-current transition-transform duration-300 ${menuOpen ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
+            </span>
           </button>
         </nav>
       </header>
@@ -234,14 +185,6 @@ export default function Navigation() {
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-40 bg-bg flex flex-col pt-24 px-8 overflow-y-auto"
           >
-            {/* Mobile menu logo */}
-            <div className="absolute top-0 left-0 right-0 h-16 flex items-center justify-between px-6 border-b border-border">
-              <Link href="/" aria-label={t('backToHome')}>
-                <Wordmark />
-              </Link>
-              <LangDropdown locale={locale} onSwitch={switchLocale} />
-            </div>
-
             <nav className="flex flex-col gap-2">
               {links.map((link, i) => {
                 const isActive = pathname === link.href || pathname.startsWith(link.href + '/')
@@ -282,6 +225,7 @@ export default function Navigation() {
                 >
                   {t('contact')}
                 </Link>
+                <LangDropdown locale={locale} onSwitch={switchLocale} up />
               </motion.div>
             </nav>
 

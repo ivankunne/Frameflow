@@ -25,15 +25,15 @@ const worlds: World[] = [
   {
     slug: 'bara-eiendom', name: 'Bara', key: 'bara', tone: 'bg-client-bara text-ink', nav: 'light', button: 'bg-ink text-white',
     shots: [
-      { src: 'bara-a', w: 1800, h: 1100, className: SCREEN, depth: 0.6 },
-      { src: 'bara-b', w: 1200, h: 547, className: DETAIL, depth: 1.1 },
+      { src: 'bara-hjem', w: 1800, h: 986, className: SCREEN, depth: 0.6 },
+      { src: 'bara-park', w: 1200, h: 546, className: DETAIL, depth: 1.1 },
       { src: 'bara-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
     ],
   },
   {
     slug: 'betlehem', name: 'Betlehem', key: 'betlehem', tone: 'bg-client-betlehem text-white', nav: 'dark', button: 'bg-white text-ink',
     shots: [
-      { src: 'bet-a', w: 1800, h: 1125, className: SCREEN, depth: 0.6 },
+      { src: 'bet-hjem', w: 1800, h: 956, className: SCREEN, depth: 0.6 },
       { src: 'bet-cal', w: 1200, h: 727, className: DETAIL, depth: 1.1 },
       { src: 'bet-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
     ],
@@ -41,9 +41,9 @@ const worlds: World[] = [
   {
     slug: 'h-orbit', name: 'h-orbit', key: 'horbit', tone: 'bg-client-horbit text-ink', nav: 'light', button: 'bg-ink text-white',
     shots: [
-      { src: 'ho-a', w: 1800, h: 1125, className: SCREEN, depth: 0.6 },
-      { src: 'ho-b', w: 1300, h: 614, className: DETAIL, depth: 1.1 },
-      { src: 'ho-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
+      { src: 'ho-hjem', w: 1800, h: 938, className: SCREEN, depth: 0.6 },
+      { src: 'ho-radio', w: 848, h: 534, className: DETAIL, depth: 1.1 },
+      { src: 'ho-login-c', w: 640, h: 1385, className: PHONE, depth: 1.6, phone: true },
     ],
   },
   {
@@ -169,7 +169,7 @@ export default function HomeStage() {
             data-world-nav={world.nav}
             className={`${world.tone} frame-open relative overflow-hidden motion-safe:absolute motion-safe:inset-0 motion-safe:pointer-events-none motion-safe:opacity-0`}
           >
-            <div data-inner className="mx-auto grid h-full max-w-[100rem] gap-8 px-6 pt-20 pb-24 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
+            <div data-inner className="mx-auto grid h-full max-w-[100rem] gap-8 px-6 pt-24 pb-24 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
               <div>
                 <div className="overflow-hidden pb-2"><h3 data-rise className="display-text text-fluid-world !font-semibold !leading-[0.95]">{world.name}</h3></div>
                 <div className="overflow-hidden"><p data-rise className="mt-2 md:mt-4 text-lg md:text-xl font-semibold">{v2(`work.${world.key}Kind`)}</p></div>

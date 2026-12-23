@@ -5,8 +5,8 @@ import {
 
 /** Real project frames, in the order they travel along the stream. */
 const FRAMES = [
-  'stream/bara-a', 'stream/ho-c', 'stream/bet-a', 'stream/sb-c', 'stream/bara-b', 'stream/ho-a',
-  'stream/bara-c', 'stream/bet-cal', 'stream/ho-b', 'stream/bet-c', 'stream/sb-a', 'stream/bara-d',
+  'stream/bara-hjem', 'stream/ho-login-c', 'stream/bet-hjem', 'stream/sb-c', 'stream/bara-park', 'stream/ho-hjem',
+  'stream/bara-c', 'stream/bet-cal', 'stream/ho-radio', 'stream/bet-c', 'stream/sb-a', 'stream/ho-404',
 ]
 
 const HEIGHT = 1.55

@@ -1827,8 +1827,8 @@ export const projects: Project[] = [
       'Egne sider for eiendommer, fasiliteter og beliggenhet',
     ],
     image: {
-      src: '/projects-bara.webp',
-      alt: 'Nettsiden til Bara Eiendom på skjerm og mobil, med Kronstadparken i kveldslys og ledige lokaler',
+      src: '/cover-bara.webp',
+      alt: 'Nettsiden til Bara Eiendom på skjerm og mobil, med et kontorbygg i Bergen og ledige lokaler',
     },
     seo: {
       titleNo: 'Bara Eiendom – webdesign og SEO | Frameflow',
@@ -1872,8 +1872,8 @@ export const projects: Project[] = [
       '1000+ arrangementer oppdaget per måned',
     ],
     image: {
-      src: '/projects-h-orbit.webp',
-      alt: 'h-orbit på skjerm og mobil, med artister og ny musikk',
+      src: '/cover-h-orbit.webp',
+      alt: 'h-orbit på skjerm og mobil, med forsiden og innloggingen',
     },
     seo: {
       titleNo: 'h-orbit – Musikkplattform for artister | Frameflow',
@@ -1959,7 +1959,7 @@ export const projects: Project[] = [
       'Stabil, sikker og oppdatert nettsideplattform',
     ],
     image: {
-      src: '/projects-betlehem.webp',
+      src: '/cover-betlehem.webp',
       alt: 'Nettsiden til Betlehem, Bergens Indremisjon på skjerm og mobil',
     },
     seo: {
