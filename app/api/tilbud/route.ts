@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server'
-import { serviceHrefs, serviceId, serviceName } from '@/lib/serviceNames'
+import { OTHER_SERVICE, quoteServiceHrefs, serviceId, serviceName } from '@/lib/serviceNames'
 
 // ── Input constraints ──────────────────────────────────────────────────────────
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MAX_NAME        = 120
 const MAX_EMAIL       = 254
 const MAX_COMPANY     = 200
+const MAX_PHONE       = 30
 const MAX_DESCRIPTION = 4000
 
 // ── Allowed enum values ───────────────────────────────────────────────────────
@@ -41,7 +42,10 @@ function isRateLimited(ip: string): boolean {
 }
 
 // ── Human-readable labels (safe, hardcoded — never user-controlled) ───────────
-const SERVICE_LABELS: Record<string, string> = Object.fromEntries(serviceHrefs.map((href) => [serviceId(href), serviceName(href, 'no')]))
+const SERVICE_LABELS: Record<string, string> = {
+  ...Object.fromEntries(quoteServiceHrefs.map((href) => [serviceId(href), serviceName(href, 'no')])),
+  [OTHER_SERVICE]: 'Noe annet',
+}
 const BUDGET_LABELS: Record<string, string> = {
   'under-10k': 'Under 10 000 kr',
   '10-25k':    '10 000 – 25 000 kr',
@@ -69,7 +73,7 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json()
-    const { navn, epost, bedrift, beskrivelse, services, budget, timeline } = body
+    const { navn, epost, telefon, bedrift, beskrivelse, services, budget, timeline } = body
 
     // ── Validate types ────────────────────────────────────────────────────────
     if (
@@ -85,6 +89,7 @@ export async function POST(request: Request) {
     // ── Sanitise strings ──────────────────────────────────────────────────────
     const navnClean        = navn.trim()
     const epostClean       = epost.trim()
+    const telefonClean     = typeof telefon === 'string' ? telefon.trim() : ''
     const bedriftClean     = typeof bedrift === 'string' ? bedrift.trim() : ''
     const beskrivelseClean = typeof beskrivelse === 'string' ? beskrivelse.trim() : ''
 
@@ -94,6 +99,9 @@ export async function POST(request: Request) {
     }
     if (!EMAIL_RE.test(epostClean) || epostClean.length > MAX_EMAIL) {
       return NextResponse.json({ error: 'Ugyldig e-postadresse' }, { status: 400 })
+    }
+    if (telefonClean.length > MAX_PHONE) {
+      return NextResponse.json({ error: 'Telefonnummeret er for langt' }, { status: 400 })
     }
     if (bedriftClean.length > MAX_COMPANY) {
       return NextResponse.json({ error: 'Bedriftsnavn er for langt' }, { status: 400 })
@@ -124,6 +132,8 @@ export async function POST(request: Request) {
     // ── Build safe HTML (all user values escaped, enum values from whitelist) ─
     const safeName        = esc(navnClean)
     const safeEmail       = esc(epostClean)
+    const safeTelefon     = esc(telefonClean)
+    const telHref         = telefonClean.replace(/[^+\d]/g, '')
     const safeBedrift     = esc(bedriftClean)
     const safeDescription = beskrivelseClean
       ? esc(beskrivelseClean).replace(/\n/g, '<br>')
@@ -185,6 +195,15 @@ export async function POST(request: Request) {
                   <a href="mailto:${safeEmail}" style="font-size:14px;font-weight:600;color:#2172b5;text-decoration:none;">${safeEmail}</a>
                 </td>
               </tr>
+              ${safeTelefon ? `
+              <tr>
+                <td style="padding:14px 20px;background:#f9fafb;border-bottom:1px solid #e5e7eb;">
+                  <span style="font-size:11px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:0.6px;">Telefon</span>
+                </td>
+                <td style="padding:14px 20px;background:#ffffff;border-bottom:1px solid #e5e7eb;">
+                  <a href="tel:${telHref}" style="font-size:14px;font-weight:600;color:#2172b5;text-decoration:none;">${safeTelefon}</a>
+                </td>
+              </tr>` : ''}
               ${safeBedrift ? `
               <tr>
                 <td style="padding:14px 20px;background:#f9fafb;border-bottom:1px solid #e5e7eb;">

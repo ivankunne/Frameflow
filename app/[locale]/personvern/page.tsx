@@ -60,7 +60,7 @@ export default async function PersonvernPage({ params }: Props) {
 
             <Part title={t('s2Title')}>
               <p className="mb-4">{t('s2Intro')}</p>
-              <Bullets items={[t('s2Item1'), t('s2Item2'), t('s2Item3'), t('s2Item4')]} />
+              <Bullets items={[t('s2Item1'), t('s2Item2'), t('s2Item3'), t('s2Item4'), t('s2Item5')]} />
               <p className="mt-4">{t('s2Check')}</p>
               <p className="mt-4">{t('s2Outro')}</p>
               <p className="mt-4">{t('s2Providers')}</p>

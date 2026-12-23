@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import { serviceHrefs, serviceId, serviceName } from '@/lib/serviceNames'
+import { OTHER_SERVICE, quoteServiceHrefs, serviceId, serviceName } from '@/lib/serviceNames'
 import ObjectStage from '@/components/ui/ObjectStage'
 import { fieldClass, labelClass, ObjectFigure, Ticks } from '@/components/ui/kit'
 
@@ -24,14 +24,17 @@ export default function TilbudClient() {
   const [selectedServices, setSelectedServices] = useState<string[]>([])
   const [selectedBudget, setSelectedBudget] = useState('')
   const [selectedTimeline, setSelectedTimeline] = useState('')
-  const [formData, setFormData] = useState({ navn: '', epost: '', bedrift: '', beskrivelse: '' })
+  const [formData, setFormData] = useState({ navn: '', epost: '', telefon: '', bedrift: '', beskrivelse: '' })
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [serverError, setServerError] = useState('')
   const [epostError, setEpostError] = useState('')
   const [consent, setConsent] = useState(false)
 
-  const services = serviceHrefs.map((href) => ({ id: serviceId(href), label: serviceName(href, locale), description: t(`services.${serviceId(href)}`) }))
+  const services = [
+    ...quoteServiceHrefs.map((href) => ({ id: serviceId(href), label: serviceName(href, locale), description: t(`services.${serviceId(href)}`) })),
+    { id: OTHER_SERVICE, label: t('otherService'), description: t(`services.${OTHER_SERVICE}`) },
+  ]
 
   const budgets = [
     { id: 'under-10k', label: t('budget1') },
@@ -142,7 +145,7 @@ export default function TilbudClient() {
                     {services.map((service) => {
                       const on = selectedServices.includes(service.id)
                       return (
-                        <button key={service.id} type="button" aria-pressed={on} onClick={() => toggleService(service.id)} className={optionClass(on)}>
+                        <button key={service.id} type="button" aria-pressed={on} onClick={() => toggleService(service.id)} className={`${optionClass(on)} flex flex-col`}>
                           <span className="block text-xl font-semibold">{service.label}</span>
                           <span className="mt-1 block leading-relaxed">{service.description}</span>
                         </button>
@@ -199,13 +202,20 @@ export default function TilbudClient() {
                         {epostError && <p id="t-epost-error" role="alert" className="mt-2 font-medium text-red-700">{epostError}</p>}
                       </div>
                     </div>
-                    <div>
-                      <label htmlFor="t-bedrift" className={labelClass}>{t('fieldCompany')}</label>
-                      <input id="t-bedrift" type="text" autoComplete="organization" value={formData.bedrift} onChange={(e) => setFormData({ ...formData, bedrift: e.target.value })} className={fieldClass} placeholder={t('companyPlaceholder')} />
+                    <div className="grid gap-6 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="t-telefon" className={labelClass}>{t('fieldPhone')}</label>
+                        <input id="t-telefon" type="tel" autoComplete="tel" maxLength={30} value={formData.telefon} onChange={(e) => setFormData({ ...formData, telefon: e.target.value })} aria-describedby="t-telefon-hint" className={fieldClass} placeholder={t('phonePlaceholder')} />
+                        <p id="t-telefon-hint" className="mt-2 leading-snug">{t('phoneHint')}</p>
+                      </div>
+                      <div>
+                        <label htmlFor="t-bedrift" className={labelClass}>{t('fieldCompany')}</label>
+                        <input id="t-bedrift" type="text" autoComplete="organization" value={formData.bedrift} onChange={(e) => setFormData({ ...formData, bedrift: e.target.value })} className={fieldClass} placeholder={t('companyPlaceholder')} />
+                      </div>
                     </div>
                     <div>
                       <label htmlFor="t-beskrivelse" className={labelClass}>{t('fieldDesc')}</label>
-                      <textarea id="t-beskrivelse" value={formData.beskrivelse} onChange={(e) => setFormData({ ...formData, beskrivelse: e.target.value })} rows={5} className={`${fieldClass} resize-y`} placeholder={t('descPlaceholder')} />
+                      <textarea id="t-beskrivelse" value={formData.beskrivelse} onChange={(e) => setFormData({ ...formData, beskrivelse: e.target.value })} rows={5} className={`${fieldClass} resize-y`} placeholder={t(selectedServices.includes(OTHER_SERVICE) ? 'descPlaceholderOther' : 'descPlaceholder')} />
                     </div>
                     <div className="flex items-start gap-3">
                       <input type="checkbox" id="t-consent" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-ink" />

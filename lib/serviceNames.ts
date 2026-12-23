@@ -15,6 +15,10 @@ export const serviceNames = {
 export type ServiceHref = keyof typeof serviceNames
 export const serviceHrefs = Object.keys(serviceNames) as ServiceHref[]
 
+/** What the quote form offers. The other services go under "annet", which names them in its description */
+export const quoteServiceHrefs = ['/tjenester/webdesign', '/tjenester/seo', '/tjenester/markedsforing', '/tjenester/foto-og-videografi', '/tjenester/branding'] as const satisfies readonly ServiceHref[]
+export const OTHER_SERVICE = 'annet'
+
 /** The short id the quote form sends: "/tjenester/seo" is "seo" */
 export const serviceId = (href: ServiceHref) => href.slice('/tjenester/'.length)
 
