@@ -183,8 +183,10 @@ body {
     .shot-stage { width: min(100cqw, 125cqh); }
   }
 }
-/* On touch screens a section of the other kind (light or dark) slides up as a sheet */
-.flow-sheet { position: absolute; inset-inline: 0; border-radius: 2rem 2rem 0 0; }
+/* Text that turns with the background between a light and a dark section (Flow) */
+[data-turned] { transition: color 200ms linear !important; }
+[data-turned='white'] { color: #fff !important; }
+[data-turned='ink'] { color: rgb(var(--color-ink)) !important; }
 /* A project cover is cut out, so the page can melt behind it; its lower edge dissolves */
 .melt-edge { mask-image: linear-gradient(to top, transparent, #000 14%); }
 /* Never dim a section that someone is using with the keyboard */
