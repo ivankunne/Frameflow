@@ -13,6 +13,8 @@ const FRAMES = [
 const GAP = 0.16
 const RADIUS = 2.75
 const PITCH = 1.95
+/** Lower edge of the fixed menu in pixels */
+const MENU = 68
 
 const vertexShader = /* glsl */ `
   uniform float uS, uW, uTime, uUnroll, uEnergy, uIntro, uFlat, uSeed;
@@ -101,7 +103,7 @@ export interface FlowScene {
   destroy: () => void
 }
 
-export async function createFlowScene(canvas: HTMLCanvasElement, onReady: () => void): Promise<FlowScene> {
+export async function createFlowScene(canvas: HTMLCanvasElement, headline: HTMLElement | null, onReady: () => void): Promise<FlowScene> {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   const ink = new Color().setRGB(8 / 255, 18 / 255, 40 / 255)
   const scene = new Scene()
@@ -158,6 +160,9 @@ export async function createFlowScene(canvas: HTMLCanvasElement, onReady: () => 
   let target: number | null = null
   let handed = false
   let landed = 4.3
+  // Where the coil hangs in portrait: camera distance and height
+  let far = 10.4
+  let lift = 0
   let raf = 0
   let last = performance.now()
   let started = 0
@@ -174,7 +179,16 @@ export async function createFlowScene(canvas: HTMLCanvasElement, onReady: () => 
     camera.aspect = w / h
     shared.uPortrait.value = w / h < 1 ? 1 : 0
     // Short phones and tablets: the text reaches further up the screen
-    shared.uEdge.value = h < 740 ? 0.7 : w >= 768 ? 0.64 : 0.36
+    shared.uEdge.value = h < 740 ? 0.7 : 0.64
+    far = w < h ? 13.5 : 10.4
+    lift = 1.75
+    if (w < 768 && w < h && headline) {
+      // Phones: the coil gets exactly the space between the menu and the headline
+      const top = headline.offsetTop
+      far = Math.min(18, Math.max(13.5, (13.5 * 360) / (top - MENU)))
+      lift = (0.5 - (MENU + top) / 2 / h) * 2 * far * Math.tan((FOV * Math.PI) / 360)
+      shared.uEdge.value = 1 - top / h - 0.08
+    }
     // A phone held sideways: the text reaches further across
     shared.uSide.value = h < 480 ? 0.52 : 0.34
     landed = landing(w, h).camera
@@ -215,8 +229,7 @@ export async function createFlowScene(canvas: HTMLCanvasElement, onReady: () => 
     const k = 1 - u
     const loose = 1 - flat
     group.rotation.set(0.16 * k - eased.y * 0.14 * loose, eased.x * 0.24 * (k + 0.3) * loose, -0.36 * k)
-    group.position.set(portrait ? 0.2 * k : 2.35 * k, portrait ? 1.75 * k : 0.1 * k, 0)
-    const far = portrait ? 13.5 : 10.4
+    group.position.set(portrait ? 0.2 * k : 2.35 * k, portrait ? lift * k : 0.1 * k, 0)
     const cam = far + (landed - far) * u * u
     camera.position.set(0, 0, cam)
     shared.uCam.value = cam - RADIUS

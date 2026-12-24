@@ -174,6 +174,17 @@ body {
     will-change: transform;
   }
 }
+/* On a phone the pictures of a project share one box that always fits the space that is left */
+@media (max-width: 767px) {
+  .shot-space { display: grid; place-items: center; align-self: stretch; }
+  .shot-stage { width: 100%; aspect-ratio: 5 / 4; }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot-space { container-type: size; }
+    .shot-stage { width: min(100cqw, 125cqh); }
+  }
+}
+/* On touch screens a section of the other kind (light or dark) slides up as a sheet */
+.flow-sheet { position: absolute; inset-inline: 0; border-radius: 2rem 2rem 0 0; }
 /* A project cover is cut out, so the page can melt behind it; its lower edge dissolves */
 .melt-edge { mask-image: linear-gradient(to top, transparent, #000 14%); }
 /* Never dim a section that someone is using with the keyboard */
@@ -186,7 +197,6 @@ body {
   .hero-copy.hero-copy p { font-size: 0.95rem; }
   .hero-copy.hero-copy p + div, .hero-copy.hero-copy ul { margin-top: 0.75rem; }
   .hero-copy.hero-copy ul { font-size: 0.85rem; column-gap: 0.9rem; }
-  .bottom-bar { display: none; }
   .world-grid.world-grid { grid-template: 1fr / 2fr 3fr; align-items: center; gap: 1.5rem; padding-block: 5rem 1rem; }
   .world-grid.world-grid h3 { font-size: 2.25rem; }
   .world-grid.world-grid p { margin-top: 0.375rem; font-size: 0.95rem; }

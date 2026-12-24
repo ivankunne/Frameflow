@@ -9,7 +9,6 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import CookieBanner from '@/components/CookieBanner'
 import GoogleTagManager from '@/components/GoogleTagManager'
-import StickyConsultationBar from '@/components/StickyConsultationBar'
 import Flow from '@/components/Flow'
 import SiteExtras from '@/components/SiteExtras'
 import Providers from '@/components/Providers'
@@ -136,7 +135,6 @@ export default async function LocaleLayout({
             </main>
             <Footer />
             <CookieBanner />
-            <StickyConsultationBar />
             <SiteExtras />
           </Providers>
         </NextIntlClientProvider>

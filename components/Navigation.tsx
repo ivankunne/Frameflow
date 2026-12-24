@@ -16,7 +16,7 @@ function Wordmark() {
       width={140}
       height={32}
       priority
-      className="h-7 w-auto"
+      className="h-7 w-auto max-[359px]:h-[1.4rem]"
     />
   )
 }
@@ -98,6 +98,7 @@ function LangDropdown({ locale, onSwitch, up = false }: { locale: string; onSwit
 
 export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const params = useParams()
   const router = useRouter()
@@ -119,6 +120,15 @@ export default function Navigation() {
 
   useEffect(() => { setMenuOpen(false) }, [pathname])
 
+  // Phones: the quote button joins the menu once the one in the hero is out of sight
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.5)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [pathname])
+  const quote = scrolled && !menuOpen && pathname !== '/tilbud'
+
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
     window.dispatchEvent(new Event(menuOpen ? 'navmenuopen' : 'navmenuclose'))
@@ -129,7 +139,7 @@ export default function Navigation() {
     <>
       {/* Always on screen: solid, so it reads the same over every section */}
       <header className="site-nav fixed inset-x-3 top-3 z-50 mx-auto max-w-[95rem] rounded-2xl bg-bg text-ink shadow-[0_0_0_1px_rgb(var(--color-ink)/0.08),0_0.75rem_2rem_-0.75rem_rgb(var(--color-ink)/0.35)] md:inset-x-10">
-        <nav className="flex h-14 items-center justify-between gap-4 pl-5 pr-1.5">
+        <nav className="flex h-14 items-center justify-between gap-2 pl-5 pr-1.5 max-[359px]:pl-3.5 md:gap-4">
           <Link href="/" className="flex min-h-[44px] shrink-0 items-center" aria-label={t('backToHome')}>
             <Wordmark />
           </Link>
@@ -160,18 +170,29 @@ export default function Navigation() {
             </Link>
           </div>
 
+          <div className="flex items-center md:hidden">
+          <div className={`grid overflow-hidden transition-[grid-template-columns,opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${quote ? 'visible grid-cols-[1fr] opacity-100' : 'invisible grid-cols-[0fr] opacity-0'}`}>
+            <div className="min-w-0 overflow-hidden">
+              <Link href="/tilbud" className="mr-1.5 flex min-h-[44px] items-center whitespace-nowrap rounded-xl bg-flow px-3.5 text-[0.95rem] font-semibold text-white max-[359px]:px-2.5 max-[359px]:text-[0.85rem]">
+                {t('getQuote')}
+              </Link>
+            </div>
+          </div>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="flex min-h-[44px] items-center gap-2.5 rounded-xl bg-ink px-4 text-[0.95rem] font-semibold text-white md:hidden"
+            className="flex min-h-[44px] items-center rounded-xl bg-ink px-[0.8rem] text-[0.95rem] font-semibold text-white"
             aria-label={menuOpen ? t('closeMenu') : t('openMenu')}
             aria-expanded={menuOpen}
           >
-            {t('menu')}
+            <span className={`grid transition-[grid-template-columns] duration-300 ease-out motion-reduce:transition-none ${quote ? 'grid-cols-[0fr]' : 'grid-cols-[1fr]'}`}>
+              <span className="min-w-0 overflow-hidden"><span className="block pl-0.5 pr-2.5">{t('menu')}</span></span>
+            </span>
             <span aria-hidden="true" className="flex flex-col gap-[5px]">
               <span className={`block h-0.5 w-[18px] rounded-full bg-current transition-transform duration-300 ${menuOpen ? 'translate-y-[3.5px] rotate-45' : ''}`} />
               <span className={`block h-0.5 w-[18px] rounded-full bg-current transition-transform duration-300 ${menuOpen ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
             </span>
           </button>
+          </div>
         </nav>
       </header>
 

@@ -2,14 +2,15 @@
 
 import { useRef } from 'react'
 import { usePathname } from 'next/navigation'
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from '@/components/home/motion'
+import { gsap, ScrollTrigger, useGSAP, MOTION_OK, TOUCH } from '@/components/home/motion'
 
 /*
  * One shared background for every page. Where two neighbouring sections have different
  * colours of the same kind (both light or both dark), the whole background melts from one
  * to the other. Between a light and a dark section the text of one cannot be read on the
  * other, so there the colours stay with their sections and blend only in the empty space
- * between them. With reduced motion, or before the script runs, every section simply keeps
+ * between them. On touch screens that blend would trail behind the finger, so there the next
+ * section is a sheet with round corners that scrolls with the page. With reduced motion, or before the script runs, every section simply keeps
  * its own colour.
  *
  * A section takes part by being an outermost [data-nav] element. The first one leads
@@ -28,6 +29,8 @@ const SOLID = 'h1,h2,h3,h4,p,a,li,dt,dd,label,button,input,textarea,summary,img,
 /** Smooth start and end, so the blend has no visible edges */
 const EASE = [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1]
 const DRIFT = 48
+/** Radius of a sheet's corners in pixels (globals.css, .flow-sheet) */
+const CORNER = 32
 /** The layer reaches this part of the screen past the top and bottom (inset-y -12vh) */
 const BLEED = 0.12
 /** Colours closer than this (white and soft grey) melt without anything floating */
@@ -48,11 +51,14 @@ const ramp = ([from, to]: number[], at: number) => {
 export default function Flow({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
   const layer = useRef<HTMLDivElement>(null)
+  const sheets = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
-    mm.add(MOTION_OK, () => {
+    mm.add({ ok: MOTION_OK, touch: TOUCH }, (context) => {
+      const { ok, touch } = context.conditions!
+      if (!ok) return
       const footer = document.querySelector<HTMLElement>('footer')
       const fields = [...root.current!.querySelectorAll<HTMLElement>('[data-nav]')].filter((el) => !el.parentElement!.closest('[data-nav]'))
       const world = root.current!.querySelector<HTMLElement>('[data-world]:last-of-type')
@@ -67,6 +73,13 @@ export default function Flow({ children }: { children: React.ReactNode }) {
         const gap = i ? Math.max(...colours[i].map((c, k) => Math.abs(c - colours[i - 1][k]))) : 0
         return gap ? [{ i, top: 0, above: 0, below: 0, floats: gap > ALIKE, flips: isDark(colours[i]) !== isDark(colours[i - 1]) }] : []
       })
+      const turns = joints.filter((j) => j.flips)
+      const papers = touch ? turns.map(() => {
+        const paper = document.createElement('div')
+        paper.className = 'flow-sheet'
+        sheets.current!.append(paper)
+        return paper
+      }) : []
       parts.slice(1).forEach((el) => { el.style.backgroundColor = 'transparent' })
       content.flat().forEach((el) => { el.dataset.flow = '' })
 
@@ -87,10 +100,24 @@ export default function Flow({ children }: { children: React.ReactNode }) {
             run.colour = mix(run.colour, colours[i], ramp(MELT, at))
             if (floats) seen[i - 1] = Math.min(seen[i - 1], 1 - ramp(LEAVE, at))
           }
-          if (!floats) continue
+          // A sheet brings its text along, ready to read
+          if (!floats || (flips && touch)) continue
           const here = ramp(ARRIVE, at)
           seen[i] = Math.min(seen[i], here)
           drift[i] = 1 - here
+        }
+        lead.style.backgroundColor = world ? css(runs[0].colour) : 'transparent'
+        parts.forEach((_, i) => content[i].forEach((el) => {
+          el.style.opacity = seen[i] === 1 ? '' : String(seen[i])
+          // Individual property: leaves the transforms of the sections' own movements alone
+          el.style.translate = drift[i] === 0 || touch ? '' : `0 ${(drift[i] * DRIFT).toFixed(1)}px`
+        }))
+        if (touch) {
+          papers.forEach((paper, i) => { paper.style.backgroundColor = css(runs[i + 1].colour) })
+          // Behind the sheets, and seen when the page bounces at its ends
+          const under = runs.filter((run) => run.from < -CORNER).pop()!
+          layer.current!.style.backgroundColor = css(under.colour)
+          return
         }
         const near = runs.filter((run, i) => {
           const next = runs[i + 1]
@@ -102,12 +129,6 @@ export default function Flow({ children }: { children: React.ReactNode }) {
         }))
         layer.current!.style.backgroundColor = css(near[0].colour)
         layer.current!.style.backgroundImage = stops.length ? `linear-gradient(${stops.join(',')})` : ''
-        lead.style.backgroundColor = world ? css(runs[0].colour) : 'transparent'
-        parts.forEach((_, i) => content[i].forEach((el) => {
-          el.style.opacity = seen[i] === 1 ? '' : String(seen[i])
-          // Individual property: leaves the transforms of the sections' own movements alone
-          el.style.translate = drift[i] === 0 ? '' : `0 ${(drift[i] * DRIFT).toFixed(1)}px`
-        }))
       }
       const measure = () => {
         // The drift moves an arriving section, so it is taken off the measured place
@@ -115,7 +136,7 @@ export default function Flow({ children }: { children: React.ReactNode }) {
         joints.forEach((j) => {
           const moved = parts[j.i] === footer ? 0 : parseFloat(parts[j.i].style.translate.split(' ')[1]) || 0
           j.top = parts[j.i].getBoundingClientRect().top - moved + window.scrollY
-          if (!j.flips) return
+          if (!j.flips || touch) return
           const boxes = (el: HTMLElement) => [...el.querySelectorAll(SOLID)].map((x) => x.getBoundingClientRect()).filter((x) => x.width && x.height)
           const edge = j.top - window.scrollY
           const last = Math.max(...boxes(parts[j.i - 1]).map((x) => x.bottom))
@@ -125,15 +146,23 @@ export default function Flow({ children }: { children: React.ReactNode }) {
           j.above = parts[j.i - 1] === world ? 0 : room(edge - last)
           j.below = room(first - edge)
         })
+        const from = root.current!.getBoundingClientRect().top + window.scrollY
+        const end = (footer ?? root.current!).getBoundingClientRect().bottom + window.scrollY
+        papers.forEach((paper, i) => {
+          paper.style.top = `${turns[i].top - from}px`
+          paper.style.height = `${end - turns[i].top}px`
+        })
         draw()
       }
 
       ScrollTrigger.create({ trigger: root.current, start: 'top top', end: 'max', onUpdate: draw, onRefresh: measure })
       const watch = new ResizeObserver(measure)
       watch.observe(root.current!)
+      if (footer) watch.observe(footer)
       measure()
       return () => {
         watch.disconnect()
+        papers.forEach((paper) => paper.remove())
         ;[layer.current!, ...parts, ...content.flat()].forEach((el) => {
           el.style.backgroundColor = ''
           el.style.backgroundImage = ''
@@ -149,6 +178,7 @@ export default function Flow({ children }: { children: React.ReactNode }) {
   return (
     <div ref={root} className="relative isolate">
       <div ref={layer} aria-hidden="true" className="pointer-events-none fixed inset-x-0 -inset-y-[12vh] -z-10" />
+      <div ref={sheets} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" />
       {children}
     </div>
   )

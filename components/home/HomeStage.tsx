@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import { gsap, useGSAP, MOTION_OK } from './motion'
+import { gsap, useGSAP, MOTION_OK, TOUCH } from './motion'
 import type { FlowScene } from './flowScene'
 import { landing } from './landing'
 
@@ -18,9 +18,9 @@ type Shot = { src: string; w: number; h: number; className: string; depth: numbe
 type World = { slug: string; name: string; key: 'bara' | 'pawtraits' | 'betlehem' | 'horbit'; tone: string; nav: 'dark' | 'light'; button: string; shots: Shot[] }
 
 // Every world: the site on a large screen, a second view behind it, a phone in front
-const SCREEN = 'left-0 top-[4%] w-[112%] md:left-[2%] md:top-[9%] md:w-[108%]'
-const DETAIL = 'left-0 bottom-[2%] w-[60%] md:left-[-4%] md:bottom-[3%] md:w-[48%]'
-const PHONE = 'right-[2%] bottom-0 w-[27%] md:right-[1%] md:bottom-[-2%] md:w-[25%]'
+const SCREEN = 'left-0 top-[5%] w-full md:left-[2%] md:top-[9%] md:w-[108%]'
+const DETAIL = 'left-0 bottom-0 w-[52%] md:left-[-4%] md:bottom-[3%] md:w-[48%]'
+const PHONE = 'right-[3%] bottom-[-2%] w-[27%] md:right-[1%] md:bottom-[-2%] md:w-[25%]'
 
 const worlds: World[] = [
   {
@@ -84,6 +84,7 @@ function handover(panel: HTMLElement, shot: HTMLElement) {
 export default function HomeStage() {
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
+  const headline = useRef<HTMLHeadingElement>(null)
   const scene = useRef<FlowScene | null>(null)
   const t = useTranslations('home.hero')
   const v2 = useTranslations('homeV2')
@@ -95,7 +96,7 @@ export default function HomeStage() {
     const el = canvas.current
     const onVelocity = (e: Event) => scene.current?.push((e as CustomEvent<number>).detail * 0.0035)
     import('./flowScene')
-      .then(({ createFlowScene }) => (cancelled ? null : createFlowScene(el, () => { el.style.opacity = '1' })))
+      .then(({ createFlowScene }) => (cancelled ? null : createFlowScene(el, headline.current, () => { el.style.opacity = '1' })))
       .then((s) => {
         if (!s) return
         if (cancelled) s.destroy()
@@ -113,7 +114,9 @@ export default function HomeStage() {
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
-    mm.add(MOTION_OK, () => {
+    mm.add({ ok: MOTION_OK, touch: TOUCH }, (context) => {
+      const { ok, touch } = context.conditions!
+      if (!ok) return
       const q = gsap.utils.selector(root)
       const flow = { p: 0 }
       const panels = q('[data-world]')
@@ -124,7 +127,7 @@ export default function HomeStage() {
       const place = () => gsap.set(frame, { x: from.x * grow.v, y: from.y * grow.v, scale: 1 + (from.scale - 1) * grow.v })
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true, onRefresh: () => { from = handover(panels[0], frame); place() } },
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: touch ? 0.35 : true, onRefresh: () => { from = handover(panels[0], frame); place() } },
         onUpdate: () => {
           place()
           scene.current?.setProgress(flow.p)
@@ -134,9 +137,15 @@ export default function HomeStage() {
       })
       const lines = q('[data-line]')
       tl.to(flow, { p: 1, duration: STARTS[0] - 0.03 }, 0)
-        .to([lines[0], lines[2]], { '--x': -100, duration: 0.85, ease: 'power2.in' }, 0)
-        .to(lines[1], { '--x': 100, duration: 0.85, ease: 'power2.in' }, 0)
-        .to(q('[data-hero-text]'), { autoAlpha: 0, duration: 0.45 }, 0.3)
+      if (touch) {
+        // Little room to the sides: the text lifts away in one piece
+        tl.to(q('[data-hero-copy]'), { yPercent: -14, autoAlpha: 0, duration: 0.6, ease: 'sine.in' }, 0)
+          .to(q('[data-scrim]'), { autoAlpha: 0, duration: 0.6 }, 0.1)
+      } else {
+        tl.to([lines[0], lines[2]], { '--x': -100, duration: 0.85, ease: 'power2.in' }, 0)
+          .to(lines[1], { '--x': 100, duration: 0.85, ease: 'power2.in' }, 0)
+          .to(q('[data-hero-text], [data-scrim]'), { autoAlpha: 0, duration: 0.45 }, 0.3)
+      }
 
       panels.forEach((panel, i) => {
         const at = STARTS[i]
@@ -197,13 +206,14 @@ export default function HomeStage() {
   }
 
   return (
-    <div ref={root} className="relative bg-ink motion-safe:h-[466svh]" data-nav="dark">
-      <div className="motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:overflow-hidden">
-        <section className="relative h-svh min-h-[34rem] motion-safe:min-h-0 overflow-hidden text-white">
+    <div ref={root} className="relative bg-ink motion-safe:h-[380svh] motion-safe:md:h-[466svh]" data-nav="dark">
+      {/* lvh: when a phone hides its address bar, the picture still reaches the bottom. The content stays within svh. */}
+      <div className="motion-safe:sticky motion-safe:top-0 motion-safe:h-lvh motion-safe:overflow-hidden">
+        <section className="relative h-svh motion-safe:h-lvh min-h-[34rem] motion-safe:min-h-0 overflow-hidden text-white">
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 motion-reduce:hidden" />
-          <div aria-hidden="true" data-hero-text className="absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-ink from-35% via-ink/75 via-70% to-transparent md:hidden" />
-          <div className="hero-copy relative mx-auto flex h-full max-w-[100rem] flex-col justify-end px-6 pb-28 max-md:[@media(max-height:42rem)]:pb-7 md:justify-center md:px-10 md:pb-0 pointer-events-none">
-            <h1 className="display-text text-fluid-hero !font-semibold !leading-[0.95] !tracking-[-0.045em]">
+          <div aria-hidden="true" data-scrim className="absolute inset-x-0 bottom-0 top-[34svh] bg-gradient-to-t from-ink from-45% via-ink/75 via-80% to-transparent md:hidden" />
+          <div data-hero-copy className="hero-copy relative mx-auto flex h-svh max-w-[100rem] flex-col justify-end px-6 pb-9 max-md:[@media(max-height:42rem)]:pb-7 md:justify-center md:px-10 md:pb-0 pointer-events-none">
+            <h1 ref={headline} className="display-text text-fluid-hero !font-semibold !leading-[0.95] !tracking-[-0.045em]">
               {[t('h1Line1'), t('h1Line2'), t('h1Line3')].map((line, i) => (
                 <span key={line} data-line className="block [transform:translateX(calc(var(--x,0)*1vw))] overflow-hidden pb-[0.14em] -mb-[0.14em]">
                   <span className="line-in block" style={{ animationDelay: `${i * 90}ms` }}>{line}</span>
@@ -236,23 +246,24 @@ export default function HomeStage() {
             data-world-nav={world.nav}
             className={`${world.tone} ${i === 0 ? 'frame-open' : ''} relative overflow-hidden motion-safe:absolute motion-safe:inset-0 motion-safe:pointer-events-none motion-safe:opacity-0`}
           >
-            <div data-inner className="world-grid mx-auto grid h-full max-w-[100rem] gap-8 px-6 pt-24 pb-24 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
+            <div data-inner className="world-grid mx-auto grid motion-safe:h-svh max-w-[100rem] gap-6 px-6 pt-24 pb-10 max-md:[@media(max-height:42rem)]:gap-3 max-md:[@media(max-height:42rem)]:pt-[5.5rem] max-md:[@media(max-height:42rem)]:pb-6 md:gap-8 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
               <div>
                 <div className="pb-2"><h3 data-rise className="display-text text-fluid-world !font-semibold !leading-[0.95]">{world.name}</h3></div>
                 <div><p data-rise className="mt-2 md:mt-4 text-lg md:text-xl font-semibold">{v2(`work.${world.key}Kind`)}</p></div>
-                <div><p data-rise className="mt-3 md:mt-6 text-lg md:text-xl leading-snug max-w-[34ch]">{v2(`work.${world.key}Desc`)}</p></div>
+                <div><p data-rise className="mt-3 max-md:[@media(max-height:42rem)]:mt-2 md:mt-6 text-lg max-md:[@media(max-height:42rem)]:text-[1.05rem] md:text-xl leading-snug max-w-[34ch]">{v2(`work.${world.key}Desc`)}</p></div>
                 <div data-late>
                 <Link
                   href={{ pathname: '/prosjekter/[slug]', params: { slug: world.slug } }}
                   onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) showWorld(i) }}
                   aria-label={`${v2('work.view')}: ${world.name}`}
-                  className={`btn-flow mt-6 md:mt-10 ${world.button}`}
+                  className={`btn-flow mt-6 max-md:[@media(max-height:42rem)]:mt-4 md:mt-10 ${world.button}`}
                 >
                   {v2('work.view')}
                 </Link>
                 </div>
               </div>
-              <div className="relative min-h-[20rem] md:h-[min(80svh,58vw)] [perspective:1200px]" aria-hidden="true">
+              <div className="shot-space min-h-0" aria-hidden="true">
+              <div className="shot-stage relative md:h-[min(80svh,58vw)] [perspective:1200px]">
                 {world.shots.map((shot, n) => (
                   <div key={shot.src} className="frame-float absolute inset-0" style={{ '--pace': PACE[n] } as React.CSSProperties}>
                   <div data-shot data-depth={shot.depth} className={`absolute overflow-hidden ${shot.phone ? 'rounded-[clamp(1rem,2.4vw,2.25rem)] border-[clamp(0.2rem,0.45vw,0.45rem)] border-ink' : 'rounded-[clamp(0.6rem,1.2vw,1.25rem)] ring-1 ring-white/10'} shadow-[0_2rem_5rem_-1rem_rgb(var(--color-ink)/0.45)] ${shot.className}`}>
@@ -260,6 +271,7 @@ export default function HomeStage() {
                   </div>
                   </div>
                 ))}
+              </div>
               </div>
             </div>
           </section>
