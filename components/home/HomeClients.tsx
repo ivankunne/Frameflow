@@ -39,7 +39,7 @@ export default function HomeClients() {
             <figure className={`${tone} flex min-h-[72svh] flex-col justify-between gap-10 rounded-[2rem] p-7 md:gap-12 md:p-16`}>
               <div>
                 {google && <div className="mb-6 md:mb-8"><GoogleStars label={t('t3Stars')} /></div>}
-                <blockquote className={`display-text ${google ? 'max-w-[44ch] text-[clamp(1.3rem,2.6vw,2.6rem)]' : 'max-w-[30ch] text-fluid-lead'} !font-medium !leading-[1.15]`}>«{t(id)}»</blockquote>
+                <blockquote className="display-text max-w-[44ch] text-fluid-quote !font-medium !leading-[1.15]">«{t(id)}»</blockquote>
               </div>
               <figcaption className="text-lg">
                 <span className="font-semibold">{t(`${id}Author`)}</span><br />

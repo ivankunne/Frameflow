@@ -43,6 +43,7 @@
   --text-title:    clamp(2.5rem, 5.6vw, 5.5rem);
   --text-page:     clamp(2.5rem, 5vw, 5.25rem);
   --text-lead:     clamp(1.6rem, 3.3vw, 3.25rem);
+  --text-quote: clamp(1.3rem, 2.6vw, 2.6rem);
   --text-row:      clamp(1.6rem, 3.2vw, 3rem);
   --space-section: clamp(5rem, 10vw, 10rem);
   --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);

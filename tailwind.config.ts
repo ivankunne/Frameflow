@@ -54,6 +54,7 @@ const config: Config = {
         'fluid-title': 'var(--text-title)',
         'fluid-page':  'var(--text-page)',
         'fluid-lead':  'var(--text-lead)',
+        'fluid-quote': 'var(--text-quote)',
         'fluid-row':   'var(--text-row)',
       },
       spacing: {
