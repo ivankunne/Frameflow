@@ -567,6 +567,7 @@
       "call": "Book a free call"
     },
     "work": {
+      "label": "Selected projects",
       "title": "Some of what I've made",
       "view": "See the project",
       "baraKind": "Web design and SEO",

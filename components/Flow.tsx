@@ -24,6 +24,8 @@ const ARRIVE = [0.98, 0.7]
 const TURN = [0.78, 0.36]
 /** White to dark blue would pass through a dull grey: a touch of the brand blue halfway */
 const GLOW = 0.32
+/** Touch: a hard flick crosses several colours at once, so they glide after it (seconds) */
+const GLIDE = 0.14
 const DRIFT = 48
 /** Colours closer than this (white and soft grey) melt without anything floating */
 const ALIKE = 24
@@ -92,6 +94,26 @@ export default function Flow({ children }: { children: React.ReactNode }) {
         else delete el.dataset.turned
       })
 
+      let shown = colours[0]
+      let goal = colours[0]
+      let active = parts.map(() => false)
+      const paint = () => {
+        const far = Math.max(...goal.map((c, k) => Math.abs(c - shown[k])))
+        if (touch && far > 1.5) shown = mix(shown, goal, 1 - Math.exp(-Math.min(0.05, gsap.ticker.deltaRatio(60) / 60) / GLIDE))
+        else shown = goal
+        const dark = isDark(shown)
+        parts.forEach((_, i) => {
+          // While it melts, soft greys and blue labels need full strength too
+          const tone = !active[i] && far < ALIKE && dark === isDark(colours[i]) ? '' : dark ? 'white' : 'ink'
+          if (tone === turned[i]) return
+          turned[i] = tone
+          paintText(i)
+        })
+        layer.current!.style.backgroundColor = css(shown)
+        lead.style.backgroundColor = css(shown)
+        if (shown === goal) gsap.ticker.remove(paint)
+      }
+
       const draw = () => {
         const y = window.scrollY
         const h = window.innerHeight
@@ -114,16 +136,10 @@ export default function Flow({ children }: { children: React.ReactNode }) {
           seen[i] = Math.min(seen[i], here)
           drift[i] = 1 - here
         }
-        const dark = isDark(colour)
-        parts.forEach((_, i) => {
-          // While it melts, soft greys and blue labels need full strength too
-          const tone = !busy[i] && dark === isDark(colours[i]) ? '' : dark ? 'white' : 'ink'
-          if (tone === turned[i]) return
-          turned[i] = tone
-          paintText(i)
-        })
-        layer.current!.style.backgroundColor = css(colour)
-        lead.style.backgroundColor = css(colour)
+        goal = colour
+        active = busy
+        if (touch) gsap.ticker.add(paint)
+        else paint()
         parts.forEach((_, i) => content[i].forEach((el) => {
           el.style.opacity = seen[i] === 1 ? '' : String(seen[i])
           // Individual property: leaves the transforms of the sections' own movements alone
@@ -150,8 +166,11 @@ export default function Flow({ children }: { children: React.ReactNode }) {
       const watch = new ResizeObserver(grown)
       watch.observe(root.current!)
       measure()
+      shown = goal
+      paint()
       return () => {
         watch.disconnect()
+        gsap.ticker.remove(paint)
         clearTimeout(late)
         document.querySelectorAll<HTMLElement>('[data-turned]').forEach((el) => { delete el.dataset.turned })
         ;[...parts, ...content.flat()].forEach((el) => {

@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation'
 import { gsap, useGSAP, MOTION_OK, TOUCH } from './motion'
 import type { FlowScene } from './flowScene'
 import { landing } from './landing'
+import { swipeStops } from './swipe'
 
 /*
  * One continuous shot: the coil of frames unrolls, Bara's frame grows until it is
@@ -60,6 +61,8 @@ const worlds: World[] = [
 // Timeline: when each project starts to arrive, how long that takes, and the hold at the end
 const STARTS = [1.25, 2.8, 4.2, 5.6]
 const PASS = 0.8
+/** When a project has settled: on touch screens a swipe always stops here */
+const REST = [1.25, 1.15, 1.15, 1.1]
 const TOTAL = STARTS[STARTS.length - 1] + PASS + 0.35
 // Further forward travels further, so the pictures of one project move at different speeds
 const PACE = [1, 1.35, 1.8]
@@ -85,6 +88,7 @@ export default function HomeStage() {
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const headline = useRef<HTMLHeadingElement>(null)
+  const label = useRef<HTMLDivElement>(null)
   const scene = useRef<FlowScene | null>(null)
   const t = useTranslations('home.hero')
   const v2 = useTranslations('homeV2')
@@ -125,14 +129,21 @@ export default function HomeStage() {
       const grow = { v: 1 }
       let from = { x: 0, y: 0, scale: 1 }
       const place = () => gsap.set(frame, { x: from.x * grow.v, y: from.y * grow.v, scale: 1 + (from.scale - 1) * grow.v })
+      let shown = 0
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: touch ? 0.35 : true, onRefresh: () => { from = handover(panels[0], frame); place() } },
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: touch ? 0.6 : true, onRefresh: () => { from = handover(panels[0], frame); place() } },
         onUpdate: () => {
           place()
           scene.current?.setProgress(flow.p)
           scene.current?.setActive(tl.time() < STARTS[0] + 0.9)
           scene.current?.setHanded(tl.time() > STARTS[0] + 0.04)
+          const now = Math.max(0, STARTS.filter((start) => tl.time() >= start + PASS * 0.45).length - 1)
+          if (now !== shown) {
+            shown = now
+            label.current!.style.setProperty('--n', String(now))
+            label.current!.dataset.tone = worlds[now].nav
+          }
         },
       })
       const lines = q('[data-line]')
@@ -146,6 +157,8 @@ export default function HomeStage() {
           .to(lines[1], { '--x': 100, duration: 0.85, ease: 'power2.in' }, 0)
           .to(q('[data-hero-text], [data-scrim]'), { autoAlpha: 0, duration: 0.45 }, 0.3)
       }
+
+      tl.fromTo(label.current, { opacity: 0 }, { opacity: 1, duration: 0.42, ease: 'sine.out' }, STARTS[0] + 0.3)
 
       panels.forEach((panel, i) => {
         const at = STARTS[i]
@@ -193,6 +206,13 @@ export default function HomeStage() {
         })
       })
       tl.to({}, { duration: 0.01 }, TOTAL - 0.01)
+
+      if (!touch) return
+      return swipeStops(root.current!, () => [
+        0,
+        ...STARTS.map((at, i) => Math.round(((at + REST[i]) / TOTAL) * tl.scrollTrigger!.end)),
+        root.current!.offsetHeight,
+      ])
     })
     return () => mm.revert()
   }, { scope: root })
@@ -206,7 +226,7 @@ export default function HomeStage() {
   }
 
   return (
-    <div ref={root} className="relative bg-ink motion-safe:h-[380svh] motion-safe:md:h-[466svh]" data-nav="dark">
+    <div ref={root} className="relative bg-ink motion-safe:[height:var(--show-height)]" data-nav="dark">
       {/* lvh: when a phone hides its address bar, the picture still reaches the bottom. The content stays within svh. */}
       <div className="motion-safe:sticky motion-safe:top-0 motion-safe:h-lvh motion-safe:overflow-hidden">
         <section className="relative h-svh motion-safe:h-lvh min-h-[34rem] motion-safe:min-h-0 overflow-hidden text-white">
@@ -239,6 +259,14 @@ export default function HomeStage() {
         </section>
 
         <h2 className="sr-only">{v2('work.title')}</h2>
+        {/* Stays put while the projects change behind it */}
+        <div ref={label} aria-hidden="true" className="world-label pointer-events-none z-10 mx-auto max-w-[100rem] px-6 text-base font-semibold motion-safe:absolute motion-safe:inset-x-0 motion-safe:top-[5.4rem] motion-safe:opacity-0 motion-reduce:py-8 motion-reduce:text-white md:px-10 md:text-lg md:motion-safe:top-[6.75rem]">
+          {v2('work.label')}
+          <span className="ml-3 inline-flex tabular-nums motion-reduce:hidden">
+            <span className="h-[1.5em] overflow-hidden"><span className="world-count block">{worlds.map((world, i) => <span key={world.slug} className="block h-[1.5em] leading-[1.5]">{i + 1}</span>)}</span></span>
+            <span className="leading-[1.5]">/{worlds.length}</span>
+          </span>
+        </div>
         {worlds.map((world, i) => (
           <section
             key={world.slug}
@@ -246,7 +274,7 @@ export default function HomeStage() {
             data-world-nav={world.nav}
             className={`${world.tone} ${i === 0 ? 'frame-open' : ''} relative overflow-hidden motion-safe:absolute motion-safe:inset-0 motion-safe:pointer-events-none motion-safe:opacity-0`}
           >
-            <div data-inner className="world-grid mx-auto grid motion-safe:h-svh max-w-[100rem] gap-6 px-6 pt-24 pb-10 max-md:[@media(max-height:42rem)]:gap-3 max-md:[@media(max-height:42rem)]:pt-[5.5rem] max-md:[@media(max-height:42rem)]:pb-6 md:gap-8 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 md:px-10 md:py-20 max-md:grid-rows-[auto_1fr]">
+            <div data-inner className="world-grid mx-auto grid motion-safe:h-svh max-w-[100rem] gap-6 px-6 pt-[7.6rem] pb-10 max-md:[@media(max-height:42rem)]:gap-3 max-md:[@media(max-height:42rem)]:pt-[7.1rem] max-md:[@media(max-height:42rem)]:pb-5 md:gap-8 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 md:px-10 md:pt-36 md:pb-14 max-md:grid-rows-[auto_1fr]">
               <div>
                 <div className="pb-2"><h3 data-rise className="display-text text-fluid-world !font-semibold !leading-[0.95]">{world.name}</h3></div>
                 <div><p data-rise className="mt-2 md:mt-4 text-lg md:text-xl font-semibold">{v2(`work.${world.key}Kind`)}</p></div>

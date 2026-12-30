@@ -567,6 +567,7 @@
       "call": "Book gratis samtale"
     },
     "work": {
+      "label": "Utvalgte prosjekter",
       "title": "Noe av det jeg har laget",
       "view": "Se prosjektet",
       "baraKind": "Webdesign og SEO",
