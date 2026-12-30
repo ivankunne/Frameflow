@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Frameflow – Markedsføringsbyrå i Bergen',
+    name: 'Frameflow – Webbyrå i Bergen',
     short_name: 'Frameflow',
     description: 'Webdesign, foto og video, sosiale medier og branding i Bergen.',
     start_url: '/',

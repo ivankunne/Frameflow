@@ -8,6 +8,15 @@ import { setRequestLocale } from 'next-intl/server'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
+/** The questions under "Vanlige spørsmål" in the text itself, so the schema always matches what is shown */
+function faqFromContent(content: string) {
+  const section = content.split(/^## /m).find((part) => /^(Vanlige|Ofte stilte) spørsmål/.test(part)) ?? ''
+  return section.split(/^### /m).slice(1).map((entry) => {
+    const [q, ...rest] = entry.trim().split('\n')
+    return { q, a: rest.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '').trim() }
+  })
+}
+
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }))
 }
@@ -117,7 +126,7 @@ export default async function BlogPostPage({ params }: Props) {
     ...blogPosts.filter((p) => p.slug !== post.slug && p.category !== post.category),
   ].slice(0, 3)
 
-  const howToSchema = post.slug === 'lokal-seo-bergen-guide-2025' ? {
+  const howToSchema = post.slug === 'lokal-seo-bergen-guide' ? {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
     name: 'Slik optimaliserer du lokal SEO for Bergen-bedriften din',
@@ -162,7 +171,7 @@ export default async function BlogPostPage({ params }: Props) {
     ],
   } : null
 
-  const guideHowToSchema = post.slug === 'lage-nettside-steg-for-steg-guide-2026' ? {
+  const guideHowToSchema = post.slug === 'lage-nettside-steg-for-steg-guide' ? {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
     name: 'Slik lager du en profesjonell nettside steg for steg',
@@ -181,7 +190,7 @@ export default async function BlogPostPage({ params }: Props) {
     ],
   } : null
 
-  const guideFaqSchema = post.slug === 'lage-nettside-steg-for-steg-guide-2026' ? {
+  const guideFaqSchema = post.slug === 'lage-nettside-steg-for-steg-guide' ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: 'nb-NO',
@@ -217,16 +226,12 @@ export default async function BlogPostPage({ params }: Props) {
     ],
   } : null
 
-  const nettsidePrisFaqSchema = post.slug === 'nettside-pris-bergen' ? {
+  const visibleFaq = ['nettside-pris-bergen', 'ny-nettside-uten-a-miste-google'].includes(post.slug) ? faqFromContent(post.content) : []
+  const visibleFaqSchema = visibleFaq.length > 0 ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: 'nb-NO',
-    mainEntity: [
-      { '@type': 'Question', name: 'Hva koster en nettside i Bergen?', acceptedAnswer: { '@type': 'Answer', text: 'Prisen varierer fra 0 kr for ferdigmaler til over 100 000 kr for enterprise-løsninger. Hos Frameflow starter en skreddersydd bedriftsnettside fra 15 000 kr eks. mva, med fast pris avtalt før oppstart.' } },
-      { '@type': 'Question', name: 'Hva koster det å bruke en frilanser sammenlignet med et byrå?', acceptedAnswer: { '@type': 'Answer', text: 'En frilanser tar typisk 15 000–45 000 kr, med varierende kvalitet. Et lokalt markedsføringsbyrå starter fra samme nivå for enklere nettsider, men ligger normalt i området 35 000–120 000 kr for middels store til store prosjekter – da inkludert skreddersydd design, innebygd lokal SEO og løpende support.' } },
-      { '@type': 'Question', name: 'Hva påvirker prisen på en nettside?', acceptedAnswer: { '@type': 'Answer', text: 'Antall sider, om du bruker en mal eller skreddersydd design, funksjoner som booking og nettbutikk, og om innhold og tekst er inkludert i leveransen.' } },
-      { '@type': 'Question', name: 'Er en dyrere nettside alltid verdt investeringen?', acceptedAnswer: { '@type': 'Answer', text: 'Ikke prisen alene – det er avkastningen som teller. En nettside som gir deg én ekstra kunde i måneden er ofte raskt nedbetalt, selv om den kostet mer i utgangspunktet.' } },
-    ],
+    mainEntity: visibleFaq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   } : null
 
   const seoAdsFaqSchema = post.slug === 'seo-eller-google-ads-bergen' ? {
@@ -285,7 +290,7 @@ export default async function BlogPostPage({ params }: Props) {
       {faqSchema && <JsonLd data={faqSchema} />}
       {guideHowToSchema && <JsonLd data={guideHowToSchema} />}
       {guideFaqSchema && <JsonLd data={guideFaqSchema} />}
-      {nettsidePrisFaqSchema && <JsonLd data={nettsidePrisFaqSchema} />}
+      {visibleFaqSchema && <JsonLd data={visibleFaqSchema} />}
       {seoAdsFaqSchema && <JsonLd data={seoAdsFaqSchema} />}
       {aiAutomasjonFaqSchema && <JsonLd data={aiAutomasjonFaqSchema} />}
       {nyNettsideFaqSchema && <JsonLd data={nyNettsideFaqSchema} />}

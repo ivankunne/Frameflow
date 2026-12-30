@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { gsap, useGSAP, MOTION_OK, TOUCH } from './motion'
 import type { FlowScene } from './flowScene'
+import GoogleStars from '@/components/ui/GoogleStars'
+import { GOOGLE_PROFILE } from '@/lib/constants'
 import { landing } from './landing'
 import { swipeStops } from './swipe'
 
@@ -92,6 +94,7 @@ export default function HomeStage() {
   const scene = useRef<FlowScene | null>(null)
   const t = useTranslations('home.hero')
   const v2 = useTranslations('homeV2')
+  const testimonials = useTranslations('home.testimonials')
 
   // The 3D stream loads after first paint; the headline never waits for it
   useEffect(() => {
@@ -232,7 +235,7 @@ export default function HomeStage() {
         <section className="relative h-svh motion-safe:h-lvh min-h-[34rem] motion-safe:min-h-0 overflow-hidden text-white">
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 motion-reduce:hidden" />
           <div aria-hidden="true" data-scrim className="absolute inset-x-0 bottom-0 top-[34svh] bg-gradient-to-t from-ink from-45% via-ink/75 via-80% to-transparent md:hidden" />
-          <div data-hero-copy className="hero-copy relative mx-auto flex h-svh max-w-[100rem] flex-col justify-end px-6 pb-9 max-md:[@media(max-height:42rem)]:pb-7 md:justify-center md:px-10 md:pb-0 pointer-events-none">
+          <div data-hero-copy className="hero-copy relative mx-auto flex h-svh max-w-[100rem] flex-col justify-end px-6 pb-9 md:pt-20 max-md:[@media(max-height:42rem)]:pb-7 md:justify-center md:px-10 md:pb-0 pointer-events-none">
             <h1 ref={headline} className="display-text text-fluid-hero !font-semibold !leading-[0.95] !tracking-[-0.045em]">
               {[t('h1Line1'), t('h1Line2'), t('h1Line3')].map((line, i) => (
                 <span key={line} data-line className="block [transform:translateX(calc(var(--x,0)*1vw))] overflow-hidden pb-[0.14em] -mb-[0.14em]">
@@ -240,13 +243,18 @@ export default function HomeStage() {
                 </span>
               ))}
             </h1>
-            <div data-hero-text className="mt-7 max-md:[@media(max-height:42rem)]:mt-4 md:mt-10 max-w-[27rem] pointer-events-auto">
+            <div data-hero-text className="mt-7 max-md:[@media(max-height:42rem)]:mt-4 md:mt-10 md:[@media(max-height:52rem)]:mt-5 max-w-[27rem] pointer-events-auto">
               <p className="text-xl max-md:[@media(max-height:42rem)]:text-lg leading-snug text-white/85">{t('description')}</p>
               <div className="mt-7 max-md:[@media(max-height:42rem)]:mt-4 flex flex-wrap items-center gap-x-7 gap-y-3">
                 <Link href="/tilbud" className="btn-flow bg-white text-ink">{v2('hero.quote')}</Link>
                 <Link href="/kontakt" className="link-flow">{v2('hero.call')}</Link>
               </div>
-              <ul className="mt-6 max-md:[@media(max-height:42rem)]:mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.95rem] text-white/85">
+              <a href={GOOGLE_PROFILE} target="_blank" rel="noopener" className="hero-review group mt-7 block w-fit max-md:mt-5 md:[@media(max-height:52rem)]:mt-5 max-md:[@media(max-height:42rem)]:mt-3">
+                <GoogleStars small label={testimonials('t3Stars')} />
+                <span className="mt-1.5 block text-[0.95rem] leading-snug md:text-base underline-offset-4 group-hover:underline">{v2('hero.review')}</span>
+                <span className="block text-[0.95rem] leading-snug text-white/85">{v2('hero.reviewBy')}</span>
+              </a>
+              <ul className="mt-6 max-md:hidden md:[@media(max-height:52rem)]:mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.95rem] text-white/85">
                 {[t('trust1'), t('trust2'), t('trust3')].map((promise) => (
                   <li key={promise} className="flex items-center gap-2">
                     <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 shrink-0 fill-none stroke-current stroke-2"><path d="M1.5 6.5 4.5 9.5 10.5 2.5" /></svg>

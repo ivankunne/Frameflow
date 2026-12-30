@@ -1,6 +1,6 @@
 {
   "nav": {
-    "wordmarkAlt": "Frameflow – Marketing Agency in Bergen",
+    "wordmarkAlt": "Frameflow – Web agency in Bergen",
     "backToHome": "Frameflow – back to homepage",
     "about": "About",
     "services": "Services",
@@ -24,7 +24,7 @@
     "bookCall": "Book a free call",
     "getQuote": "Get a quote",
     "orgNote": "Org.nr: 936 600 018 · Registered in Norway",
-    "description": "Marketing agency in Bergen. I help businesses grow with web design, content and branding that converts.",
+    "description": "Web agency in Bergen. I make websites that look good and get found, with SEO, photo and video from the same place.",
     "followInstagram": "Follow Frameflow on Instagram",
     "followTikTok": "Follow Frameflow on TikTok",
     "navTitle": "Navigation",
@@ -39,16 +39,16 @@
     "orgNr": "Org.nr: 936 600 018",
     "privacy": "Privacy",
     "location": "Bergen, Norway",
-    "wordmarkAlt": "Frameflow – Marketing Agency in Bergen",
+    "wordmarkAlt": "Frameflow – Web agency in Bergen",
     "cookies": "Cookies"
   },
   "home": {
     "hero": {
       "label": "5+ years of experience in Bergen",
-      "h1Line1": "Marketing agency",
-      "h1Line2": "in Bergen –",
-      "h1Line3": "that delivers.",
-      "description": "Web design, photo & video, social media and branding — all under one roof.",
+      "h1Line1": "Websites",
+      "h1Line2": "in Bergen that",
+      "h1Line3": "get found.",
+      "description": "Web design, SEO, photo and video from one place. Made so your customers can find you.",
       "contact": "Contact me",
       "getQuote": "Get a quote",
       "trust1": "Fixed price – no surprises",
@@ -104,16 +104,16 @@
       "label": "The process",
       "title": "How I work",
       "subtitle": "A simple, transparent process from first conversation to final delivery — whether you need a website, content or the full package.",
-      "step1Title": "Meeting & Consultation",
+      "step1Title": "Meeting and consultation",
       "step1Desc": "I start with a free 30-minute call. I get to know your business, goals and customers — no obligations, just value.",
       "step1Tag": "Kickoff",
-      "step2Title": "Brief & Strategy",
+      "step2Title": "Brief and strategy",
       "step2Desc": "I set up a concrete plan with goals, design requirements and technical specifications. You approve everything before I start building.",
       "step2Tag": "Strategy",
-      "step3Title": "Production & Delivery",
+      "step3Title": "Production and delivery",
       "step3Desc": "I produce and build the solution — whether it's websites, content, images or campaigns. Close dialogue throughout, and you approve along the way.",
       "step3Tag": "Production",
-      "step4Title": "Launch & Follow-up",
+      "step4Title": "Launch and follow-up",
       "step4Desc": "I launch, test thoroughly on all devices and make sure everything works. And I'm available for support after you go live.",
       "step4Tag": "Launch"
     },
@@ -156,7 +156,7 @@
       "q1": "How much does a website cost in Bergen?",
       "a1": "From NOK 15,000 for a business website. What yours costs depends on how big it should be, what it should do and how much design you need. Tell me what you have in mind and you have a fixed price within 24 hours. It does not change along the way.",
       "q2": "What services do you offer?",
-      "a2": "Web design, app development, photo and video, branding and social media. You do not need to know what to order. Tell me what you want to achieve, and I will say what I think helps, and what can wait.",
+      "a2": "Web design, SEO, photo and video are what I do most. I also help with branding, social media, app development and AI automation. You do not need to know what to order. Tell me what you want to achieve, and I will say what I think helps, and what can wait.",
       "q3": "What makes Frameflow different from other agencies?",
       "a3": "I listen before I make anything. You tell me what you want, and I am the one who does it. No interns, no juniors and no middlemen where half of it gets lost on the way. You see everything as it takes shape, and I do not move on until you say yes. You get a fixed price and a satisfaction guarantee.",
       "q4": "How long does it take to build a website?",
@@ -183,7 +183,7 @@
   },
   "about": {
     "label": "About Frameflow",
-    "subtitle": "Marketing agency in Bergen",
+    "subtitle": "Web agency in Bergen",
     "description": "Frameflow is a marketing and web design agency in Bergen, Norway, founded in 2025 by Ivan Kunne. I help businesses in Bergen and Vestland with digital growth – web design, social media, photo and video, and branding.",
     "vestlandLink": "See how I work in Vestland →",
     "contact": "Book a free call",
@@ -204,7 +204,7 @@
   "services": {
     "index": {
       "title": "Services in Bergen",
-      "description": "Web design, SEO, apps, photo, social media and branding for Bergen businesses. Ten services with fixed pricing and measurable results.",
+      "description": "Web design, photo and video, SEO, online stores, branding and more for businesses in Bergen. Ten services at a fixed price.",
       "webTitle": "Web design in Bergen",
       "webDesc": "Custom websites with SEO built in from day one. Converts visitors into customers.",
       "seoTitle": "SEO and search engine optimisation in Bergen",
@@ -344,7 +344,7 @@
     "readTime": "read"
   },
   "contact": {
-    "metaTitle": "Book a free call – Marketing Agency in Bergen",
+    "metaTitle": "Book a free call – Web agency in Bergen",
     "metaDesc": "Frameflow helps Bergen businesses with web design, SEO and marketing. Book a free, no-obligation call about your next project — I reply within 24 hours.",
     "breadcrumbHome": "Home",
     "breadcrumb": "Contact",
@@ -564,20 +564,22 @@
     },
     "hero": {
       "quote": "Get a quote",
-      "call": "Book a free call"
+      "call": "Book a free call",
+      "review": "“Ivan did an amazing job creating my website!”",
+      "reviewBy": "Marieke, Pawtraits"
     },
     "work": {
       "label": "Selected projects",
       "title": "Some of what I've made",
       "view": "See the project",
       "baraKind": "Web design and SEO",
-      "baraDesc": "The property company behind Kronstadparken in Bergen. I designed and built the website in Webflow, and took care of the SEO.",
+      "baraDesc": "Companies looking for premises should find them fast. Available spaces now come first, with pictures, size and a contact person.",
       "pawtraitsKind": "Website, online store and SEO",
-      "pawtraitsDesc": "A photographer who takes portraits of pets all over the Netherlands. Customers find the next photo day in the calendar and order their picture in the store.",
+      "pawtraitsDesc": "Customers want to know where the next photo day is, and order the picture of their pet afterwards. Now they do both on the website.",
       "horbitKind": "App and branding",
-      "horbitDesc": "A Dutch music platform where artists share tracks, find people to make music with and discover events.",
+      "horbitDesc": "New artists had to use many platforms to be heard. Now they share tracks, find people to play with and discover events in one place.",
       "betlehemKind": "Webflow, maintenance and SEO",
-      "betlehemDesc": "I keep the calendar, events and content up to date, and have cleaned up the site's SEO."
+      "betlehemDesc": "The SEO had weakened over time. I cleaned it up, and now keep the calendar, events and content up to date."
     },
     "services": {
       "title": "Services and prices",
@@ -586,14 +588,19 @@
       "all": "See all services",
       "industries": "Browse by industry",
       "quote": "Get a quote",
-      "webdesignDesc": "Fast, conversion-focused websites for Bergen businesses with SEO built in from day one",
-      "seoDesc": "Search engine optimisation that gets you found by people in Bergen already looking for what you sell",
+      "webdesignDesc": "Fast websites that are easy to use and made to be found on Google. You can change text and pictures yourself afterwards.",
+      "seoDesc": "Get found by people in Bergen who are already looking for what you sell.",
       "brandingDesc": "Logo, colours, type and tone that belong together, in a brand people recognise",
-      "fotoDesc": "Authentic photo and video production in Bergen that tells your story and works on every platform",
+      "fotoDesc": "Real pictures and video from your business, for your website and social media.",
       "sosialeDesc": "Content, publishing and reporting every month, on Instagram, TikTok and LinkedIn",
       "appDesc": "Custom apps that solve real problems, from first prototype to full scale",
       "markedsforingDesc": "Full-service digital marketing under one roof: SEO, web design, social media and branding",
-      "aiDesc": "Automation of routine work such as enquiries, follow-up and CRM, so it takes care of itself"
+      "aiDesc": "Automation of routine work such as enquiries, follow-up and CRM, so it takes care of itself",
+      "web1": "SEO included from the start",
+      "web2": "Usually ready in 3–6 weeks",
+      "web3": "A fixed price before I begin",
+      "more": "Need more?",
+      "read": "See web design"
     },
     "clients": {
       "title": "From clients"
@@ -603,9 +610,9 @@
       "contact": "Ask something else"
     },
     "agency": {
-      "title": "A marketing and web design agency in Bergen",
-      "p1": "Frameflow is a marketing and web design agency in Bergen, Norway, founded in 2025 by Ivan Kunne. I help businesses in Bergen, Vestland and internationally build a digital presence that actually converts, not just looks good.",
-      "p2": "With 5+ years of experience in digital marketing and web design, you get website, SEO, photo, social media and branding from the same place. You have one point of contact from idea to launch, replies within 24 hours, and all files and access are always yours.",
+      "title": "A web agency in Bergen",
+      "p1": "Frameflow is a web agency in Bergen, Norway, founded in 2025 by Ivan Kunne. I have more than five years of experience in web design and digital marketing, and make websites for businesses in Bergen, Vestland and abroad.",
+      "p2": "If you need a marketing agency too, you get photo and video, social media and branding from the same place. You have one point of contact, replies within 24 hours, and all files and access are always yours.",
       "about": "About Frameflow",
       "vestland": "Marketing in Vestland",
       "projects": "See all projects"

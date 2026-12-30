@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import GoogleStars from '@/components/ui/GoogleStars'
 import { GOOGLE_PROFILE } from '@/lib/constants'
 import { gsap, useGSAP, MOTION_OK } from './motion'
@@ -14,6 +14,7 @@ const quotes = [
 export default function HomeClients() {
   const root = useRef<HTMLElement>(null)
   const t = useTranslations('home.testimonials')
+  const [open, close] = useLocale() === 'en' ? ['“', '”'] : ['«', '»']
   const v2 = useTranslations('homeV2.clients')
 
   useGSAP(() => {
@@ -39,7 +40,7 @@ export default function HomeClients() {
             <figure className={`${tone} flex min-h-[72svh] flex-col justify-between gap-10 rounded-[2rem] p-7 md:gap-12 md:p-16`}>
               <div>
                 {google && <div className="mb-6 md:mb-8"><GoogleStars label={t('t3Stars')} /></div>}
-                <blockquote className="display-text max-w-[44ch] text-fluid-quote !font-medium !leading-[1.15]">«{t(id)}»</blockquote>
+                <blockquote className="display-text max-w-[44ch] text-fluid-quote !font-medium !leading-[1.15]">{open}{t(id)}{close}</blockquote>
               </div>
               <figcaption className="text-lg">
                 <span className="font-semibold">{t(`${id}Author`)}</span><br />

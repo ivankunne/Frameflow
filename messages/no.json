@@ -1,6 +1,6 @@
 {
   "nav": {
-    "wordmarkAlt": "Frameflow – Markedsføringsbyrå i Bergen",
+    "wordmarkAlt": "Frameflow – Webbyrå i Bergen",
     "backToHome": "Frameflow – tilbake til forsiden",
     "about": "Om meg",
     "services": "Tjenester",
@@ -24,7 +24,7 @@
     "bookCall": "Book gratis samtale",
     "getQuote": "Be om tilbud",
     "orgNote": "Org.nr: 936 600 018 · Registrert i Brønnøysundregistrene",
-    "description": "Markedsføringsbyrå i Bergen. Jeg hjelper bedrifter å vokse med webdesign, innhold og branding som konverterer.",
+    "description": "Webbyrå i Bergen. Jeg lager nettsider som ser bra ut og blir funnet, med SEO, foto og video fra samme sted.",
     "followInstagram": "Følg Frameflow på Instagram",
     "followTikTok": "Følg Frameflow på TikTok",
     "navTitle": "Navigasjon",
@@ -39,16 +39,16 @@
     "orgNr": "Org.nr: 936 600 018",
     "privacy": "Personvern",
     "location": "Bergen, Norge",
-    "wordmarkAlt": "Frameflow – Markedsføringsbyrå i Bergen",
+    "wordmarkAlt": "Frameflow – Webbyrå i Bergen",
     "cookies": "Informasjonskapsler"
   },
   "home": {
     "hero": {
       "label": "5+ års erfaring i Bergen",
-      "h1Line1": "Markedsføring",
-      "h1Line2": "i Bergen –",
-      "h1Line3": "som leverer.",
-      "description": "Webdesign, foto og video, sosiale medier og branding – alt under ett tak.",
+      "h1Line1": "Nettsider",
+      "h1Line2": "i Bergen som",
+      "h1Line3": "blir funnet.",
+      "description": "Webdesign, SEO, foto og video fra ett sted. Laget så kundene dine finner deg.",
       "contact": "Ta kontakt",
       "getQuote": "Be om tilbud",
       "trust1": "Fast pris – ingen overraskelser",
@@ -104,17 +104,17 @@
       "label": "Prosessen",
       "title": "Slik jobber jeg",
       "subtitle": "En enkel, transparent prosess fra første samtale til ferdig leveranse – uansett om du trenger en nettside, innhold eller hele pakken.",
-      "step1Title": "Møte & Konsultasjon",
+      "step1Title": "Møte og konsultasjon",
       "step1Desc": "Jeg starter med en gratis 30-minutters samtale. Jeg lærer din bedrift, mål og kunder å kjenne – ingen forpliktelser, bare verdi.",
       "step1Tag": "Oppstart",
-      "step2Title": "Brief & Strategi",
+      "step2Title": "Brief og strategi",
       "step2Desc": "Jeg setter opp en konkret plan med mål, designkrav og tekniske spesifikasjoner. Du godkjenner alt før jeg begynner å bygge.",
       "step2Tag": "Strategi",
-      "step3Title": "Produksjon & Levering",
+      "step3Title": "Produksjon og levering",
       "step3Desc": "Jeg produserer og bygger løsningen – enten det er nettsider, innhold, bilder eller kampanjer. Tett dialog hele veien, og du godkjenner underveis.",
       "step3Tag": "Produksjon",
-      "step4Title": "Lansering & Oppfølging",
-      "step4Desc": "Jeg lanserer, tester grundig på alle enheter og sikrer at alt fungerer. Og er tilgjengelige for support etter at du er live.",
+      "step4Title": "Lansering og oppfølging",
+      "step4Desc": "Jeg lanserer, tester grundig på alle enheter og sikrer at alt fungerer. Jeg er også tilgjengelig for support etter lansering.",
       "step4Tag": "Lansering"
     },
     "projects": {
@@ -156,7 +156,7 @@
       "q1": "Hva koster en nettside i Bergen?",
       "a1": "Fra 15 000 kr for en bedriftsnettside. Hva din koster, kommer an på hvor stor den skal være, hva den skal kunne og hvor mye design du trenger. Fortell meg hva du ser for deg, så har du en fast pris innen 24 timer. Den endrer seg ikke underveis.",
       "q2": "Hvilke tjenester tilbyr du?",
-      "a2": "Webdesign, apputvikling, foto og video, branding og sosiale medier. Du trenger ikke vite hva du skal bestille. Fortell meg hva du vil få til, så sier jeg hva jeg tror hjelper, og hva du kan vente med.",
+      "a2": "Webdesign, SEO, foto og video er det jeg gjør mest av. Jeg hjelper også med branding, sosiale medier, apputvikling og AI-automasjon. Du trenger ikke vite hva du skal bestille. Fortell meg hva du vil få til, så sier jeg hva jeg tror hjelper, og hva du kan vente med.",
       "q3": "Hva gjør Frameflow annerledes enn andre byrå?",
       "a3": "Jeg lytter før jeg lager noe. Du forteller hva du ønsker deg, og jeg er den som gjør det. Ingen praktikanter, ingen juniorer og ingen mellomledd der halvparten blir borte på veien. Du ser alt underveis, og jeg går ikke videre før du sier ja. Du får fast pris og fornøydgaranti.",
       "q4": "Hvor lang tid tar det å lage en nettside?",
@@ -183,7 +183,7 @@
   },
   "about": {
     "label": "Om Frameflow",
-    "subtitle": "Markedsføringsbyrå i Bergen",
+    "subtitle": "Webbyrå i Bergen",
     "description": "Frameflow er et markedsførings- og webdesignbyrå i Bergen, Norge, grunnlagt i 2025 av Ivan Kunne. Jeg hjelper bedrifter i Bergen og Vestland med digital vekst – webdesign, sosiale medier, foto og video, og branding.",
     "vestlandLink": "Se hvordan jeg jobber i Vestland →",
     "contact": "Book gratis samtale",
@@ -204,7 +204,7 @@
   "services": {
     "index": {
       "title": "Tjenester i Bergen",
-      "description": "Webdesign, SEO, app, foto, sosiale medier og branding for Bergen-bedrifter. Ti tjenester med fast pris og målbare resultater.",
+      "description": "Webdesign, foto og video, SEO, nettbutikk, branding og mer for bedrifter i Bergen. Ti tjenester til fast pris.",
       "webTitle": "Webdesign i Bergen",
       "webDesc": "Skreddersydde nettsider med SEO innebygd fra dag én. Konverterer besøkende til kunder.",
       "seoTitle": "SEO og søkemotoroptimalisering i Bergen",
@@ -344,7 +344,7 @@
     "readTime": "lesing"
   },
   "contact": {
-    "metaTitle": "Book gratis samtale – Markedsføringsbyrå i Bergen",
+    "metaTitle": "Book gratis samtale – Webbyrå i Bergen",
     "metaDesc": "Frameflow hjelper Bergen-bedrifter med webdesign, SEO og markedsføring. Book en gratis samtale om ditt neste prosjekt – jeg svarer innen 24 timer.",
     "breadcrumbHome": "Hjem",
     "breadcrumb": "Kontakt",
@@ -564,20 +564,22 @@
     },
     "hero": {
       "quote": "Be om tilbud",
-      "call": "Book gratis samtale"
+      "call": "Book gratis samtale",
+      "review": "«Ivan gjorde en fantastisk jobb med nettsiden min!»",
+      "reviewBy": "Marieke, Pawtraits"
     },
     "work": {
       "label": "Utvalgte prosjekter",
       "title": "Noe av det jeg har laget",
       "view": "Se prosjektet",
       "baraKind": "Webdesign og SEO",
-      "baraDesc": "Eiendomsselskapet bak Kronstadparken i Bergen. Jeg har designet og bygget nettsiden i Webflow, og tatt meg av SEO.",
+      "baraDesc": "Bedrifter som leter etter lokaler, skal finne frem raskt. Nå ligger ledige lokaler fremst på siden, med bilder, areal og kontaktperson.",
       "pawtraitsKind": "Nettside, nettbutikk og SEO",
-      "pawtraitsDesc": "Fotograf som tar portretter av kjæledyr over hele Nederland. Kundene finner neste fotodag i agendaen og bestiller bildet sitt i nettbutikken.",
+      "pawtraitsDesc": "Kundene vil vite hvor neste fotodag er, og bestille bildet av dyret sitt etterpå. Nå gjør de begge deler på nettsiden.",
       "horbitKind": "App og merkevare",
-      "horbitDesc": "Nederlandsk musikkplattform der artister deler låter, finner folk å lage musikk med og oppdager arrangementer.",
+      "horbitDesc": "Nye artister måtte bruke mange plattformer for å bli hørt. Nå deler de låter, finner folk å spille med og oppdager arrangementer på ett sted.",
       "betlehemKind": "Webflow, vedlikehold og SEO",
-      "betlehemDesc": "Jeg holder kalender, arrangementer og innhold oppdatert, og har ryddet i nettsidens SEO."
+      "betlehemDesc": "SEO-en hadde blitt svekket over tid. Jeg har ryddet opp, og holder nå kalender, arrangementer og innhold oppdatert."
     },
     "services": {
       "title": "Tjenester og priser",
@@ -586,14 +588,19 @@
       "all": "Se alle tjenester",
       "industries": "Se etter bransje",
       "quote": "Be om tilbud",
-      "webdesignDesc": "Raske, konverteringsfokuserte nettsider for Bergen-bedrifter med SEO innebygd fra dag én",
-      "seoDesc": "Søkemotoroptimalisering som gjør at du blir funnet av folk i Bergen som allerede leter etter det du selger",
+      "webdesignDesc": "Raske nettsider som er lette å bruke og laget for å bli funnet på Google. Du kan endre tekst og bilder selv etterpå.",
+      "seoDesc": "Bli funnet av folk i Bergen som allerede leter etter det du selger.",
       "brandingDesc": "Logo, farger, skrift og tone som henger sammen, samlet i en merkevare folk kjenner igjen",
-      "fotoDesc": "Autentisk foto- og videoproduksjon i Bergen som forteller din historie og fungerer på alle flater",
+      "fotoDesc": "Ekte bilder og video fra bedriften din, til nettsiden og sosiale medier.",
       "sosialeDesc": "Innhold, publisering og rapportering hver måned, på Instagram, TikTok og LinkedIn",
       "appDesc": "Skreddersydde apper som løser reelle problemer, fra første testversjon til fullskala",
       "markedsforingDesc": "Helhetlig digital markedsføring under ett tak: SEO, webdesign, sosiale medier og branding",
-      "aiDesc": "Automatisering av faste oppgaver som henvendelser, oppfølging og CRM, så de gjør seg selv"
+      "aiDesc": "Automatisering av faste oppgaver som henvendelser, oppfølging og CRM, så de gjør seg selv",
+      "web1": "SEO er med fra starten",
+      "web2": "Vanligvis klar på 3–6 uker",
+      "web3": "Fast pris før jeg begynner",
+      "more": "Trenger du mer?",
+      "read": "Se webdesign"
     },
     "clients": {
       "title": "Fra kundene"
@@ -603,9 +610,9 @@
       "contact": "Spør om noe annet"
     },
     "agency": {
-      "title": "Et markedsførings- og webdesignbyrå i Bergen",
-      "p1": "Frameflow er et markedsførings- og webdesignbyrå i Bergen, grunnlagt i 2025 av Ivan Kunne. Jeg hjelper bedrifter i Bergen, Vestland og internasjonalt med å bygge en digital tilstedeværelse som faktisk konverterer, ikke bare ser bra ut.",
-      "p2": "Med over 5 års erfaring innen digital markedsføring og webdesign får du nettside, SEO, foto, sosiale medier og branding fra samme sted. Du har én kontaktperson fra idé til lansering, svar innen 24 timer, og alle filer og tilganger er alltid dine.",
+      "title": "Et webbyrå i Bergen",
+      "p1": "Frameflow er et webbyrå i Bergen, grunnlagt i 2025 av Ivan Kunne. Jeg har over fem års erfaring med webdesign og digital markedsføring, og lager nettsider for bedrifter i Bergen, Vestland og utlandet.",
+      "p2": "Trenger du et markedsføringsbyrå også, får du foto og video, sosiale medier og branding fra samme sted. Du har én kontaktperson, får svar innen 24 timer, og alle filer og tilganger er alltid dine.",
       "about": "Om Frameflow",
       "vestland": "Markedsføring i Vestland",
       "projects": "Se alle prosjekter"

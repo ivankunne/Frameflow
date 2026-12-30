@@ -42,11 +42,11 @@ export async function generateMetadata({
   return {
     metadataBase: new URL('https://www.frameflow.no'),
     title: isNo
-      ? 'Frameflow – Markedsføringsbyrå i Bergen'
-      : 'Frameflow – Marketing Agency in Bergen',
+      ? 'Frameflow – Webbyrå i Bergen'
+      : 'Frameflow – Web agency in Bergen',
     description: isNo
-      ? 'Frameflow er et markedsføringsbyrå i Bergen. Jeg leverer webdesign, foto og video, sosiale medier og branding som gir målbare resultater for bedrifter i Bergen og Vestland.'
-      : 'Frameflow is a marketing agency in Bergen. I deliver web design, photo and video, social media and branding that drives measurable results for businesses in Bergen and Western Norway.',
+      ? 'Frameflow er et webbyrå i Bergen. Jeg lager nettsider med SEO, foto og video for bedrifter i Bergen og Vestland, til fast pris.'
+      : 'Frameflow is a web agency in Bergen. I make websites with SEO, photo and video for businesses in Bergen and Western Norway, at a fixed price.',
     keywords: isNo
       ? ['markedsføringsbyrå Bergen', 'webbyrå Bergen', 'webdesign Bergen', 'grafisk design Bergen', 'digital markedsføring Bergen', 'Frameflow']
       : ['marketing agency Bergen', 'web agency Bergen', 'web design Bergen', 'branding Bergen', 'digital marketing Bergen', 'Frameflow'],
@@ -67,16 +67,16 @@ export async function generateMetadata({
       url: isNo ? 'https://www.frameflow.no' : 'https://www.frameflow.no/en',
       siteName: 'Frameflow',
       title: isNo
-        ? 'Frameflow – Markedsføringsbyrå i Bergen'
-        : 'Frameflow – Marketing Agency in Bergen',
+        ? 'Frameflow – Webbyrå i Bergen'
+        : 'Frameflow – Web agency in Bergen',
       description: isNo
         ? 'Webdesign, foto og video, sosiale medier og branding som gir resultater. Bergen og Vestland.'
         : 'Web design, photo and video, social media and branding that delivers results. Bergen, Norway.',
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: isNo ? 'Frameflow – Markedsføringsbyrå i Bergen' : 'Frameflow – Marketing Agency in Bergen' }],
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: isNo ? 'Frameflow – Webbyrå i Bergen' : 'Frameflow – Web agency in Bergen' }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: isNo ? 'Frameflow – Markedsføringsbyrå i Bergen' : 'Frameflow – Marketing Agency in Bergen',
+      title: isNo ? 'Frameflow – Webbyrå i Bergen' : 'Frameflow – Web agency in Bergen',
       description: isNo
         ? 'Webdesign, foto og video, sosiale medier og branding i Bergen.'
         : 'Web design, photo and video, social media and branding in Bergen.',

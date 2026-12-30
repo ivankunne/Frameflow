@@ -20,7 +20,7 @@ export const organizationSchema = {
   logo: 'https://www.frameflow.no/logo.png',
   image: 'https://www.frameflow.no/og-image.png',
   description:
-    'Frameflow er et markedsføringsbyrå og webbyrå i Bergen (org.nr. 936 600 018) som leverer webdesign, SEO, foto og video, sosiale medier, branding og AI-tjenester til bedrifter i Bergen, Vestland og Norge. Grunnlagt av Ivan Kunne.',
+    'Frameflow er et webbyrå og markedsføringsbyrå i Bergen (org.nr. 936 600 018) som leverer webdesign, SEO, foto og video, sosiale medier, branding og AI-tjenester til bedrifter i Bergen, Vestland og Norge. Grunnlagt av Ivan Kunne.',
   telephone: '+4799853781',
   email: 'ivan@frameflow.no',
   foundingDate: '2025',

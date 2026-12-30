@@ -24,9 +24,9 @@ function dual(noPath: string, enPath: string, freq: SitemapEntry['changeFrequenc
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: SitemapEntry[] = [
-    ...dual('', '', 'weekly', 1),
+    ...dual('', '', 'weekly', 1, new Date('2026-12-30')),
     ...dual('/om-oss', '/about', 'monthly', 0.8),
-    ...dual('/tjenester', '/services', 'monthly', 0.9),
+    ...dual('/tjenester', '/services', 'monthly', 0.9, new Date('2026-12-30')),
     ...dual('/tjenester/webdesign', '/services/web-design', 'monthly', 0.8),
     ...dual('/tjenester/webflow', '/services/webflow', 'monthly', 0.8),
     ...dual('/tjenester/shopify', '/services/shopify', 'monthly', 0.8, new Date('2026-12-23')),

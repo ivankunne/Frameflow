@@ -49,7 +49,7 @@ export default function SeoGuideSections({ content: { pricing, choose, local } }
         </div>
         <p className="mt-10 max-w-[62ch] text-lg leading-relaxed">
           {local.guidePrefix}
-          <Link href={{ pathname: '/blogg/[slug]', params: { slug: 'lokal-seo-bergen-guide-2025' } }} className={inline}>{local.guideLink}</Link>
+          <Link href={{ pathname: '/blogg/[slug]', params: { slug: 'lokal-seo-bergen-guide' } }} className={inline}>{local.guideLink}</Link>
           {local.gbpPrefix}
           <Link href={{ pathname: '/blogg/[slug]', params: { slug: 'google-my-business-bergen-guide' } }} className={inline}>{local.gbpLink}</Link>
           {local.suffix}

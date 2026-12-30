@@ -1,14 +1,14 @@
 /** The one name each service goes by, in menus, cards, lists and links */
 export const serviceNames = {
   '/tjenester/webdesign': { no: 'Webdesign', en: 'Web design' },
+  '/tjenester/foto-og-videografi': { no: 'Foto og video', en: 'Photo and video' },
+  '/tjenester/seo': { no: 'SEO', en: 'SEO' },
   '/tjenester/webflow': { no: 'Webflow', en: 'Webflow' },
   '/tjenester/shopify': { no: 'Shopify', en: 'Shopify' },
-  '/tjenester/seo': { no: 'SEO', en: 'SEO' },
+  '/tjenester/branding': { no: 'Branding', en: 'Branding' },
+  '/tjenester/sosiale-medier': { no: 'Sosiale medier', en: 'Social media' },
   '/tjenester/markedsforing': { no: 'Markedsføring', en: 'Marketing' },
   '/tjenester/app-utvikling': { no: 'Apputvikling', en: 'App development' },
-  '/tjenester/foto-og-videografi': { no: 'Foto og video', en: 'Photo and video' },
-  '/tjenester/sosiale-medier': { no: 'Sosiale medier', en: 'Social media' },
-  '/tjenester/branding': { no: 'Branding', en: 'Branding' },
   '/tjenester/ai-automasjon': { no: 'AI-automasjon', en: 'AI automation' },
   '/tjenester/ai-seo': { no: 'AI SEO', en: 'AI SEO' },
 } as const
@@ -17,7 +17,7 @@ export type ServiceHref = keyof typeof serviceNames
 export const serviceHrefs = Object.keys(serviceNames) as ServiceHref[]
 
 /** What the quote form offers. The other services go under "annet", which names them in its description */
-export const quoteServiceHrefs = ['/tjenester/webdesign', '/tjenester/seo', '/tjenester/markedsforing', '/tjenester/foto-og-videografi', '/tjenester/branding'] as const satisfies readonly ServiceHref[]
+export const quoteServiceHrefs = ['/tjenester/webdesign', '/tjenester/foto-og-videografi', '/tjenester/seo', '/tjenester/branding', '/tjenester/markedsforing'] as const satisfies readonly ServiceHref[]
 export const OTHER_SERVICE = 'annet'
 
 /** The short id the quote form sends: "/tjenester/seo" is "seo" */

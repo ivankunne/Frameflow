@@ -8,7 +8,7 @@ type Props = { params: Promise<{ locale: string }> }
 
 const metaByLocale = {
   no: {
-    title: 'Om meg – Markedsføringsbyrå og webbyrå i Bergen | Frameflow',
+    title: 'Om meg – Webbyrå og markedsføringsbyrå i Bergen | Frameflow',
     description: 'Møt Ivan Kunne bak Frameflow – webbyrå og markedsføringsbyrå i Bergen. Webdesign, SEO, sosiale medier og branding. Én kontaktperson, full ansvarlighet.',
     keywords: ['markedsføringsbyrå Bergen', 'webbyrå Bergen', 'Ivan Kunne Frameflow', 'digitalbyrå Bergen'],
   },

@@ -47,6 +47,115 @@ export interface Project {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'ny-nettside-uten-a-miste-google',
+    title: 'Ny nettside? Slik beholder du plassen din på Google',
+    excerpt: 'En ny nettside kan koste deg besøk fra Google hvis de gamle adressene forsvinner. Her er det du må gjøre før, under og etter byttet.',
+    metaTitle: 'Ny nettside uten å miste plassen på Google | Frameflow',
+    category: 'Webdesign',
+    date: '30. desember 2026',
+    updatedAt: '2026-12-30',
+    readTime: '6 min',
+    relatedService: { href: '/tjenester/webdesign' },
+    image: { src: '/blog/ny-nettside-uten-a-miste-google.png', alt: 'En gammel nettadresse er strøket over, og en pil viser videre til den nye adressen' },
+    content: `
+Kort svar: **behold adressene du kan, og send resten videre til riktig ny side med en 301-videresending.** Ta også med deg innholdet som folk faktisk finner deg gjennom. Gjør du det, kan du bytte både design og plattform uten å begynne på nytt hos Google.
+
+Det er lett å glemme dette når alle er opptatt av hvordan den nye siden skal se ut. Så går den ut, den er fin, og noen uker senere ringer telefonen litt sjeldnere.
+
+## Hvorfor kan en ny nettside gi færre besøk?
+
+Google kjenner nettsiden din side for side. Hver adresse har bygget seg opp over tid, med innhold, lenker og søk den vises for.
+
+Når du bytter nettside, får sidene ofte nye adresser. «/tjenester/taktekking» blir til «/tak». For deg er det samme side. For Google er den gamle borte og den nye ukjent, med mindre du forteller at de hører sammen.
+
+De vanligste grunnene til at det går galt:
+
+- Gamle adresser gir feilmelding i stedet for å sende folk videre.
+- Alt sendes til forsiden, også sider som har en tydelig erstatning.
+- Tekster som folk fant deg gjennom, ble kuttet fordi designet skulle være «rent».
+- Den nye siden er fortsatt skjult for Google, fordi noen glemte å skru av sperren fra testperioden.
+
+## Før du bytter: finn sidene som betyr noe
+
+Åpne [Google Search Console](https://search.google.com/search-console) og se på resultatene for de siste tolv månedene. Der ser du hvilke sider som får klikk og visninger, og hva folk søkte etter. Har du ikke Search Console, sett det opp nå. Da rekker du å samle tall før byttet.
+
+Lag en liste over alle adressene på den gamle siden, og skriv hvor hver av dem skal:
+
+| Gammel side | Hva du gjør |
+|---|---|
+| Får besøk og skal være med videre | Behold adressen hvis du kan |
+| Får ny adresse | Send den til den nye siden |
+| To sider om det samme | Slå dem sammen, og send den ene til den andre |
+| Finnes ikke lenger, og har ingen erstatning | La den gi «ikke funnet» |
+
+Den tredje linjen har jeg brukt på min egen nettside. Jeg hadde en artikkel og en tjenesteside som begge handlet om SEO i Bergen, og de konkurrerte med hverandre på Google. Jeg samlet innholdet på tjenestesiden og sendte artikkelen dit.
+
+## Når du bygger: ta med det som virker
+
+Du kan endre designet så mye du vil. Vær mer forsiktig med dette på sidene som får besøk:
+
+- **Overskriften og sidetittelen.** De forteller Google hva siden handler om.
+- **Selve teksten.** Skriv den gjerne bedre, men ikke fjern svarene folk kom for å finne.
+- **Bilder med beskrivelser.** Ta med alt-tekstene.
+- **Lenkene mellom sidene.** Pass på at de viktigste sidene fortsatt er lette å finne.
+
+Du trenger ikke beholde alt. En side som ingen har besøkt på et år, og som ingen trenger, kan du trygt kutte.
+
+## Dagen du lanserer
+
+1. Slå på videresendingene. De skal være permanente, altså 301 eller 308.
+2. Test de viktigste gamle adressene. Kommer du rett til riktig side, uten omveier?
+3. Sjekk at nettsiden ikke er sperret for Google. Se etter «noindex» og innstillinger fra testperioden.
+4. Send inn det nye sidekartet i Search Console.
+5. Send skjemaene en ekte test. En nettside som ligger øverst på Google, hjelper lite hvis henvendelsene ikke kommer frem.
+
+Ikke lanser fredag ettermiddag. Du vil ha tid til å rette det du finner.
+
+## Hva er normalt etterpå?
+
+Litt opp og ned de første ukene er vanlig. Google må besøke sidene på nytt og forstå hva som har flyttet. For en vanlig bedriftsnettside tar det gjerne noen uker.
+
+Se på Search Console et par ganger i uken den første måneden. Faller én bestemt side mye, er det som regel en videresending som mangler, eller tekst som ble borte.
+
+La videresendingene stå. Google anbefaler [minst ett år](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes), og jeg ville aldri tatt dem bort. Folk har lagret lenkene dine, og andre nettsider peker til dem.
+
+## Spør den som skal lage nettsiden
+
+Bruker du et byrå, kan du stille disse spørsmålene før du skriver under:
+
+- Hvem lager listen over gamle og nye adresser?
+- Er videresendingene med i prisen?
+- Hvilke sider får vi besøk fra Google på i dag?
+- Hvem følger med de første ukene?
+
+Får du et uklart svar på det første, ville jeg spurt en gang til. Flere spørsmål finner du i [guiden til å velge webbyrå i Bergen](/blogg/webbyraa-bergen-guide).
+
+## Vanlige spørsmål om å bytte nettside
+
+### Mister jeg plassen på Google når jeg får ny nettside?
+
+Ikke hvis du beholder innholdet som virker og sender gamle adresser til riktig ny side. Regn likevel med små svingninger de første ukene.
+
+### Hva er en 301-videresending?
+
+Det er en permanent beskjed om at en side har flyttet. Den som åpner den gamle adressen, kommer rett til den nye, og Google forstår at de hører sammen.
+
+### Kan jeg sende alle gamle sider til forsiden?
+
+Helst ikke. Google kan behandle det som om siden ikke finnes. Send hver side til den som ligner mest, og la resten gi «ikke funnet».
+
+### Må jeg bytte domene når jeg får ny nettside?
+
+Nei. Behold domenet hvis du kan. Da er det mindre som endrer seg for både kundene dine og Google.
+
+## Skal du bytte nettside?
+
+Er du usikker på om det er på tide, kan du lese om [de 7 tegnene på at du trenger ny nettside](/blogg/trenger-ny-nettside-bergen) eller [sjekke siden din gratis](/nettsidesjekk).
+
+Når jeg lager en ny [nettside for bedrifter i Bergen](/tjenester/webdesign), er SEO med fra starten. [Ta kontakt](/kontakt), så ser vi sammen på hvilke sider du bør ta vare på.
+    `.trim(),
+  },
+  {
     slug: 'lage-nettside-med-ai',
     title: 'Lage nettside med AI: Når holder det, og når trenger du et byrå?',
     excerpt: 'Du kan lage en nettside med AI på en kveld. Her er hva du får, hva som mangler, og fem ting du må sjekke før du publiserer.',
@@ -96,7 +205,7 @@ Sjekk alt som ligner fakta. AI kan fylle tomrom med kundesitater, tall og garant
 
 Nei, ikke fordi de er laget med AI. Google skriver at [bruk av AI ikke gir noen spesiell fordel i søk](https://developers.google.com/search/blog/2023/02/google-search-and-ai-content), og at det avgjørende er om innholdet er nyttig for den som leser.
 
-Det Google derimot slår ned på, er [masseproduserte sider som er laget for å påvirke rangeringen](https://developers.google.com/search/docs/essentials/spam-policies), uansett om de er skrevet av folk eller maskiner. Femti nesten like sider med hvert sitt stedsnavn er altså en dårlig idé. Fem sider som svarer skikkelig på det kundene lurer på, er en god en. Mer om det lokale arbeidet finner du i [guiden til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide-2025).
+Det Google derimot slår ned på, er [masseproduserte sider som er laget for å påvirke rangeringen](https://developers.google.com/search/docs/essentials/spam-policies), uansett om de er skrevet av folk eller maskiner. Femti nesten like sider med hvert sitt stedsnavn er altså en dårlig idé. Fem sider som svarer skikkelig på det kundene lurer på, er en god en. Mer om det lokale arbeidet finner du i [guiden til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide).
 
 ## Fem ting du må sjekke før du publiserer
 
@@ -179,7 +288,7 @@ Mange bedrifter velger [Webflow i Bergen](/tjenester/webflow) fordi de får prof
 
 [SEO i Bergen](/tjenester/seo) handler om å bli funnet når noen søker etter det du tilbyr *her*. For Vestland-bedrifter utenfor byen betyr det ofte: Google Business Profile, tydelig adresse/NAP, og innhold som speiler hvor du faktisk holder til – ikke bare «vi er landsdekkende».
 
-Har du allerede en side, er lokal SEO ofte raskere å forbedre enn å bygge merkevare fra null. Se også [guiden til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide-2025).
+Har du allerede en side, er lokal SEO ofte raskere å forbedre enn å bygge merkevare fra null. Se også [guiden til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide).
 
 ### 3. Branding som folk husker
 
@@ -274,7 +383,7 @@ Har du fått nye tjenester, ny profil eller flyttet posisjon i markedet siden ne
 
 Kjenner du deg igjen i **ett eller to** av punktene, er det ofte nok å fikse akkurat de tingene. Kjenner du deg igjen i **tre eller flere** – særlig tregt, ikke mobilvennlig og usynlig på Google samtidig – lønner det seg som regel å bygge nytt fra bunnen. Å lappe på et gammelt fundament blir fort dyrere enn å gjøre det riktig én gang.
 
-Skal du bygge nytt, tar min [steg-for-steg-guide til å lage en nettside](/blogg/lage-nettside-steg-for-steg-guide-2026) deg gjennom prosessen, og [prisoversikten for nettsider i Bergen](/blogg/nettside-pris-bergen) viser hva du kan forvente å betale. Er du usikker på hvem som skal gjøre jobben, hjelper [guiden til å velge riktig webbyrå](/blogg/webbyraa-bergen-guide) deg å stille de riktige spørsmålene.
+Skal du bygge nytt, bør du vite hvordan du [beholder plassen på Google](/blogg/ny-nettside-uten-a-miste-google). Min [steg-for-steg-guide til å lage en nettside](/blogg/lage-nettside-steg-for-steg-guide) tar deg gjennom prosessen, og [prisoversikten for nettsider i Bergen](/blogg/nettside-pris-bergen) viser hva du kan forvente å betale. Er du usikker på hvem som skal gjøre jobben, hjelper [guiden til å velge riktig webbyrå](/blogg/webbyraa-bergen-guide) deg å stille de riktige spørsmålene.
 
 ## Hva nå?
 
@@ -303,7 +412,7 @@ En standard bedriftsnettside tar typisk tre til seks uker fra oppstart til lanse
   },
   {
     slug: 'ai-automasjon-oppgaver-bergen',
-    title: '5 oppgaver Bergen-bedrifter kan automatisere med AI i 2026',
+    title: '5 oppgaver Bergen-bedrifter kan automatisere med AI',
     excerpt: 'Bruker du timer på e-post, oppfølging og manuell registrering? Her er 5 oppgaver Bergen-bedrifter kan automatisere med AI – og hva du faktisk sparer på det.',
     metaTitle: '5 oppgaver Bergen-bedrifter kan automatisere med AI',
     category: 'AI-automasjon',
@@ -384,7 +493,7 @@ Nei. Godt bygde automasjoner håndterer det rutinepregede og sender alt som krev
   },
   {
     slug: 'seo-eller-google-ads-bergen',
-    title: 'SEO eller Google Ads: Hva lønner seg for Bergen-bedrifter i 2026?',
+    title: 'SEO eller Google Ads: Hva lønner seg for Bergen-bedrifter?',
     excerpt: 'SEO gir varige resultater, Google Ads gir raske. Men hva passer din Bergen-bedrift? Jeg sammenligner kostnad, tid og avkastning – og når du bør kombinere dem.',
     metaTitle: 'SEO eller Google Ads i Bergen? Slik velger du riktig',
     category: 'Markedsføring',
@@ -417,7 +526,7 @@ SEO lønner seg best når:
 - Du vil ha lavere kostnad per kunde over tid
 - Du har tålmodighet til å vente 3–6 måneder på full effekt
 
-For lokale bedrifter er det som regel **lokal SEO** som gir mest igjen. Vil du forstå hvordan det fungerer i praksis, tar min [komplette guide til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide-2025) deg gjennom stegene – eller les mer om hvordan jeg jobber med [SEO for Bergen-bedrifter](/tjenester/seo).
+For lokale bedrifter er det som regel **lokal SEO** som gir mest igjen. Vil du forstå hvordan det fungerer i praksis, tar min [komplette guide til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide) deg gjennom stegene – eller les mer om hvordan jeg jobber med [SEO for Bergen-bedrifter](/tjenester/seo).
 
 ## Når Google Ads gir mest
 
@@ -479,10 +588,10 @@ Har du begrenset budsjett, anbefaler jeg som regel å prioritere lokal SEO for d
     `.trim(),
   },
   {
-    slug: 'lage-nettside-steg-for-steg-guide-2026',
-    title: 'Slik lager du en profesjonell nettside i 2026: en komplett steg-for-steg guide',
+    slug: 'lage-nettside-steg-for-steg-guide',
+    title: 'Slik lager du en profesjonell nettside: en komplett steg-for-steg guide',
     excerpt: 'Skal du lage ny nettside? Slik går prosessen steg for steg – fra planlegging og innhold til webdesign, SEO og lansering. En praktisk guide for bedrifter.',
-    metaTitle: 'Lage nettside: steg-for-steg guide 2026 | Frameflow',
+    metaTitle: 'Lage nettside: steg-for-steg guide | Frameflow',
     category: 'Webdesign',
     date: '19. juni 2026',
     updatedAt: '2026-06-19',
@@ -541,7 +650,7 @@ Usikker på valget? Min [komplette guide til Webflow](/blogg/webflow-bergen) sam
 
 SEO er ikke noe du legger på til slutt – det er en del av selve fundamentet. Sørg for ren kode, rask lastetid, gjennomtenkt sidestruktur, unike metatitler og metabeskrivelser, alt-tekst på bilder og strukturert data.
 
-For lokale bedrifter er lokal SEO ofte det som gir flest henvendelser. Min [steg-for-steg-guide til lokal SEO](/blogg/lokal-seo-bergen-guide-2025) viser hvordan du kommer øverst på Google i ditt område uten å betale for annonser. En nettside som er [bygget for SEO fra starten](/tjenester/seo) er alltid billigere enn å reparere en som ikke er det.
+For lokale bedrifter er lokal SEO ofte det som gir flest henvendelser. Min [steg-for-steg-guide til lokal SEO](/blogg/lokal-seo-bergen-guide) viser hvordan du kommer øverst på Google i ditt område uten å betale for annonser. En nettside som er [bygget for SEO fra starten](/tjenester/seo) er alltid billigere enn å reparere en som ikke er det.
 
 ## Steg 7: Test, lanser og følg opp
 
@@ -584,9 +693,9 @@ Les mer om hvordan jeg jobber med [webdesign i Bergen](/tjenester/webdesign), el
   },
   {
     slug: 'webflow-bergen',
-    title: 'Webflow i Bergen: Komplett guide til fordeler, pris og prosess (2026)',
+    title: 'Webflow i Bergen: Komplett guide til fordeler, pris og prosess',
     excerpt: 'Vurderer du Webflow i Bergen? Her er hva Webflow er, fordelene for bedrifter, hva det koster – og hvordan jeg bygger nettsider som rangerer i Google.',
-    metaTitle: 'Webflow Bergen: guide, fordeler og pris 2026 | Frameflow',
+    metaTitle: 'Webflow Bergen: guide, fordeler og pris | Frameflow',
     category: 'Webdesign',
     date: '8. juni 2026',
     updatedAt: '2026-06-08',
@@ -640,7 +749,7 @@ Prisen avhenger av omfang, antall sider og hvor skreddersydd designet skal være
 - Større nettside med CMS og blogg: 70 000 – 150 000 kr
 - Webflow-lisens og hosting: ca. 200 – 500 kr/mnd avhengig av plan
 
-Vil du ha et fullstendig bilde av hva en nettside koster i Bergen generelt, har jeg skrevet en egen [prisguide for webdesign i Bergen](/blogg/hva-koster-webdesign-bergen-prisguide-2025) som går dypere inn i hva som påvirker prisen.
+Vil du ha et fullstendig bilde av hva en nettside koster i Bergen generelt, har jeg skrevet en egen [prisguide for nettsider i Bergen](/blogg/nettside-pris-bergen) som går dypere inn i hva som påvirker prisen.
 
 ## Webflow og SEO – en sterk kombinasjon
 
@@ -682,7 +791,7 @@ For de fleste Bergen-bedrifter er Webflow det enkleste valget: profesjonelt resu
 
 Webflow gir bedrifter i Bergen en nettside som er rask, sikker og enkel å eie – uten kompromiss på design eller synlighet i søk. Vil du vite om det passer for ditt prosjekt?
 
-Les mer om min [Webflow-utvikling i Bergen](/tjenester/webflow), eller [ta kontakt](/kontakt) for en uforpliktende prat. Skal du lage nettside fra bunnen, går min [steg-for-steg guide til å lage en nettside](/blogg/lage-nettside-steg-for-steg-guide-2026) gjennom hele prosessen – og lurer du fortsatt på hvilken plattform som passer best, gir [min guide til å velge webbyrå i Bergen](/blogg/webbyraa-bergen-guide) deg spørsmålene du bør stille før du bestemmer deg.
+Les mer om min [Webflow-utvikling i Bergen](/tjenester/webflow), eller [ta kontakt](/kontakt) for en uforpliktende prat. Skal du lage nettside fra bunnen, går min [steg-for-steg guide til å lage en nettside](/blogg/lage-nettside-steg-for-steg-guide) gjennom hele prosessen – og lurer du fortsatt på hvilken plattform som passer best, gir [min guide til å velge webbyrå i Bergen](/blogg/webbyraa-bergen-guide) deg spørsmålene du bør stille før du bestemmer deg.
     `.trim(),
   },
   {
@@ -871,9 +980,9 @@ Vil du vite om Google Ads er riktig for din Bergen-bedrift? [Ta kontakt med Fram
   },
   {
     slug: 'webbyraa-bergen-guide',
-    title: 'Webbyrå i Bergen: Slik velger du riktig webbyrå for din bedrift i 2026',
+    title: 'Webbyrå i Bergen: Slik velger du riktig webbyrå for din bedrift',
     excerpt: 'Ikke alle webbyrå i Bergen er like. Her er spørsmålene du må stille – og hva som skiller et godt byrå fra et som bare leverer en pen nettside ingen finner.',
-    metaTitle: 'Webbyrå i Bergen: Slik velger du riktig byrå i 2026',
+    metaTitle: 'Webbyrå i Bergen: Slik velger du riktig byrå',
     category: 'Webdesign',
     date: '12. mai 2026',
     updatedAt: '2026-09-23',
@@ -957,8 +1066,8 @@ Vil du ha en uforpliktende prat om hva slags nettside som passer din bedrift? Se
 `,
   },
   {
-    slug: 'lokal-seo-bergen-guide-2025',
-    title: 'Lokal SEO i Bergen: Den komplette guiden til å rangere på Google i 2026',
+    slug: 'lokal-seo-bergen-guide',
+    title: 'Lokal SEO i Bergen: Den komplette guiden til å rangere på Google',
     excerpt: 'Lær hvordan du får Bergen-bedriften din øverst på Google uten å betale for annonser. En steg-for-steg guide til lokal SEO som faktisk virker.',
     metaTitle: 'Slik rangerer du på Google i Bergen – guide til lokal SEO',
     category: 'SEO',
@@ -1071,7 +1180,7 @@ For Bergen-bedrifter: vis at dere er lokale. Inkluder adressen tydelig på siden
 
 Ferdigmaler: 5 000–15 000 kr. Frilanser: 15 000–50 000 kr. Lokalt byrå: 30 000–120 000 kr.
 
-Min anbefaling: ikke se på nettside som en kostnad, men som en investering. En nettside som genererer én ekstra kunde i måneden er raskt nedbetalt. For en full [prisoversikt for Bergen-markedet](/blogg/nettside-pris-bergen) og hvordan du [beregner avkastningen (ROI)](/blogg/hva-koster-webdesign-bergen-prisguide-2025) på en ny nettside, har jeg egne guider.
+Min anbefaling: ikke se på nettside som en kostnad, men som en investering. En nettside som genererer én ekstra kunde i måneden er raskt nedbetalt. Jeg har samlet [prisene i Bergen og et enkelt regnestykke for når nettsiden er nedbetalt](/blogg/nettside-pris-bergen) i en egen guide.
 
 Er du klar for å oppgradere din [digitale tilstedeværelse i Bergen](/tjenester/webdesign)? Jeg tilbyr gratis konsultasjon der jeg ser på din nåværende nettside og gir konkrete forbedringsforslag.
     `.trim(),
@@ -1122,59 +1231,100 @@ Legg inn dine egne spørsmål og svar proaktivt om parkering, betaling og bookin
 
 Inkonsekvens mellom GBP og nettstedet, ignorerte innsiktsdata, og glemte sekundærkategorier er de tre vanligste fellene.
 
-GBP er bare én brikke i det større bildet – se hele min [guide til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide-2025) for å forstå hvordan delene henger sammen. Ta gjerne kontakt med Frameflow for en gratis gjennomgang av din [Google Business-profil og lokal SEO](/tjenester/seo). En solid [nettside i Bergen](/tjenester/webdesign) forsterker effekten av en optimalisert GBP-profil betraktelig.
+GBP er bare én brikke i det større bildet – se hele min [guide til lokal SEO i Bergen](/blogg/lokal-seo-bergen-guide) for å forstå hvordan delene henger sammen. Ta gjerne kontakt med Frameflow for en gratis gjennomgang av din [Google Business-profil og lokal SEO](/tjenester/seo). En solid [nettside i Bergen](/tjenester/webdesign) forsterker effekten av en optimalisert GBP-profil betraktelig.
     `.trim(),
   },
   {
     slug: 'nettside-pris-bergen',
-    title: 'Hva koster en nettside i Bergen? Komplett prisoversikt for 2026',
-    excerpt: 'Usikker på hva du bør betale for en ny nettside? Jeg bryter ned prisene for Bergen-markedet – fra enkle nettsteder til skreddersydde løsninger.',
+    title: 'Hva koster en nettside i Bergen? Priser for 2027',
+    excerpt: 'Hva du bør betale for en ny nettside, hva den koster å ha etterpå, og et enkelt regnestykke som viser når den har betalt seg selv.',
     category: 'Webdesign',
     date: '20. februar 2026',
-    updatedAt: '2026-09-23',
-    readTime: '6 min',
-    metaTitle: 'Hva koster nettside i Bergen? Komplett prisoversikt 2026',
+    updatedAt: '2026-12-30',
+    readTime: '7 min',
+    metaTitle: 'Hva koster en nettside i Bergen? Priser for 2027',
     relatedService: { href: '/tjenester/webdesign' },
     image: { src: '/blog/nettside-pris-bergen.png', alt: 'Illustrasjon av prisoversikt og nettsideelementer for bedriftsnettsider' },
     content: `
-Kort svar: **en bedriftsnettside i Bergen koster typisk fra ca. 15 000 kr for en enkel løsning, 35 000–120 000 kr hos et lokalt byrå, og mer for e-handel eller komplekse systemer.** Hos [Frameflow](/tjenester/webdesign) starter webdesign fra 15 000 kr eks. mva. med fast pris – under ser du hva som driver forskjellen.
+Kort svar: **en bedriftsnettside i Bergen koster som regel fra 15 000 kr for en enkel løsning og 35 000–120 000 kr for en større nettside fra et byrå.** Nettbutikker og mer kompliserte løsninger koster mer. Hos [Frameflow](/tjenester/webdesign) starter webdesign på 15 000 kr uten mva., til fast pris.
 
-## Hvorfor varierer nettside-priser så mye?
+## Hva koster en nettside i Bergen?
 
-«Hva koster en nettside?» er litt som å spørre «hva koster en bil?» Svaret er alt fra 50 000 til 2 millioner kroner. For Bergen-bedrifter er det viktig å forstå hva du faktisk betaler for.
+| Løsning | Vanlig pris | Passer for |
+|---|---|---|
+| Gjør det selv, med mal | 0–⁠15 000 kr | Deg som har god tid og få krav |
+| Frilanser | 15 000–⁠45 000 kr | En enkel nettside med få sider |
+| Byrå | 35 000–⁠120 000 kr | Bedrifter som skal få kunder fra nettsiden |
+| Nettbutikk eller spesialløsning | Fra 100 000 kr | Mange produkter, innlogging eller egne systemer |
 
-## Prisoversikt: Nettsider i Bergen 2026
+Tallene er omtrentlige og gjelder markedet generelt. Hos meg starter en bedriftsnettside på 15 000 kr og en [nettbutikk i Shopify](/tjenester/shopify) på 20 000 kr, begge uten mva.
 
-### Ferdigmaler og selvbetjening: 0–15 000 kr
+## Hva er det som gjør en nettside dyrere?
 
-Plattformer som Squarespace, Wix og WordPress.com lar deg lage en nettside selv. Begrenset tilpasning, dårligere ytelse og SEO enn skreddersydde løsninger – og du bruker mye av din egen tid.
+- **Antall sider.** Fem sider tar kortere tid enn tjue.
+- **Designet.** En mal er billigere enn noe som er tegnet for deg.
+- **Funksjoner.** Booking, betaling, innlogging og flere språk tar tid å bygge.
+- **Innholdet.** Har du tekst og bilder klare, sparer du penger. Må noen skrive og fotografere, må det med i prisen.
+- **SEO.** Spør om det er inkludert. En nettside som ingen finner, er dyr uansett hva den kostet.
 
-### Frilanser: 15 000–45 000 kr
+## Hva koster det å ha en nettside?
 
-En freelance webdesigner i Bergen kan lage en brukbar nettside. Kvaliteten varierer enormt – sjekk referanser og portefølje nøye.
+Prisen for å lage nettsiden er ikke hele regnestykket. Spør alltid hva den koster etterpå:
 
-### Lokalt markedsføringsbyrå i Bergen: 35 000–120 000 kr
+- **Domene:** som regel noen hundrelapper i året for en .no-adresse.
+- **Hosting eller plattform:** Webflow koster typisk 200–500 kr i måneden. Shopify starter på rundt 300 kr.
+- **Vedlikehold:** alt fra null, hvis du gjør det selv, til en fast månedspris hos den som laget siden.
 
-Her begynner nettsider å jobbe for deg. Inkluderer skreddersydd design, innebygd lokal SEO, konverteringsoptimalisert struktur og løpende support.
+Sørg også for at domenet står i bedriftens navn, og at du får med deg alt hvis du bytter leverandør.
 
-### Enterprise og e-handel: 100 000 kr+
+## Når har nettsiden betalt seg selv?
 
-Store e-handelssider, kundeportaler og komplekse webapplikasjoner.
+Du trenger bare to tall: hva nettsiden koster, og hva du sitter igjen med på en ny kunde.
 
-## Hva påvirker prisen?
+La oss si at en håndverker betaler 45 000 kr for nettsiden og tjener 5 000 kr på en vanlig jobb etter at utgiftene er trukket fra. Da er nettsiden nedbetalt etter ni jobber. Kommer det én ny kunde i måneden fra Google, tar det ni måneder. Kommer det tre, tar det tre måneder.
 
-Antall sider, om du bruker mal eller skreddersydd design, funksjoner som booking og nettbutikk, og om innhold og tekst er inkludert.
+Bruk det du tjener, ikke det kunden betaler. Ellers ser regnestykket mye bedre ut enn det er.
 
-## Hva er nettside-investeringen verdt?
+Går det ikke opp, bør du velge noe enklere. Har du allerede flere kunder enn du rekker over, trenger du kanskje ikke ny nettside i det hele tatt.
 
-Prisen forteller deg hva du betaler – men ikke hva du faktisk får tilbake. For å forstå hvordan du beregner avkastning og hvilke Bergen-bedrifter som typisk ser best ROI, se min guide til [nettside-investering og ROI for Bergen-bedrifter](/blogg/hva-koster-webdesign-bergen-prisguide-2025).
+## Slik sammenligner du tilbud
 
-Hos Frameflow inkluderer jeg alltid strategisk gjennomgang, [skreddersydd webdesign](/tjenester/webdesign), [lokal SEO](/tjenester/seo), Google Analytics og 30 dagers gratis support etter lansering.
+To tilbud på en nettside kan inneholde helt forskjellige ting. Spør om dette før du velger:
+
+- Hvor mange sider er med, og hvem skriver teksten?
+- Er SEO inkludert, og hva betyr det i praksis?
+- Kan jeg endre tekst og bilder selv?
+- Hva skjer hvis jeg vil ha noe mer underveis?
+- Hva koster nettsiden hver måned etter lansering?
+
+I [guiden til å velge webbyrå i Bergen](/blogg/webbyraa-bergen-guide) finner du flere spørsmål. Har du en nettside fra før, bør du også lese hvordan du [bytter uten å miste plassen på Google](/blogg/ny-nettside-uten-a-miste-google).
+
+## Vanlige spørsmål om pris på nettside
+
+### Hva koster en enkel nettside for en liten bedrift?
+
+Hos meg starter en bedriftsnettside på 15 000 kr uten mva. Du får en fast pris før jeg begynner, så du vet hva du skal betale.
+
+### Er det billigere å bruke en frilanser enn et byrå?
+
+Ofte, ja. En frilanser tar typisk 15 000–45 000 kr, mens et byrå gjerne ligger på 35 000–120 000 kr. Se på hva som er inkludert, og hvem som faktisk gjør jobben, før du sammenligner prisene.
+
+### Kan jeg lage nettsiden gratis selv?
+
+Du kan lage et utkast gratis. Vil du ha siden på din egen adresse, må du regne med å betale for domene og abonnement.
+
+### Hvor lang tid tar det å lage en nettside?
+
+Som regel 3–6 uker fra vi setter i gang. Det kommer an på hvor stor den er, og hvor raskt tekst og bilder er klare.
+
+## Vil du vite hva din koster?
+
+[Be om et tilbud](/tilbud) og fortell kort hva du trenger, så får du en fast pris innen 24 timer. Er du usikker på om du trenger noe nytt, kan du først [sjekke nettsiden din gratis](/nettsidesjekk).
     `.trim(),
   },
   {
     slug: 'sosiale-medier-strategi-bergen-bedrifter',
-    title: 'Sosiale medier for Bergen-bedrifter: Strategien som faktisk gir resultater i 2026',
+    title: 'Sosiale medier for Bergen-bedrifter: Strategien som faktisk gir resultater',
     excerpt: 'Å poste tilfeldig på Instagram holder ikke lenger. Lær den sosiale medier-strategien som fungerer for lokale bedrifter i Bergen – med konkrete eksempler.',
     category: 'Sosiale medier',
     date: '12. februar 2026',
@@ -1397,8 +1547,8 @@ Vil du vite mer om hvorfor kvalitetsinnhold faktisk gir flere kunder, ikke bare 
     `.trim(),
   },
   {
-    slug: 'digital-markedsforing-bergen-5-kanaler-2025',
-    title: 'Digital markedsføring i Bergen: De 5 viktigste kanalene for lokale bedrifter i 2026',
+    slug: 'digital-markedsforing-bergen-5-kanaler',
+    title: 'Digital markedsføring i Bergen: De 5 viktigste kanalene for lokale bedrifter',
     excerpt: 'Med begrenset tid og budsjett må Bergen-bedrifter velge riktige markedsføringskanaler. Her er de fem som gir mest igjen for lokale Bergen-bedrifter.',
     category: 'Markedsføring',
     date: '15. januar 2026',
@@ -1444,140 +1594,8 @@ Lurer du på hvor du bør starte for din spesifikke bedrift? Se mine [tjenester 
     `.trim(),
   },
   {
-    slug: 'hva-koster-webdesign-bergen-prisguide-2025',
-    title: 'Nettside-investering i Bergen: Hva gir webdesign deg tilbake i ROI?',
-    excerpt: 'En nettside er ikke en utgift – det er en investering. Jeg viser Bergen-bedrifter hvordan de beregner ROI på webdesign og hva som faktisk driver avkastning.',
-    category: 'Webdesign',
-    date: '10. mars 2026',
-    updatedAt: '2026-03-10',
-    readTime: '6 min',
-    metaTitle: 'Nettside ROI Bergen: Hva gir webdesign deg tilbake?',
-    relatedService: { href: '/tjenester/webdesign' },
-    image: { src: '/blog/hva-koster-webdesign-bergen-prisguide-2025.png', alt: 'Illustrasjon av nettsideinvestering og webdesignelementer med avkastningsfokus' },
-    content: `
-## Nettside som investering – ikke utgift
-
-De fleste Bergen-bedrifter spør «hva koster en nettside?» – og jeg har en egen [prisoversikt for nettsider i Bergen](/blogg/nettside-pris-bergen) som svarer på akkurat det. Men det riktige spørsmålet er ofte: «hva gir nettsiden meg tilbake?»
-
-En nettside til 60 000 kr som genererer to nye kunder i måneden – hver verdt 5 000 kr – er nedbetalt på 6 måneder. Deretter tjener den penger hvert eneste år uten ekstra kostnad.
-
-En nettside til 10 000 kr som ingen finner og ingen konverterer, er bare en utgift.
-
-## Slik beregner du ROI på webdesign
-
-**Formel:** (Nye kunder fra nettside × Verdi per kunde) ÷ Nettsidekostnad × 100
-
-**Eksempel – Bergen håndverker:**
-- Nettsidekostnad: 55 000 kr
-- Gjennomsnittlig kundeorder: 12 000 kr
-- Nye kunder per måned fra nettside: 2
-- Månedlig inntekt fra nettside: 24 000 kr
-- Nedbetalt på: 2,3 måneder
-- Første år-ROI: over 5 000 %
-
-Er nettsiden et godt kjøp? For de aller fleste Bergen-bedrifter: ja, hvis den er riktig bygget.
-
-## Hva som faktisk driver avkastning fra nettsiden din
-
-### 1. Søkemotorsynlighet (lokal SEO)
-
-En nettside ingen finner er en nettside som ikke tjener penger. [Lokal SEO](/tjenester/seo) er det viktigste enkeltgrepet for å sikre at potensielle kunder faktisk havner på siden din.
-
-Bergen-bedrifter som rangerer i topp 3 på Google for relevante søk, kan forvente 30–50 % av all lokal søketrafikk på det søkeordet – gratis, måned etter måned.
-
-### 2. Konverteringsrate
-
-Det nytter lite å drive trafikk til en side som ikke konverterer. En profesjonelt designet nettside med tydelig CTA, sosialt bevis og rask lastetid konverterer 3–8 % av besøkende til leads. En dårlig side konverterer 0,5–1 %. Vil du vite hva som faktisk driver konvertering, har jeg brutt det ned i [seks elementer som gjør nettsiden til en salgsmaskin](/blogg/webdesign-bergen-nettside-som-konverterer).
-
-Differansen er enorm: 100 besøkende per dag gir enten 5 eller 80 leads i måneden.
-
-### 3. 24/7 salgsmaskin
-
-Nettsiden jobber mens du sover. En god nettside erstatter mange timer med manuell salgs- og markedsaktivitet. Prislistene, kundeanmeldelsene, kontaktskjemaet – alt er tilgjengelig uten at du løfter en finger.
-
-### 4. Tillit og troverdighet
-
-85 % av forbrukere sjekker en bedrifts nettside før de kjøper. En profesjonell, rask og oppdatert nettside bygger tillit og øker sannsynligheten for at en potensiell Bergen-kunde faktisk tar kontakt.
-
-## Hva er en realistisk tidshorisont for nedbetaling?
-
-| Nettside-type | Typisk nedbetaling |
-|---|---|
-| Enkel frilanserside (20 000 kr) | 2–4 måneder |
-| Profesjonell byrå-side (60 000 kr) | 3–8 måneder |
-| E-handel / kompleks (150 000+ kr) | 6–18 måneder |
-
-Dette forutsetter at nettsiden er SEO-optimalisert og designet for konvertering – ikke bare at den ser bra ut.
-
-## Hvilke Bergen-bedrifter får best ROI på webdesign?
-
-**Høyest ROI:**
-- Håndverkere og servicebransjen (høy kundeorder, lokal søkeintensjon)
-- Advokater, tannleger, regnskapsførere (høy margin, varige kundeforhold)
-- B2B-bedrifter med lang salgssyklus (nettsiden bygger tillit over tid)
-
-**Lavere ROI:**
-- Bedrifter som allerede har full kapasitet og ikke kan ta imot flere kunder
-- Bransjer uten lokal søkeetterspørsel på nett
-- Bedrifter uten ressurser til å følge opp nye leads
-
-## Min anbefaling
-
-Invester i en [nettside som er bygget for å rangere og konvertere](/tjenester/webdesign) – ikke bare se bra ut. En nettside uten SEO og konverteringsdesign er som et utstillingsvindu i en gate uten trafikk: vakker, men ulønnsom.
-
-Hos Frameflow bygger jeg nettsider der avkastning er målet fra dag én. [Ta kontakt](/kontakt) for en gratis gjennomgang av hva din Bergen-bedrift kan forvente i ROI fra en ny nettside.
-    `.trim(),
-  },
-  {
-    slug: 'beste-markedsforingsbyraa-bergen-2025',
-    title: 'Markedsføringsbyrå i Bergen: Slik velger du riktig partner i 2026',
-    excerpt: 'Ikke alle byråer i Bergen passer for alle bedrifter. Her er hva du bør se etter – og spørre om – når du velger markedsføringsbyrå i Bergen.',
-    category: 'Markedsføring',
-    date: '5. april 2026',
-    updatedAt: '2026-04-05',
-    readTime: '7 min',
-    metaTitle: 'Markedsføringsbyrå Bergen: Slik velger du riktig partner',
-    relatedService: { href: '/tjenester/markedsforing' },
-    image: { src: '/blog/beste-markedsforingsbyraa-bergen-2025.png', alt: 'Illustrasjon av vekstresultater og kundeanmeldelser for et markedsføringsbyrå, med ett verifisert valg' },
-    content: `
-## Å velge riktig byrå er avgjørende
-
-Bergen har et voksende marked av digitale byråer og frilanser. Valget du tar her kan ha stor innvirkning på veksten din – i begge retninger. Her er hva jeg mener du bør se etter.
-
-## 1. Spesialisering vs. bredde
-
-Noen byråer er dypt spesialiserte (f.eks. kun SEO, kun Meta-annonser). Andre, som Frameflow, tilbyr helhetlige løsninger under ett tak – [webdesign](/tjenester/webdesign), [SEO](/tjenester/seo), [branding](/tjenester/branding), [foto](/tjenester/foto-og-videografi) og [sosiale medier](/tjenester/sosiale-medier). Spørsmålet er: hva trenger du mest?
-
-Hvis du trenger en komplett digital tilstedeværelse bygget opp fra bunnen, er ett byrå som kan håndtere alt ofte mer effektivt enn å koordinere mellom fire leverandører.
-
-## 2. Hvem gjør faktisk jobben?
-
-Dette er et kritisk spørsmål. Mange byråer selger prosjektet via erfarne folk – og leverer via juniorer eller outsourcer arbeidet. Spør direkte: "Hvem vil jobbe på kontoen min dag til dag?"
-
-Hos Frameflow er svaret alltid: Ivan. Én person, full ansvarlighet.
-
-## 3. Kjenner de Bergen-markedet?
-
-Lokal kunnskap gir konkurransefortrinn. Et byrå som forstår Bergen-mentaliteten, vet hvilke kanaler som funker for lokale bedrifter, og har referanser fra Bergen-kunder, er verdt mer enn et oslobyrå som behandler Bergen som et generisk marked.
-
-## 4. Transparente priser og tydelige leveranser
-
-Unngå byråer som ikke kan gi deg et konkret tilbud uten ukesvis med "analyse". Et godt byrå skal kunne gi deg en fast pris og tydelige leveranser etter en innledende samtale.
-
-## 5. Resultater – ikke aktivitet
-
-Spør om konkrete resultater: Rangerer de nettsidene sine kunder på Google? Kan de vise til økt trafikk, leads eller salg? Aktivitet (antall innlegg, timer brukt) er ikke det samme som resultater.
-
-## Hva Frameflow tilbyr Bergen-bedrifter
-
-Frameflow er et lite byrå med én kontaktperson, fast pris, fornøydgaranti og dyp lokalkunnskap om Bergen. Jeg tar på meg 2–3 nye prosjekter i måneden – og prioriterer bedrifter jeg tror jeg kan hjelpe til å vokse.
-
-Se hva jeg tilbyr på mine [tjenestesider](/tjenester), eller book en gratis samtale og se om jeg passer for deg.
-    `.trim(),
-  },
-  {
-    slug: 'app-utvikling-pris-bergen-2026',
-    title: 'Hva koster apputvikling i Bergen? Komplett prisguide 2026',
+    slug: 'app-utvikling-pris-bergen',
+    title: 'Hva koster apputvikling i Bergen? Komplett prisguide',
     excerpt: 'Prisen på en app varierer enormt – fra 45 000 kr for en MVP til 500 000+ for fullskala løsninger. Her er hva som påvirker prisen og hva du får for pengene.',
     category: 'Apputvikling',
     date: '8. mai 2026',

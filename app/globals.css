@@ -208,6 +208,7 @@ body {
   .hero-copy.hero-copy h1 { font-size: 10.5svh; }
   .hero-copy.hero-copy > div { margin-top: 0.75rem; max-width: 32rem; }
   .hero-copy.hero-copy p { font-size: 0.95rem; }
+  .hero-review.hero-review { display: none; }
   .hero-copy.hero-copy p + div, .hero-copy.hero-copy ul { margin-top: 0.75rem; }
   .hero-copy.hero-copy ul { font-size: 0.85rem; column-gap: 0.9rem; }
   .world-grid.world-grid { grid-template: 1fr / 2fr 3fr; align-items: center; gap: 1.5rem; padding-block: 5rem 1rem; }

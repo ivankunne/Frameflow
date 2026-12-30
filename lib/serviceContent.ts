@@ -370,7 +370,7 @@ export const seo: Record<'no' | 'en', ServiceContent> = {
       { href: '/tjenester/ai-seo' },
     ],
     relatedProjectSlug: 'betlehem',
-    relatedBlogSlug: 'lokal-seo-bergen-guide-2025',
+    relatedBlogSlug: 'lokal-seo-bergen-guide',
     pricingFrom: '4 500 kr/mnd',
     pricingUnit: 'per måned, eks. mva · ingen bindingstid',
     pricingFactors: [
@@ -423,7 +423,7 @@ export const seo: Record<'no' | 'en', ServiceContent> = {
       { href: '/tjenester/ai-seo' },
     ],
     relatedProjectSlug: 'betlehem',
-    relatedBlogSlug: 'lokal-seo-bergen-guide-2025',
+    relatedBlogSlug: 'lokal-seo-bergen-guide',
     pricingFrom: 'NOK 4,500/mo',
     pricingUnit: 'per month, excl. VAT · no lock-in',
     pricingFactors: [
@@ -478,7 +478,7 @@ export const appUtvikling: Record<'no' | 'en', ServiceContent> = {
       { href: '/tjenester/webdesign' },
       { href: '/tjenester/foto-og-videografi' },
     ],
-    relatedBlogSlug: 'app-utvikling-pris-bergen-2026',
+    relatedBlogSlug: 'app-utvikling-pris-bergen',
     pricingFrom: '45 000 kr',
     faqs: [
       { q: 'Hva koster det å lage en app?', a: 'Apputvikling hos Frameflow starter fra 45 000 kr for en MVP, altså en enkel første versjon du kan teste på ekte brukere. Større løsninger priser jeg når jeg har forstått hva appen skal gjøre.' },
@@ -522,7 +522,7 @@ export const appUtvikling: Record<'no' | 'en', ServiceContent> = {
       { href: '/tjenester/webdesign' },
       { href: '/tjenester/foto-og-videografi' },
     ],
-    relatedBlogSlug: 'app-utvikling-pris-bergen-2026',
+    relatedBlogSlug: 'app-utvikling-pris-bergen',
     pricingFrom: 'NOK 45,000',
     faqs: [
       { q: 'How much does it cost to build an app?', a: 'App development at Frameflow starts from NOK 45,000 for an MVP, a simple first version you can test on real users. I price larger solutions once I have understood what the app should do.' },
@@ -849,6 +849,7 @@ export const markedsforing: Record<'no' | 'en', ServiceContent> = {
     faqs: [
       { q: 'Hva koster digital markedsføring fra et byrå i Bergen?', a: 'Løpende markedsføring starter fra 4 500 kr/mnd for én tjeneste, som SEO eller sosiale medier. Vil du ha webdesign, SEO og sosiale medier samlet, setter jeg opp en pris ut fra det du trenger. Den er fast, så du vet hva du betaler.' },
       { q: 'Hva gjør Frameflow annerledes enn andre markedsføringsbyrå i Bergen?', a: 'Du blir ikke sendt videre. Den som hører på deg i første samtale, er den som gjør jobben etterpå. Ingen juniorer og ingen outsourcing. Jeg kjenner Bergen, holder meg til fast pris og gir fornøydgaranti.' },
+      { q: 'Hvordan velger jeg riktig markedsføringsbyrå i Bergen?', a: 'Spør hvem som faktisk skal gjøre jobben, hva du får levert og hva det koster. Be om å se arbeid de har gjort for andre, og snakk gjerne med en av kundene. Et godt byrå kan gi deg en fast pris etter den første samtalen, og sier fra når du ikke trenger noe.' },
       { q: 'Trenger jeg alle tjenestene, eller kan jeg velge enkelttjenester?', a: 'Du velger akkurat det du trenger, om det er en ny logo eller hjelp i alle kanaler. De fleste begynner med det som gir raskest avkastning, og bygger videre derfra. Trenger du ikke noe, sier jeg det.' },
       { q: 'Hvor lenge tar det å se resultater fra digital markedsføring?', a: 'Google Ads og betalte annonser kan gi trafikk fra dag én. SEO tar som regel 3–6 måneder, og sosiale medier 2–3 måneder før det løsner. Jeg sier heller det nå enn at du blir skuffet senere.' },
       { q: 'Jobber du bare med Bergen-bedrifter?', a: 'Nei. Jeg bor og jobber i Bergen, og her er de fleste kundene mine. Men jeg jobber gjerne med bedrifter andre steder i Norge og i utlandet, som h-orbit i Amsterdam.' },
@@ -894,6 +895,7 @@ export const markedsforing: Record<'no' | 'en', ServiceContent> = {
     faqs: [
       { q: 'What does digital marketing from a Bergen agency cost?', a: 'Ongoing marketing starts from NOK 4,500/mo for one service, such as SEO or social media. If you want web design, SEO and social media together, I set a price based on what you need. It is fixed, so you know what you pay.' },
       { q: 'What makes Frameflow different from other marketing agencies in Bergen?', a: 'You are not passed on to someone else. The person who listens to you in the first call is the one who does the work afterwards. No juniors and no outsourcing. I know Bergen, stick to fixed prices and give a satisfaction guarantee.' },
+      { q: 'How do I choose the right marketing agency in Bergen?', a: 'Ask who will actually do the work, what you get and what it costs. Ask to see work they have done for others, and talk to one of the clients if you can. A good agency can give you a fixed price after the first call, and tells you when you do not need something.' },
       { q: 'Do I need all the services, or can I choose individual ones?', a: 'You choose exactly what you need, whether that is a new logo or help in every channel. Most people start with what gives the fastest return and build from there. If you do not need something, I will say so.' },
       { q: 'How long does it take to see results from digital marketing?', a: 'Google Ads and paid ads can bring traffic from day one. SEO usually takes 3–6 months, and social media 2–3 months before it gets going. I would rather tell you that now than have you disappointed later.' },
       { q: 'Do you only work with Bergen businesses?', a: 'No. I live and work in Bergen, and most of my clients are here. But I am happy to work with businesses elsewhere in Norway and abroad, such as h-orbit in Amsterdam.' },

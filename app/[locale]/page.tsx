@@ -19,14 +19,14 @@ type Props = { params: Promise<{ locale: string }> }
 
 const metaByLocale = {
   no: {
-    title: 'Frameflow – Markedsføringsbyrå og webbyrå i Bergen',
-    description: 'Frameflow er markedsføringsbyrå og webbyrå i Bergen. Jeg lager nettside, design, foto & video og branding. Ingen oppstartsgebyr – svar innen 24 timer.',
-    keywords: ['markedsføringsbyrå Bergen', 'webbyrå Bergen', 'webdesign Bergen', 'digital markedsføring Bergen', 'Frameflow Bergen'],
+    title: 'Webbyrå i Bergen – nettsider som blir funnet | Frameflow',
+    description: 'Frameflow er et webbyrå i Bergen. Jeg lager nettsider med SEO, foto og video, til fast pris fra 15 000 kr. Ingen oppstartsgebyr, og svar innen 24 timer.',
+    keywords: ['webbyrå Bergen', 'nettside Bergen', 'nettsider Bergen', 'webdesign Bergen', 'Frameflow Bergen'],
   },
   en: {
-    title: 'Frameflow – Digital agency in Bergen, Norway',
-    description: 'Frameflow is a digital agency in Bergen. I build websites, branding, photo & video and social media. No setup fee — reply within 24 hours.',
-    keywords: ['marketing agency Bergen', 'web agency Bergen Norway', 'web design Bergen', 'digital marketing Bergen', 'Frameflow'],
+    title: 'Web agency in Bergen – websites that get found | Frameflow',
+    description: 'Frameflow is a web agency in Bergen, Norway. I make websites with SEO, photo and video, at a fixed price from NOK 15,000. Reply within 24 hours.',
+    keywords: ['web agency Bergen Norway', 'website Bergen', 'web design Bergen', 'Frameflow'],
   },
 }
 
@@ -94,11 +94,11 @@ export default async function HomePage({ params }: Props) {
       <JsonLd data={faqSchema} />
       <SmoothScroll />
       <HomeStage />
+      <HomeClients />
       <HomeServices prices={prices} />
       <HomeCheck />
       <HomeAgency />
       <HomeProcess />
-      <HomeClients />
       <HomeFAQ />
     </>
   )
