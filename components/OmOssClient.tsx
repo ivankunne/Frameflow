@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
-import { CtaPanel, h2Class, PageHero, primaryButton, Section, tones, type Tone } from '@/components/ui/kit'
+import { Arrow, CtaPanel, h2Class, PageHero, primaryButton, Section, tones, type Tone } from '@/components/ui/kit'
 import { PHONE, PHONE_HREF, EMAIL, EMAIL_HREF, GOOGLE_PROFILE } from '@/lib/constants'
 
 export default function OmOssClient() {
@@ -18,7 +18,7 @@ export default function OmOssClient() {
       <ObjectStage>
       <PageHero tone="mint" label={t('label')} title={t('subtitle')} lead={t('description')} object="bryggen">
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-          <Link href="/kontakt" className={primaryButton('mint')}>{t('contact')}</Link>
+          <Link href="/kontakt" className={primaryButton('mint')}>{t('contact')}<Arrow /></Link>
           <Link href="/vestland" className="link-flow">{t('vestlandLink').replace(' →', '')}</Link>
         </div>
       </PageHero>
@@ -55,7 +55,7 @@ export default function OmOssClient() {
       </Section>
 
       <CtaPanel tone="ink" title={t('readyTitle')} text={t('readyDesc')}>
-        <Link href="/kontakt" className={primaryButton('ink')}>{t('readyBtn').replace(' →', '')}</Link>
+        <Link href="/kontakt" className={primaryButton('ink')}>{t('readyBtn').replace(' →', '')}<Arrow /></Link>
       </CtaPanel>
     </>
   )

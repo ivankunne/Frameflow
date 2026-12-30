@@ -77,6 +77,7 @@ export default async function SEOPage({ params }: Props) {
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/seo"
         label={c.label}
         title={c.title}
         description={c.description}

@@ -77,6 +77,7 @@ export default async function MarkedsforingPage({ params }: Props) {
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/markedsforing"
         label={c.label}
         title={c.title}
         description={c.description}

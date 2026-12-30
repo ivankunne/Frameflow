@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { OTHER_SERVICE, quoteServiceHrefs, serviceId, serviceName } from '@/lib/serviceNames'
 import ObjectStage from '@/components/ui/ObjectStage'
-import { fieldClass, labelClass, ObjectFigure, objectTone, rowStyle, Ticks } from '@/components/ui/kit'
+import { Arrow, fieldClass, labelClass, ObjectFigure, objectTone, rowStyle, Ticks } from '@/components/ui/kit'
 
 type Step = 1 | 2 | 3
 
@@ -105,21 +105,25 @@ export default function TilbudClient() {
   return (
     <section data-nav="light" className="overflow-clip bg-sky pb-section pt-28 text-ink md:pt-36">
       <div className="mx-auto grid max-w-[100rem] items-start gap-x-16 gap-y-12 px-6 md:px-10 lg:grid-cols-[1fr_1.15fr]">
-        <div>
+        <div className="max-lg:contents">
+          <div>
           <p className="mb-4 text-lg font-semibold">{t('label')}</p>
           <h1 className="display-text overflow-hidden pb-[0.12em] text-[clamp(2.75rem,5.6vw,5.75rem)] !font-semibold !leading-[1] !tracking-[-0.04em] hyphens-auto [overflow-wrap:anywhere]">
             <span className="line-in block">{t('title')}</span>
           </h1>
           <p className="mt-5 max-w-[44ch] text-xl leading-snug md:text-2xl md:leading-snug">{t('desc')}</p>
-          <p className="mt-5 max-w-[58ch] text-lg leading-relaxed">{t('intro')}</p>
+          </div>
+          <div className="max-lg:order-2">
+          <p className="max-w-[58ch] text-lg leading-relaxed lg:mt-5">{t('intro')}</p>
           <p className="mt-5 text-lg">
             {t('contactPrompt')}{' '}
             <Link href="/kontakt" className="font-semibold underline underline-offset-4 hover:no-underline">{t('contactCta')}</Link>
           </p>
           <Ticks items={[t('guarantee1'), t('guarantee2'), t('guarantee3')]} className="mt-8" />
+          </div>
         </div>
 
-        <div className="rounded-[2rem] bg-bg-2 p-6 md:p-12 lg:row-span-2">
+        <div className="rounded-[2rem] bg-bg-2 p-6 max-lg:order-1 max-md:-mx-3 max-lg:-mt-4 md:p-12 lg:row-span-2">
           {submitted ? (
             <div role="status">
               <h2 className="display-text text-fluid-title !font-semibold">{t('successTitle')}</h2>
@@ -153,16 +157,16 @@ export default function TilbudClient() {
                       const on = selectedServices.includes(service.id)
                       return (
                         <button key={service.id} type="button" aria-pressed={on} onClick={() => toggleService(service.id)} style={rowStyle(service.tone)} className={serviceClass(on)}>
-                          <span className="block pr-7 text-xl font-semibold">{service.label}</span>
+                          <span className="block pr-9 text-xl font-semibold">{service.label}</span>
                           <span className="mt-1 block leading-relaxed">{service.description}</span>
-                          {on && (
-                            <svg aria-hidden="true" viewBox="0 0 24 24" className="absolute right-4 top-5 h-6 w-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                          )}
+                          <span aria-hidden="true" className={`absolute right-4 top-4 grid h-7 w-7 place-items-center rounded-lg ring-2 ring-inset ${on ? 'bg-white text-ink ring-ink' : 'ring-current opacity-60'}`}>
+                            {on && <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}
+                          </span>
                         </button>
                       )
                     })}
                   </div>
-                  <button type="button" onClick={() => goTo(2)} disabled={selectedServices.length === 0} className={nextClass}>{t('nextBtn')}</button>
+                  <button type="button" onClick={() => goTo(2)} disabled={selectedServices.length === 0} className={`${nextClass} max-md:w-full disabled:!opacity-100 disabled:!bg-ink/10 disabled:!text-ink`}>{selectedServices.length ? <>{t('nextBtn').replace(' →', '')}<Arrow /></> : t('pickFirst')}</button>
                 </>
               )}
 
@@ -237,7 +241,7 @@ export default function TilbudClient() {
                     {serverError && <p role="alert" className="rounded-2xl bg-red-50 px-5 py-4 font-medium text-red-700">{serverError}</p>}
                     <div className="flex flex-wrap gap-3">
                       <button type="button" onClick={() => goTo(2)} className={backClass}>{t('backBtn')}</button>
-                      <button type="submit" disabled={!consent || loading} className={nextClass}>{loading ? t('submitting') : t('submitBtn')}</button>
+                      <button type="submit" disabled={loading} className={nextClass}>{loading ? t('submitting') : t('submitBtn')}</button>
                     </div>
                   </form>
                 </>
@@ -246,7 +250,7 @@ export default function TilbudClient() {
           )}
         </div>
 
-        <div className="grid items-center gap-x-8 gap-y-6 sm:grid-cols-[1.2fr_1fr]">
+        <div className="grid items-center gap-x-8 gap-y-6 max-lg:order-3 sm:grid-cols-[1.2fr_1fr]">
           <div>
             <p className="text-lg font-semibold">{t('nextTitle')}</p>
             <ol className="mt-5 grid gap-5">

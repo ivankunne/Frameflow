@@ -5,7 +5,8 @@ import { useTranslations, useLocale } from 'next-intl'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
-import { clientTone, CtaPanel, PageHero, primaryButton, tones } from '@/components/ui/kit'
+import Deck from '@/components/ui/Deck'
+import { Arrow, clientTone, CtaPanel, PageHero, primaryButton, tones } from '@/components/ui/kit'
 import type { Project } from '@/lib/data'
 import { tagLabel } from '@/lib/projectTags'
 
@@ -24,30 +25,33 @@ export default function ProsjekterClient({ projects }: { projects: ProjectCardDa
     <>
       <ObjectStage>
         <PageHero tone="blush" label={t('label')} title={`${t('h1Part1')} ${t('h1Part2')}`} lead={t('description')} object="prosjekter">
-          <p className="mt-6 max-w-[62ch] text-lg leading-relaxed">{t('intro')}</p>
-          <ul className="mt-8 flex flex-wrap gap-x-10 gap-y-2 text-lg font-semibold">
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a href="#prosjekter" className={primaryButton('blush')}>{t('see')}<Arrow down /></a>
+            <Link href="/tilbud" className="link-flow">{t('ctaBtn')}</Link>
+          </div>
+          <ul className="mt-10 max-md:hidden flex flex-wrap gap-x-10 gap-y-2 text-lg font-semibold">
             {[`${projects.length} ${isEn ? 'projects' : 'prosjekter'}`, t('statLocation'), t('statTypes')].map((s) => <li key={s}>{s}</li>)}
           </ul>
         </PageHero>
       </ObjectStage>
 
-      <section data-nav="light" className="overflow-clip bg-bg py-section text-ink">
+      <section id="prosjekter" data-nav="light" className="scroll-mt-0 overflow-clip bg-bg py-section text-ink">
         <div className="mx-auto max-w-[120rem] px-3 md:px-6">
-          <div className="mb-8 px-3 md:px-4 flex flex-wrap gap-2">
+          <div className="edge-fade mb-8 flex gap-2 overflow-x-auto px-3 py-1 [scrollbar-width:none] md:flex-wrap md:px-4">
             {[null, ...tags].map((tag) => (
               <button
                 key={tag ?? 'all'}
                 type="button"
                 onClick={() => setActive(tag)}
                 aria-pressed={active === tag}
-                className={`min-h-[44px] rounded-2xl px-5 text-lg font-semibold transition-colors ${active === tag ? 'bg-ink text-white' : 'bg-bg-2 hover:bg-ink/10'}`}
+                className={`min-h-[44px] shrink-0 rounded-2xl px-5 text-lg font-semibold transition-colors ${active === tag ? 'bg-ink text-white' : 'bg-bg-2 hover:bg-ink/10'}`}
               >
                 {tag ? label(tag) : isEn ? 'All' : 'Alle'}
               </button>
             ))}
           </div>
 
-          <div className="grid gap-4 md:gap-6">
+          <Deck phones>
             {shown.map((project, i) => {
               const tone = clientTone(project.slug)
               return (
@@ -55,17 +59,16 @@ export default function ProsjekterClient({ projects }: { projects: ProjectCardDa
                   key={project.slug}
                   href={{ pathname: '/prosjekter/[slug]', params: { slug: project.slug } }}
                   data-nav={tones[tone].nav}
-                  className={`${tones[tone].field} group relative grid overflow-hidden rounded-[2rem] lg:min-h-[min(44rem,82vh)] ${i % 2 ? 'lg:grid-cols-[1.75fr_1fr]' : 'lg:grid-cols-[1fr_1.75fr]'}`}
+                  style={{ '--i': i } as React.CSSProperties}
+                  className={`${tones[tone].field} deck-card group relative mb-4 grid overflow-hidden last:mb-0 md:mb-6 rounded-[2rem] lg:min-h-[min(44rem,82vh)] ${i % 2 ? 'lg:grid-cols-[1.75fr_1fr]' : 'lg:grid-cols-[1fr_1.75fr]'}`}
                 >
-                  <span className={`relative z-10 flex flex-col gap-4 p-7 md:p-12 lg:justify-between lg:pr-0 ${i % 2 ? 'lg:order-2 lg:pl-4 lg:pr-12' : ''}`}>
+                  <span className={`relative z-10 flex flex-col gap-4 p-7 max-md:gap-1.5 max-md:pb-5 md:p-12 lg:justify-between lg:pr-0 ${i % 2 ? 'lg:order-2 lg:pl-4 lg:pr-12' : ''}`}>
                     <span className="text-lg font-semibold">{project.tags.map(label).join(', ')}</span>
                     <span className="block">
                       <h2 className="display-text text-[clamp(2.25rem,4.4vw,4.75rem)] !font-semibold !leading-[1]">{project.title}</h2>
-                      <span className="mt-4 block max-w-[40ch] text-lg leading-relaxed md:text-xl md:leading-relaxed">{project.description}</span>
-                      {project.result && <span className="mt-4 block text-lg font-semibold">{project.result}</span>}
-                      <span aria-hidden="true" className="mt-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-ink transition-[width] duration-500 ease-out motion-safe:group-hover:w-28">
-                        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
-                      </span>
+                      <span className="mt-4 block max-w-[40ch] max-md:mt-2 max-md:line-clamp-3 max-md:leading-normal text-lg leading-relaxed md:text-xl md:leading-relaxed">{project.description}</span>
+                      {project.result && <span className="mt-4 block text-lg font-semibold max-md:hidden">{project.result}</span>}
+                      <span className="btn-flow mt-6 bg-white text-ink max-md:mt-4">{t('open')}<Arrow /></span>
                     </span>
                   </span>
                   {project.image && (
@@ -76,7 +79,8 @@ export default function ProsjekterClient({ projects }: { projects: ProjectCardDa
                 </Link>
               )
             })}
-          </div>
+          </Deck>
+          <p className="mt-14 max-w-[70ch] px-3 text-lg leading-relaxed md:mt-20 md:px-4 md:text-xl md:leading-relaxed">{t('intro')}</p>
         </div>
       </section>
 

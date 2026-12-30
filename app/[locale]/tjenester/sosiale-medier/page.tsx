@@ -74,6 +74,7 @@ export default async function SosialeMedierPage({ params }: Props) {
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/sosiale-medier"
         label={c.label}
         title={c.title}
         description={c.description}

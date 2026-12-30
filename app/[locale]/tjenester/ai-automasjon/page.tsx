@@ -74,6 +74,7 @@ export default async function AIAutomasjonPage({ params }: Props) {
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/ai-automasjon"
         label={c.label}
         title={c.title}
         description={c.description}

@@ -78,6 +78,7 @@ export default async function WebflowPage({ params }: Props) {
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/webflow"
         label={c.label}
         title={c.title}
         description={c.description}

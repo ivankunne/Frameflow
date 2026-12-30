@@ -24,6 +24,13 @@ export type Tone = keyof typeof tones
 export const isDark = (tone: Tone) => tones[tone].nav === 'dark'
 export const primaryButton = (tone?: Tone) => `btn-flow ${tone && isDark(tone) ? 'bg-white text-ink' : 'bg-ink text-white'}`
 
+/** Points the way on everything that can be opened */
+export function Arrow({ down = false }: { down?: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={`go-arrow ml-2.5 h-5 w-5 shrink-0 ${down ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
+  )
+}
+
 /** Colours for a .row-flow row */
 export const rowStyle = (tone: Tone) =>
   ({ '--row': `var(${tones[tone].row})`, '--row-ink': isDark(tone) ? '255 255 255' : 'var(--color-ink)' }) as React.CSSProperties
@@ -70,7 +77,7 @@ export function Crumbs({ items, label }: { items: { name: string; href?: string 
   return (
     <nav aria-label={label} className="mb-8 flex flex-wrap items-center gap-x-2 text-sm font-medium">
       {items.map(({ name, href }, i) => (
-        <span key={name} className="flex items-center gap-2">
+        <span key={name} className={`flex items-center gap-2 ${i > 1 && !href ? 'max-md:hidden' : ''}`}>
           {i > 0 && <span aria-hidden="true" className="opacity-60">/</span>}
           {href
             ? <Link href={href as any} className="flex min-h-[2rem] items-center underline-offset-4 hover:underline">{name}</Link>
@@ -97,7 +104,7 @@ export function PageHero({ tone, label, title, lead, object, crumbs, children }:
           {lead && <p className="mt-6 max-w-[44ch] text-xl leading-snug md:text-2xl md:leading-snug">{lead}</p>}
           {children}
         </div>
-        {object && <ObjectFigure name={object} priority hero className="mx-auto w-[70%] max-w-[34rem] lg:w-full" />}
+        {object && <ObjectFigure name={object} priority hero className="hero-object mx-auto w-[70%] max-w-[34rem] lg:w-full" />}
       </div>
     </section>
   )
@@ -164,7 +171,7 @@ export function Ticks({ items, className = '' }: { items: readonly string[]; cla
 /** Tables scroll sideways on narrow screens and can be reached with the keyboard */
 export function DataTable({ columns, rows, label }: { columns: readonly string[]; rows: readonly (readonly string[])[]; label: string }) {
   return (
-    <div className="my-10 overflow-x-auto rounded-3xl bg-bg text-ink ring-1 ring-ink/10" tabIndex={0} role="region" aria-label={label}>
+    <div className="edge-fade my-10 overflow-x-auto rounded-3xl bg-bg text-ink ring-1 ring-ink/10" tabIndex={0} role="region" aria-label={label}>
       <table className="w-full border-collapse text-left text-lg">
         <thead>
           <tr className="bg-ink text-white">
@@ -184,7 +191,7 @@ export function DataTable({ columns, rows, label }: { columns: readonly string[]
   )
 }
 
-export const chipClass = 'flex min-h-[44px] items-center rounded-2xl bg-bg px-5 font-semibold text-ink ring-1 ring-ink/15 transition-colors hover:bg-ink hover:text-white'
+export const chipClass = 'chip-go flex min-h-[44px] items-center rounded-2xl bg-bg px-5 font-semibold text-ink ring-1 ring-ink/15 transition-colors hover:bg-ink hover:text-white'
 
 export const labelClass = 'mb-2 block text-lg font-semibold'
 export const fieldClass = 'min-h-[56px] w-full rounded-2xl border-2 border-transparent bg-white px-5 py-4 text-lg text-ink ring-1 ring-inset ring-ink/50 placeholder:text-fg-muted focus:border-flow focus:outline-none focus:ring-flow aria-[invalid=true]:border-red-700'

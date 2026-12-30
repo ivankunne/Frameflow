@@ -80,6 +80,7 @@ export default async function ShopifyPage({ params }: Props) {
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/shopify"
         label={c.label}
         title={c.title}
         description={c.description}

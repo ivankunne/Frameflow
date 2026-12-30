@@ -94,6 +94,7 @@ export default async function AISeoPage({ params }: Props) {
       <JsonLd data={webPageSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/ai-seo"
         label={c.label}
         title={c.title}
         description={c.description}

@@ -230,7 +230,8 @@
       "ctaDesc": "Free consultation. Reply within 24 hours. No obligations.",
       "ctaQuote": "Get a quote",
       "ctaContact": "Book a free call",
-      "readMore": "Read more about"
+      "readMore": "Read more about",
+      "see": "See the services"
     }
   },
   "industries": {
@@ -247,7 +248,8 @@
       "ctaH2": "Didn't find your industry?",
       "ctaDesc": "I build websites for all kinds of businesses in Bergen. Get in touch and I'll figure out what fits your industry.",
       "ctaQuote": "Get a quote",
-      "ctaContact": "Book a free call"
+      "ctaContact": "Book a free call",
+      "see": "Find your industry"
     }
   },
   "serviceTemplate": {
@@ -267,11 +269,11 @@
     "bookCall": "Book a free call",
     "priceFactors": "What affects the price?",
     "factor1Title": "Scope and pages",
-    "factor1Desc": "The number of sub-pages, features and integrations directly affects the price.",
-    "factor2Title": "Design complexity",
-    "factor2Desc": "Custom design takes longer than templates, but delivers better results.",
-    "factor3Title": "Content and images",
-    "factor3Desc": "Do you need photo/video as well? I offer packages that combine services.",
+    "factor1Desc": "Five pages are less work than twenty. Booking, payment and other features take time too.",
+    "factor2Title": "How much design you want",
+    "factor2Desc": "A design drawn from scratch takes longer than an adapted template, but looks more like you.",
+    "factor3Title": "Text and photos",
+    "factor3Desc": "If you have them ready, it goes faster. If something is missing, I can write and take the photos.",
     "faq": "Frequently asked questions",
     "caseStudy": "See it in action",
     "relatedGuide": "Read more on the blog",
@@ -285,7 +287,14 @@
     "badgeSeo": "Page 1 on Google",
     "badgeAi": "47 hours saved/mo",
     "badgeAiSeo": "Cited by ChatGPT",
-    "deliveredIn": "Delivered in Bergen"
+    "deliveredIn": "Delivered in Bergen",
+    "openProject": "View project",
+    "openArticle": "Read article",
+    "gainsTitle": "What you get",
+    "response24": "Reply within 24 hours",
+    "talkTitle": "Shall we talk about {service}?",
+    "talkTitleShort": "Shall we have a chat?",
+    "talkText": "Write a few lines about what you need. You do not need a finished plan. The call is free, and you decide afterwards."
   },
   "projectTemplate": {
     "projects": "Projects",
@@ -333,7 +342,9 @@
     "noResults": "No projects in this category yet.",
     "ctaH2": "Your project could be next.",
     "ctaDesc": "Let's create something great together.",
-    "ctaBtn": "Get a quote"
+    "ctaBtn": "Get a quote",
+    "see": "See the projects",
+    "open": "View project"
   },
   "blog": {
     "label": "Insights and knowledge",
@@ -341,7 +352,10 @@
     "metaTitle": "Blog on web design, SEO and marketing in Bergen",
     "description": "Tips, guides and insights on web design, social media, branding and digital marketing for Bergen businesses.",
     "metaDescription": "Guides on websites, local SEO, Webflow and digital marketing for Bergen businesses. Practical advice from Frameflow — written without agency fluff.",
-    "readTime": "read"
+    "readTime": "read",
+    "newest": "Read the latest",
+    "check": "Check your website for free",
+    "read": "Read article"
   },
   "contact": {
     "metaTitle": "Book a free call – Web agency in Bergen",
@@ -386,7 +400,9 @@
     "next2Title": "Free call",
     "next2Desc": "A quick chat about your goals and needs.",
     "next3Title": "Tailored quote",
-    "next3Desc": "I send a concrete, no-obligation quote."
+    "next3Desc": "I send a concrete, no-obligation quote.",
+    "write": "Write to me",
+    "call": "Call"
   },
   "quote": {
     "metaTitle": "Request a quote – web design and marketing in Bergen",
@@ -460,7 +476,8 @@
     "submitting": "Sending…",
     "successTitle": "Request received!",
     "successDesc": "Thanks! I'll review the details and send you a tailored quote within 24 hours.",
-    "backHome": "← Back to home"
+    "backHome": "← Back to home",
+    "pickFirst": "Choose at least one service"
   },
   "privacy": {
     "metaTitle": "Privacy Policy – Frameflow Bergen",

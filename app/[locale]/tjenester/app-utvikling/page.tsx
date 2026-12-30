@@ -75,6 +75,7 @@ export default async function AppUtviklingPage({ params }: Props) {
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/app-utvikling"
         label={c.label}
         title={c.title}
         description={c.description}
@@ -86,8 +87,9 @@ export default async function AppUtviklingPage({ params }: Props) {
         mockupType="app"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
-      />
-      <HoOrbitCaseStudy />
+      >
+        <HoOrbitCaseStudy />
+      </ServicePageTemplate>
     </>
   )
 }

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from '@/i18n/navigation'
 import Image from 'next/image'
-import { Crumbs, PageHero, primaryButton, shell, tones, type Tone } from '@/components/ui/kit'
+import { Arrow, Crumbs, PageHero, primaryButton, shell, tones, type Tone } from '@/components/ui/kit'
 import type { BlogPost } from '@/lib/data'
 import { serviceName } from '@/lib/serviceNames'
 
@@ -136,7 +136,7 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost;
               if (kind === 'table') {
                 const [head, ...body] = lines.filter((l) => !/^\|[\s:|-]+\|$/.test(l)).map(tableCells)
                 return (
-                  <div key={i} className="my-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Tabell">
+                  <div key={i} className="edge-fade my-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Tabell">
                     <table className="w-full border-collapse text-left text-lg">
                       <thead>
                         <tr className="border-b-2 border-ink">
@@ -177,7 +177,7 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost;
                 <span className="block text-lg">Relatert tjeneste</span>
                 <span className="display-text block text-2xl !font-semibold">{serviceName(post.relatedService.href, 'no')}</span>
               </span>
-              <span className="font-semibold underline underline-offset-4">Les mer</span>
+              <span className="btn-flow bg-ink text-white group-hover:bg-white group-hover:text-ink">Les mer<Arrow /></span>
             </Link>
           )}
 
@@ -186,7 +186,7 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost;
             <h3 className="display-text mt-2 text-3xl !font-semibold md:text-4xl">La Frameflow ta seg av det.</h3>
             <p className="mt-4 text-lg leading-relaxed">Kontakt meg for en gratis konsultasjon og finn ut hvordan jeg kan hjelpe din bedrift i Bergen.</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <Link href="/tilbud" className={primaryButton('flow')}>Be om tilbud</Link>
+              <Link href="/tilbud" className={primaryButton('flow')}>Be om tilbud<Arrow /></Link>
               <Link href="/kontakt" className="link-flow">Book gratis samtale</Link>
             </div>
           </div>
@@ -218,7 +218,7 @@ export default function BlogPostClient({ post, relatedPosts }: { post: BlogPost;
                   )}
                   <span className="mt-5 block font-semibold">{p.category}</span>
                   <h4 className="display-text mt-1 text-xl !font-semibold !leading-tight underline-offset-4 group-hover:underline md:text-2xl">{p.title}</h4>
-                  <span className="mt-2 block text-fg-muted">{p.date}</span>
+                  <span className="mt-3 flex items-center font-semibold text-flow">Les artikkelen<Arrow /></span>
                 </Link>
               ))}
             </div>

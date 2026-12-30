@@ -230,7 +230,8 @@
       "ctaDesc": "Gratis konsultasjon. Svar innen 24 timer. Ingen forpliktelser.",
       "ctaQuote": "Be om tilbud",
       "ctaContact": "Book gratis samtale",
-      "readMore": "Les mer om"
+      "readMore": "Les mer om",
+      "see": "Se tjenestene"
     }
   },
   "industries": {
@@ -247,7 +248,8 @@
       "ctaH2": "Fant du ikke din bransje?",
       "ctaDesc": "Jeg bygger nettsider for alle typer bedrifter i Bergen. Ta kontakt, så finner jeg ut hva som passer din bransje.",
       "ctaQuote": "Be om tilbud",
-      "ctaContact": "Book gratis samtale"
+      "ctaContact": "Book gratis samtale",
+      "see": "Finn din bransje"
     }
   },
   "serviceTemplate": {
@@ -267,11 +269,11 @@
     "bookCall": "Book gratis samtale",
     "priceFactors": "Hva påvirker prisen?",
     "factor1Title": "Omfang og sider",
-    "factor1Desc": "Antall undersider, funksjoner og integrasjoner påvirker prisen direkte.",
-    "factor2Title": "Design kompleksitet",
-    "factor2Desc": "Skreddersydd design tar lengre tid enn templater, men gir bedre resultater.",
-    "factor3Title": "Innhold og bilder",
-    "factor3Desc": "Trenger du foto/video i tillegg? Jeg tilbyr pakker som kombinerer tjenester.",
+    "factor1Desc": "Fem sider er mindre jobb enn tjue. Booking, betaling og andre funksjoner tar også tid.",
+    "factor2Title": "Hvor mye design du vil ha",
+    "factor2Desc": "Et design tegnet fra bunnen tar lengre tid enn en tilpasset mal, men ligner mer på deg.",
+    "factor3Title": "Tekst og bilder",
+    "factor3Desc": "Har du det klart, går det raskere. Mangler du noe, kan jeg skrive og ta bildene.",
     "faq": "Vanlige spørsmål",
     "caseStudy": "Se resultatet i praksis",
     "relatedGuide": "Les mer i bloggen",
@@ -285,7 +287,14 @@
     "badgeSeo": "Side 1 på Google",
     "badgeAi": "47 timer spart/mnd",
     "badgeAiSeo": "Sitert av ChatGPT",
-    "deliveredIn": "Levert i Bergen"
+    "deliveredIn": "Levert i Bergen",
+    "openProject": "Se prosjektet",
+    "openArticle": "Les artikkelen",
+    "gainsTitle": "Dette får du",
+    "response24": "Svar innen 24 timer",
+    "talkTitle": "Skal vi snakke om {service}?",
+    "talkTitleShort": "Skal vi ta en prat?",
+    "talkText": "Skriv et par linjer om hva du trenger. Du må ikke ha planen klar. Samtalen er gratis, og du bestemmer etterpå."
   },
   "projectTemplate": {
     "projects": "Prosjekter",
@@ -333,7 +342,9 @@
     "noResults": "Ingen prosjekter i denne kategorien ennå.",
     "ctaH2": "Ditt prosjekt kan bli det neste.",
     "ctaDesc": "La oss skape noe bra sammen.",
-    "ctaBtn": "Be om tilbud"
+    "ctaBtn": "Be om tilbud",
+    "see": "Se prosjektene",
+    "open": "Se prosjektet"
   },
   "blog": {
     "label": "Innsikt og kunnskap",
@@ -341,7 +352,10 @@
     "metaTitle": "Blogg om webdesign, SEO og markedsføring i Bergen",
     "description": "Tips, guider og innsikt om webdesign, sosiale medier, branding og digital markedsføring for Bergen-bedrifter.",
     "metaDescription": "Guider om nettside, lokal SEO, Webflow og digital markedsføring for bedrifter i Bergen. Praktiske råd fra Frameflow – skrevet uten byråprat.",
-    "readTime": "lesing"
+    "readTime": "lesing",
+    "newest": "Les den nyeste",
+    "check": "Sjekk nettsiden din gratis",
+    "read": "Les artikkelen"
   },
   "contact": {
     "metaTitle": "Book gratis samtale – Webbyrå i Bergen",
@@ -386,7 +400,9 @@
     "next2Title": "Gratis samtale",
     "next2Desc": "En kort prat om mål og behov.",
     "next3Title": "Skreddersydd tilbud",
-    "next3Desc": "Jeg sender et konkret, uforpliktende tilbud."
+    "next3Desc": "Jeg sender et konkret, uforpliktende tilbud.",
+    "write": "Skriv til meg",
+    "call": "Ring"
   },
   "quote": {
     "metaTitle": "Be om tilbud – webdesign og markedsføring i Bergen",
@@ -460,7 +476,8 @@
     "submitting": "Sender…",
     "successTitle": "Forespørselen er mottatt!",
     "successDesc": "Takk! Jeg gjennomgår detaljene og sender deg et skreddersydd tilbud innen 24 timer.",
-    "backHome": "← Tilbake til forsiden"
+    "backHome": "← Tilbake til forsiden",
+    "pickFirst": "Velg minst én tjeneste"
   },
   "privacy": {
     "metaTitle": "Personvernserklæring – Frameflow Bergen",

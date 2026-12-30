@@ -74,6 +74,7 @@ export default async function FotoOgVideografiPage({ params }: Props) {
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/foto-og-videografi"
         label={c.label}
         title={c.title}
         description={c.description}

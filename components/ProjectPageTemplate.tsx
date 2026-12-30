@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
-import { clientTone, Crumbs, CtaPanel, Faq, h2Class, isDark, primaryButton, Section, shell, Ticks, tones } from '@/components/ui/kit'
+import { Arrow, clientTone, Crumbs, CtaPanel, Faq, h2Class, isDark, primaryButton, Section, shell, Ticks, tones } from '@/components/ui/kit'
 import BaraCaseStudy from '@/components/BaraCaseStudy'
 import PawtraitsCaseStudy from '@/components/PawtraitsCaseStudy'
 import type { Project } from '@/lib/data'
@@ -82,7 +82,7 @@ export default function ProjectPageTemplate({ project }: { project: Project }) {
       )}
 
       <CtaPanel tone="flow" title={t('ctaH2')} text={t('ctaDesc')}>
-        <Link href="/tilbud" className={primaryButton('flow')}>{t('ctaQuote')}</Link>
+        <Link href="/tilbud" className={primaryButton('flow')}>{t('ctaQuote')}<Arrow /></Link>
         <Link href="/prosjekter" className="link-flow">{t('ctaAllProjects')}</Link>
       </CtaPanel>
     </>

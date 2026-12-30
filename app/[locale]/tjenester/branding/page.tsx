@@ -75,6 +75,7 @@ export default async function BrandingPage({ params }: Props) {
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/branding"
         label={c.label}
         title={c.title}
         description={c.description}
@@ -82,6 +83,7 @@ export default async function BrandingPage({ params }: Props) {
         includes={c.includes}
         process={c.process}
         relatedServices={c.relatedServices}
+        relatedProjectSlug={c.relatedProjectSlug}
         relatedBlogSlug={c.relatedBlogSlug}
         mockupType="brand"
         pricingFrom={c.pricingFrom}

@@ -258,6 +258,37 @@ body {
 }
 .btn-flow:hover { border-radius: 2rem; }
 .btn-flow:active { transform: scale(0.96); }
+/* The link of a card that can be tapped anywhere. No transform while pressed: it would shrink the tap area to the button. */
+.card-link::after { content: ''; position: absolute; inset: 0; }
+.card-link.card-link:active { transform: none; }
+.go-arrow { transition: translate 400ms var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover .go-arrow:not(.rotate-90) { translate: 0.3rem 0; }
+}
+.chip-go::after { content: '→'; content: '→' / ''; margin-left: 0.5rem; }
+
+/* Something that scrolls sideways fades at the edge until its end is reached */
+@property --fade { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll()) {
+  .edge-fade {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+    animation: edgeFade linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+@keyframes edgeFade { 0%, 80% { --fade: 4rem; } 100% { --fade: 0px; } }
+
+/* Phones: subpages open big, and the object swings out of the picture as you scroll on */
+@media (max-width: 767px) {
+  :root { --text-page: clamp(2.4rem, 12.2vw, 3.4rem); }
+  .hero-object { width: 104%; max-width: 27rem; margin: -9% -14% -12% auto; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-object { animation: heroOut linear both; animation-timeline: view(); animation-range: exit -40% exit 100%; }
+    }
+  }
+}
+@keyframes heroOut { to { translate: -22% 0; rotate: -16deg; scale: 1.18; } }
 
 .link-flow {
   display: inline-flex;
@@ -308,6 +339,9 @@ body {
   top: calc(4.85rem + var(--i) * 0.45rem);
   min-height: calc(100vh - 10rem);
   box-shadow: 0 -1.5rem 3rem -1.5rem rgb(var(--color-ink) / 0.3);
+}
+@media (max-width: 767px) {
+  .deck[data-stack] .deck-card { top: calc(4.85rem + var(--i) * 0.25rem); min-height: 0; }
 }
 
 /* The small site in the responsive demo: its own container, so only the frame's width matters */

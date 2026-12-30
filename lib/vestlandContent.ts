@@ -30,7 +30,7 @@ export const vestlandContent = {
       {
         title: 'Webdesign og Webflow',
         href: '/tjenester/webdesign' as const,
-        text: 'Nettsider som laster raskt, er SEO-klare og enkle å oppdatere – bygget i Webflow eller Next.js.',
+        text: 'Nettsider som laster raskt, er SEO-klare og enkle å oppdatere.',
       },
       {
         title: 'Lokal SEO',
@@ -127,7 +127,7 @@ export const vestlandContent = {
       {
         title: 'Web design and Webflow',
         href: '/tjenester/webdesign' as const,
-        text: 'Fast, SEO-ready sites that are easy to update — built in Webflow or Next.js.',
+        text: 'Fast, SEO-ready sites that are easy to update.',
       },
       {
         title: 'Local SEO',

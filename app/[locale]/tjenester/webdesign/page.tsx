@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { webdesign } from '@/lib/serviceContent'
 import ServicePageTemplate from '@/components/ServicePageTemplate'
-import PlatformChoice from '@/components/PlatformChoice'
-import { webdesignPlatforms } from '@/lib/platformContent'
 import ResizeSite from '@/components/play/ResizeSite'
 import { JsonLd } from '@/components/JsonLd'
 import { buildAlternates, buildBreadcrumbSchema, HOME_CRUMB, SERVICES_CRUMB, ogLocale, schemaLanguage } from '@/lib/seo'
@@ -81,6 +79,7 @@ export default async function WebdesignPage({ params }: Props) {
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <ServicePageTemplate
+        service="/tjenester/webdesign"
         label={c.label}
         title={c.title}
         description={c.description}
@@ -93,10 +92,9 @@ export default async function WebdesignPage({ params }: Props) {
         mockupType="web"
         pricingFrom={c.pricingFrom}
         faqs={c.faqs}
+        more={<IndustriesShowcase locale={locale} />}
       >
         <ResizeSite lang={lang} />
-        <PlatformChoice content={webdesignPlatforms[lang]} />
-        <IndustriesShowcase locale={locale} />
       </ServicePageTemplate>
     </>
   )
