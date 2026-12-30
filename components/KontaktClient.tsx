@@ -51,9 +51,13 @@ export default function KontaktClient() {
                         rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                         className="flex min-h-[44px] items-center justify-between gap-4 underline-offset-4 hover:underline"
                       >
-                        {item.value}<Arrow />
+                        <span className="flex flex-wrap gap-x-[0.25em]">{item.value.split(/(?<=,) /).map((part) => <span key={part} className="whitespace-nowrap">{part}</span>)}</span><Arrow />
                       </a>
-                    ) : item.value}
+                    ) : (
+                      <span className="flex min-h-[44px] flex-wrap items-center gap-x-5">
+                        {item.value.split(' · ').map((part) => <span key={part} className="whitespace-nowrap">{part}</span>)}
+                      </span>
+                    )}
                   </dd>
                 </div>
               ))}

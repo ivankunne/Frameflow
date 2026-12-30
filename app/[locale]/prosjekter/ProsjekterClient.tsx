@@ -35,7 +35,7 @@ export default function ProsjekterClient({ projects }: { projects: ProjectCardDa
         </PageHero>
       </ObjectStage>
 
-      <section id="prosjekter" data-nav="light" className="scroll-mt-0 overflow-clip bg-bg py-section text-ink">
+      <section id="prosjekter" data-nav="light" className="jump overflow-clip bg-bg py-section text-ink">
         <div className="mx-auto max-w-[120rem] px-3 md:px-6">
           <div className="edge-fade mb-8 flex gap-2 overflow-x-auto px-3 py-1 [scrollbar-width:none] md:flex-wrap md:px-4">
             {[null, ...tags].map((tag) => (
@@ -85,7 +85,7 @@ export default function ProsjekterClient({ projects }: { projects: ProjectCardDa
       </section>
 
       <CtaPanel tone="flow" title={t('ctaH2')} text={t('ctaDesc')}>
-        <Link href="/tilbud" className={primaryButton('flow')}>{t('ctaBtn')}</Link>
+        <Link href="/tilbud" className={primaryButton('flow')}>{t('ctaBtn')}<Arrow /></Link>
       </CtaPanel>
     </>
   )

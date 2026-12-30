@@ -201,7 +201,7 @@ export default function TjenesterClient() {
       </PageHero>
       </ObjectStage>
 
-      <div id="tjenester" data-nav="light" className="scroll-mt-0 bg-bg px-3 py-section md:px-10">
+      <div id="tjenester" data-nav="light" className="jump bg-bg px-3 py-section md:px-10">
       <ObjectStage>
         <Deck>
         {services.map((service, i) => {
@@ -235,7 +235,7 @@ export default function TjenesterClient() {
       </div>
 
       <CtaPanel tone="flow" title={t('ctaH2')} text={t('ctaDesc')}>
-        <Link href="/tilbud" className={primaryButton('flow')}>{t('ctaQuote')}</Link>
+        <Link href="/tilbud" className={primaryButton('flow')}>{t('ctaQuote')}<Arrow /></Link>
         <Link href="/kontakt" className="link-flow">{t('ctaContact')}</Link>
       </CtaPanel>
     </>

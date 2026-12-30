@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { Crumbs, PageHero } from '@/components/ui/kit'
+import { Arrow, Crumbs, PageHero } from '@/components/ui/kit'
 import CookieSettings from '@/components/CookieSettings'
 import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF } from '@/lib/constants'
 import { JsonLd } from '@/components/JsonLd'
@@ -106,7 +106,7 @@ export default async function PersonvernPage({ params }: Props) {
           <div data-nav="dark" className="rise mt-16 rounded-[2rem] bg-flow p-7 text-white md:p-10">
             <h2 className="display-text text-3xl !font-semibold">{t('ctaTitle')}</h2>
             <p className="mt-3 text-lg">{t('ctaDesc')}</p>
-            <Link href="/kontakt" className="btn-flow mt-7 bg-white text-ink">{t('ctaButton')}</Link>
+            <Link href="/kontakt" className="btn-flow mt-7 bg-white text-ink">{t('ctaButton')}<Arrow /></Link>
           </div>
         </div>
       </section>

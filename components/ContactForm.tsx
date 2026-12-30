@@ -97,7 +97,7 @@ export default function ContactForm({ service }: { service?: string }) {
       <button type="submit" disabled={loading} className="btn-flow w-full bg-flow text-white disabled:cursor-not-allowed disabled:opacity-50">
         {loading ? t('submitting') : t('submitBtn')}
       </button>
-      <p className="text-center">{t('guarantee')}</p>
+      <p className="flex flex-wrap justify-center gap-x-5 text-center">{t('guarantee').split(' · ').map((part) => <span key={part}>{part}</span>)}</p>
     </form>
   )
 }

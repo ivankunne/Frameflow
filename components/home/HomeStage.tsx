@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import { Arrow } from '@/components/ui/kit'
 import { gsap, useGSAP, MOTION_OK, TOUCH } from './motion'
 import type { FlowScene } from './flowScene'
 import GoogleStars from '@/components/ui/GoogleStars'
@@ -246,7 +247,7 @@ export default function HomeStage() {
             <div data-hero-text className="mt-7 max-md:[@media(max-height:42rem)]:mt-4 md:mt-10 md:[@media(max-height:52rem)]:mt-5 max-w-[27rem] pointer-events-auto">
               <p className="text-xl max-md:[@media(max-height:42rem)]:text-lg leading-snug text-white/85">{t('description')}</p>
               <div className="mt-7 max-md:[@media(max-height:42rem)]:mt-4 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <Link href="/tilbud" className="btn-flow bg-white text-ink">{v2('hero.quote')}</Link>
+                <Link href="/tilbud" className="btn-flow bg-white text-ink">{v2('hero.quote')}<Arrow /></Link>
                 <Link href="/kontakt" className="link-flow">{v2('hero.call')}</Link>
               </div>
               <a href={GOOGLE_PROFILE} target="_blank" rel="noopener" className="hero-review group mt-7 block w-fit max-md:mt-5 md:[@media(max-height:52rem)]:mt-5 max-md:[@media(max-height:42rem)]:mt-3">
@@ -294,7 +295,7 @@ export default function HomeStage() {
                   aria-label={`${v2('work.view')}: ${world.name}`}
                   className={`btn-flow mt-6 max-md:[@media(max-height:42rem)]:mt-4 md:mt-10 ${world.button}`}
                 >
-                  {v2('work.view')}
+                  {v2('work.view')}<Arrow />
                 </Link>
                 </div>
               </div>

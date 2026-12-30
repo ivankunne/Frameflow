@@ -144,7 +144,7 @@
     },
     "faq": {
       "label": "FAQ",
-      "title": "Ofte stilte spørsmål",
+      "title": "Vanlige spørsmål",
       "subtitle": "Ikke funnet svaret? Ta kontakt direkte – jeg svarer raskt.",
       "contact": "Ta kontakt →",
       "chatExample": "Eksempel",
@@ -188,7 +188,7 @@
     "vestlandLink": "Se hvordan jeg jobber i Vestland →",
     "contact": "Book gratis samtale",
     "meetTeam": "Møt Ivan",
-    "founderName": "Ivan Kunne — Daglig leder",
+    "founderName": "Ivan Kunne, daglig leder",
     "founderBio1": "Jeg er opprinnelig fra Nederland, hvor jeg begynte å bygge kompetanse innen sosiale medier, markedsføring, webdesign og merkevarebygging. I 2023 flyttet jeg til Norge, og har i dag over 5 års erfaring fra begge markeder.",
     "founderBio2": "Nå bruker jeg alt jeg har lært i praksis: å hjelpe bedrifter med å se profesjonelle ut, kommunisere tydelig og fremstå sterkt på nett.",
     "founded": "Frameflow ble grunnlagt i Bergen i 2025 med ett mål: å gi bedrifter en digital tilstedeværelse som faktisk leverer resultater.",
@@ -197,8 +197,8 @@
     "stat2": "Av 5 stjerner på Google",
     "stat2Sub": "Les omtalen",
     "readyCta": "Klar for vekst?",
-    "readyTitle": "Klar til å transformere din digitale tilstedeværelse?",
-    "readyDesc": "Kontakt meg for en gratis konsultasjon. Jeg finner den rette løsningen for din bedrift.",
+    "readyTitle": "Skal vi snakke om bedriften din?",
+    "readyDesc": "Første samtale er gratis. Fortell meg hva du trenger, så sier jeg ærlig hva jeg tror hjelper.",
     "readyBtn": "Book gratis samtale"
   },
   "services": {
@@ -412,7 +412,7 @@
     "title": "Be om tilbud",
     "label": "Start her",
     "desc": "Fortell meg om prosjektet ditt. Svar innen 24 timer – ingen forpliktelser.",
-    "intro": "Bruk skjemaet til å be om et konkret tilbud på én eller flere av tjenestene mine. Du får fast pris – ikke timeestimater som løper løpsk – og svar fra Ivan personlig innen 24 timer. Webdesign starter typisk fra 15 000 kr, SEO og markedsføring fra 4 500 kr/mnd. Usikker på omfanget? Book heller en gratis samtale først, så avklarer jeg hva som faktisk trengs.",
+    "intro": "Bruk skjemaet til å be om et konkret tilbud på én eller flere av tjenestene mine. Du får fast pris – ikke timeestimater som løper løpsk – og svar fra meg personlig innen 24 timer. Webdesign starter typisk fra 15 000 kr, SEO og markedsføring fra 4 500 kr/mnd. Usikker på omfanget? Book heller en gratis samtale først, så avklarer jeg hva som faktisk trengs.",
     "contactPrompt": "Vil du bare ta en prat først?",
     "contactCta": "Book gratis samtale",
     "guarantee1": "Fast pris – ingen overraskelser",
@@ -538,7 +538,7 @@
     "s8Title": "8. Endringer",
     "s8Body": "Jeg kan oppdatere denne personvernserklæringen ved behov. Datoen øverst på siden viser når den sist ble oppdatert. Jeg oppfordrer deg til å lese erklæringen regelmessig.",
     "ctaTitle": "Spørsmål om personvern?",
-    "ctaDesc": "Ta kontakt med Ivan direkte – jeg svarer raskt.",
+    "ctaDesc": "Ta kontakt med meg direkte, så svarer jeg raskt.",
     "s2Check": "Når du bruker nettsidesjekken, henter nettsiden min adressen du skriver inn og viser deg resultatet. Jeg lagrer verken adressen eller resultatet.",
     "s2Providers": "Nettsiden driftes av Vercel, og skjemaene sendes til meg som e-post gjennom Resend. De behandler opplysningene på mine vegne.",
     "s3Row4Purpose": "Hindre misbruk av skjemaer og nettsidesjekk",
@@ -623,7 +623,7 @@
       "title": "Fra kundene"
     },
     "faq": {
-      "title": "Ofte stilte spørsmål",
+      "title": "Vanlige spørsmål",
       "contact": "Spør om noe annet"
     },
     "agency": {

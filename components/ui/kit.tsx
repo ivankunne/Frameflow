@@ -75,12 +75,12 @@ export function Section({ tone, className = '', children }: { tone?: Tone | 'sof
 
 export function Crumbs({ items, label }: { items: { name: string; href?: string }[]; label: string }) {
   return (
-    <nav aria-label={label} className="mb-8 flex flex-wrap items-center gap-x-2 text-sm font-medium">
+    <nav aria-label={label} className="mb-6 flex flex-wrap items-center gap-x-2 text-sm font-medium md:mb-8">
       {items.map(({ name, href }, i) => (
         <span key={name} className={`flex items-center gap-2 ${i > 1 && !href ? 'max-md:hidden' : ''}`}>
           {i > 0 && <span aria-hidden="true" className="opacity-60">/</span>}
           {href
-            ? <Link href={href as any} className="flex min-h-[2rem] items-center underline-offset-4 hover:underline">{name}</Link>
+            ? <Link href={href as any} className="flex min-h-[44px] min-w-[44px] items-center underline-offset-4 md:min-h-[2rem] md:min-w-0 hover:underline">{name}</Link>
             : <span>{name}</span>}
         </span>
       ))}
@@ -93,7 +93,7 @@ export function PageHero({ tone, label, title, lead, object, crumbs, children }:
   tone: Tone; label?: string; title: React.ReactNode; lead?: React.ReactNode; object?: ObjectKey; crumbs?: React.ReactNode; children?: React.ReactNode
 }) {
   return (
-    <section data-nav={tones[tone].nav} data-tile className={`${tones[tone].field} flex min-h-svh flex-col justify-center overflow-clip pb-16 pt-28 md:pb-24 md:pt-36`}>
+    <section data-nav={tones[tone].nav} data-tile className={`${tones[tone].field} flex ${object ? 'min-h-svh' : 'min-h-[60svh]'} flex-col justify-center overflow-clip pb-16 pt-28 md:pb-24 md:pt-36`}>
       <div className={`${shell} w-full ${object ? 'grid items-center gap-x-12 gap-y-6 lg:grid-cols-[1.5fr_1fr]' : ''}`}>
         <div className="min-w-0">
           {crumbs}
@@ -113,7 +113,7 @@ export function PageHero({ tone, label, title, lead, object, crumbs, children }:
 /** Native <details>: every answer is in the server HTML, matching the FAQPage schema. */
 export function Faq({ title, items, name = 'faq', headings = false, children }: { title: string; items: readonly { q: string; a: string }[]; name?: string; headings?: boolean; children?: React.ReactNode }) {
   return (
-    <div className="grid gap-x-8 gap-y-10 lg:grid-cols-[1fr_1.6fr]">
+    <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-[1fr_1.6fr]">
       <div className="self-start lg:sticky lg:top-28">
         <h2 className={h2Class}>{title}</h2>
         {children}
@@ -194,4 +194,4 @@ export function DataTable({ columns, rows, label }: { columns: readonly string[]
 export const chipClass = 'chip-go flex min-h-[44px] items-center rounded-2xl bg-bg px-5 font-semibold text-ink ring-1 ring-ink/15 transition-colors hover:bg-ink hover:text-white'
 
 export const labelClass = 'mb-2 block text-lg font-semibold'
-export const fieldClass = 'min-h-[56px] w-full rounded-2xl border-2 border-transparent bg-white px-5 py-4 text-lg text-ink ring-1 ring-inset ring-ink/50 placeholder:text-fg-muted focus:border-flow focus:outline-none focus:ring-flow aria-[invalid=true]:border-red-700'
+export const fieldClass = 'min-h-[56px] w-full rounded-2xl border border-ink/50 bg-white px-5 py-4 text-lg text-ink placeholder:text-fg-muted focus:border-flow focus:outline-none focus:ring-1 focus:ring-inset focus:ring-flow aria-[invalid=true]:border-red-700'

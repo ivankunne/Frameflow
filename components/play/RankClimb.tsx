@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Link } from '@/i18n/navigation'
-import { h2Class, Section } from '@/components/ui/kit'
+import { Arrow, h2Class, Section } from '@/components/ui/kit'
 
 const copy = {
   no: {
@@ -71,7 +71,7 @@ export default function RankClimb({ lang }: { lang: 'no' | 'en' }) {
         </div>
       </div>
       <p className="mt-8 max-w-[62ch] text-lg">{t.note}</p>
-      <Link href="/nettsidesjekk" className="btn-flow mt-7 bg-butter text-ink">{t.check}</Link>
+      <Link href="/nettsidesjekk" className="btn-flow mt-7 bg-butter text-ink">{t.check}<Arrow /></Link>
     </Section>
   )
 }

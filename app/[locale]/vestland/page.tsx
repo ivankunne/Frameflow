@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
-import { CtaPanel, Faq, h2Class, PageHero, primaryButton, Section, tones, type Tone } from '@/components/ui/kit'
+import { Arrow, CtaPanel, Faq, h2Class, PageHero, primaryButton, Section, tones, type Tone } from '@/components/ui/kit'
 import { JsonLd } from '@/components/JsonLd'
 import { vestlandContent } from '@/lib/vestlandContent'
 import { buildAlternates, buildBreadcrumbSchema, HOME_CRUMB, ogLocale, schemaLanguage } from '@/lib/seo'
@@ -86,7 +86,7 @@ export default async function VestlandPage({ params }: Props) {
       <ObjectStage>
         <PageHero tone="mint" label={c.label} title={c.h1} lead={c.lead} object="fjell">
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <Link href="/tilbud" className={primaryButton('mint')}>{c.ctaPrimary}</Link>
+            <Link href="/tilbud" className={primaryButton('mint')}>{c.ctaPrimary}<Arrow /></Link>
             <Link href="/kontakt" className="link-flow">{c.ctaSecondary}</Link>
           </div>
         </PageHero>
@@ -148,10 +148,10 @@ export default async function VestlandPage({ params }: Props) {
         </ol>
       </Section>
 
-      <Section><Faq title={lang === 'en' ? 'FAQ' : 'Ofte stilte spørsmål'} items={c.faqs} /></Section>
+      <Section><Faq title={lang === 'en' ? 'Frequently asked questions' : 'Vanlige spørsmål'} items={c.faqs} /></Section>
 
       <CtaPanel tone="ink" title={c.ctaTitle} text={c.ctaText}>
-        <Link href="/tilbud" className={primaryButton('ink')}>{c.ctaPrimary}</Link>
+        <Link href="/tilbud" className={primaryButton('ink')}>{c.ctaPrimary}<Arrow /></Link>
         <Link href="/kontakt" className="link-flow">{c.ctaSecondary}</Link>
       </CtaPanel>
     </>

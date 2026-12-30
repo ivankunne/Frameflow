@@ -162,6 +162,20 @@ export default function Flow({ children }: { children: React.ReactNode }) {
         late = window.setTimeout(() => turned.forEach((tone, i) => { if (tone) paintText(i) }), 150)
       }
 
+      // A jump within the page aims for where a section will stand, not where it is while still drifting
+      const onJump = (e: MouseEvent) => {
+        const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
+        const target = link && document.getElementById(link.hash.slice(1))
+        if (!target || touch || e.metaKey || e.ctrlKey || e.shiftKey) return
+        e.preventDefault()
+        let top = -parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - parseFloat(getComputedStyle(target).scrollMarginTop)
+        for (let el: HTMLElement | null = target; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop
+        target.tabIndex = -1
+        target.focus({ preventScroll: true })
+        window.scrollTo({ top })
+      }
+      document.addEventListener('click', onJump)
+
       ScrollTrigger.create({ trigger: root.current, start: 'top top', end: 'max', onUpdate: draw, onRefresh: measure })
       const watch = new ResizeObserver(grown)
       watch.observe(root.current!)
@@ -170,6 +184,7 @@ export default function Flow({ children }: { children: React.ReactNode }) {
       paint()
       return () => {
         watch.disconnect()
+        document.removeEventListener('click', onJump)
         gsap.ticker.remove(paint)
         clearTimeout(late)
         document.querySelectorAll<HTMLElement>('[data-turned]').forEach((el) => { delete el.dataset.turned })

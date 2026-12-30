@@ -23,7 +23,7 @@ export default function BransjerClient() {
         </PageHero>
       </ObjectStage>
 
-      <section id="bransjer" data-nav="light" className="scroll-mt-0 overflow-clip bg-bg py-section text-ink">
+      <section id="bransjer" data-nav="light" className="jump overflow-clip bg-bg py-section text-ink">
         <PeekList objects={industryList.map((i) => `butikk-${i.slug}` as const)}>
         <ul data-list className="border-t border-ink/15">
           {industryList.map((item, i) => {
@@ -52,7 +52,7 @@ export default function BransjerClient() {
       </section>
 
       <CtaPanel tone="ink" title={t('ctaH2')} text={t('ctaDesc')}>
-        <Link href="/tilbud" className={primaryButton('ink')}>{t('ctaQuote')}</Link>
+        <Link href="/tilbud" className={primaryButton('ink')}>{t('ctaQuote')}<Arrow /></Link>
         <Link href="/kontakt" className="link-flow">{t('ctaContact')}</Link>
       </CtaPanel>
     </>

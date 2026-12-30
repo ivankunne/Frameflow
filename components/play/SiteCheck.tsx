@@ -169,7 +169,7 @@ function Report({ report, lang, heading }: { report: SiteReport; lang: 'no' | 'e
   const sorted = [...passed, ...todo.filter((c) => c.status === 'warn'), ...todo.filter((c) => c.status === 'fail')]
 
   return (
-    <Section className="!pb-0">
+    <Section>
       <div data-nav="dark" className="rounded-[2rem] bg-ink p-7 text-white md:p-14">
         <p className="text-lg [overflow-wrap:anywhere] md:text-xl">{report.host}</p>
         <h2 ref={heading} tabIndex={-1} className="display-text mt-2 scroll-mt-32 text-fluid-world !font-semibold !leading-[0.98] outline-none">{t.score(passed.length, report.checks.length)}</h2>

@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import ObjectStage from '@/components/ui/ObjectStage'
 import PeekList from '@/components/ui/PeekList'
-import { ObjectFigure, objectTone, rowStyle, Ticks, tones } from '@/components/ui/kit'
+import { Arrow, ObjectFigure, objectTone, rowStyle, Ticks, tones } from '@/components/ui/kit'
 import { serviceName } from '@/lib/serviceNames'
 import { gsap, useGSAP, MOTION_OK } from './motion'
 
@@ -61,7 +61,7 @@ export default function HomeServices({ prices }: { prices: Record<ServiceKey, st
                 <span className="mt-4 block max-w-[34ch] text-xl leading-snug md:mt-6 md:text-2xl md:leading-snug">{t('webdesignDesc')}</span>
                 <Ticks items={[t('web1'), t('web2'), t('web3')]} className="mt-6 md:mt-8" />
                 <span className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 md:mt-10">
-                  <span className="btn-flow bg-white text-ink">{t('read')}</span>
+                  <span className="btn-flow bg-white text-ink">{t('read')}<Arrow /></span>
                   <span className="text-xl font-semibold tabular-nums">{t('from')} {prices.webdesign}</span>
                 </span>
               </div>
@@ -102,7 +102,7 @@ export default function HomeServices({ prices }: { prices: Record<ServiceKey, st
         </ul>
       </PeekList>
       <div className="mx-auto mt-10 flex max-w-[100rem] flex-wrap items-center gap-x-8 gap-y-3 px-6 md:px-10">
-        <Link href="/tilbud" className="btn-flow bg-flow text-white">{t('quote')}</Link>
+        <Link href="/tilbud" className="btn-flow bg-flow text-white">{t('quote')}<Arrow /></Link>
         <Link href="/tjenester" className="link-flow">{t('all')}</Link>
         <Link href="/bransjer" className="link-flow">{t('industries')}</Link>
       </div>

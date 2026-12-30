@@ -5,6 +5,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import { Arrow } from '@/components/ui/kit'
 import CookieSettings from '@/components/CookieSettings'
 import { PHONE, PHONE_HREF, EMAIL, EMAIL_HREF, INSTAGRAM_URL, TIKTOK_URL } from '@/lib/constants'
 import { serviceHrefs, serviceName } from '@/lib/serviceNames'
@@ -55,7 +56,7 @@ export default function Footer() {
             >
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link href="/tilbud" className="btn-flow justify-center bg-flow text-white">
-                  {t('getQuote')}
+                  {t('getQuote')}<Arrow />
                 </Link>
                 <Link
                   href="/kontakt"
@@ -65,7 +66,7 @@ export default function Footer() {
                 </Link>
               </div>
               <a href={EMAIL_HREF} className="link-flow self-center text-white lg:self-end">{EMAIL}</a>
-              <p className="text-xs text-white/70 text-center sm:text-right">{t('orgNote')}</p>
+              <p className="text-sm text-white/70 text-balance text-center lg:text-right">{t('orgNote')}</p>
             </motion.div>
           </div>
         </div>
@@ -82,7 +83,7 @@ export default function Footer() {
             transition={{ duration: 0.5, delay: 0.15 }}
             className="lg:col-span-1"
           >
-            <Link href="/" className="inline-flex" aria-label={t('wordmarkAlt')}>
+            <Link href="/" className="inline-flex min-h-[2.75rem] items-center md:min-h-0" aria-label={t('wordmarkAlt')}>
               <Image
                 src="/Wordmark-white.png"
                 alt={t('wordmarkAlt')}
@@ -101,7 +102,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('followInstagram')}
-                className="text-xs text-white/70 hover:text-white border border-white/15 hover:border-white/35 hover:bg-white/8 px-3 py-1.5 rounded-lg transition-all font-medium"
+                className="text-sm text-white/70 hover:text-white border border-white/15 hover:border-white/35 hover:bg-white/10 inline-flex min-h-[2.75rem] items-center rounded-xl px-4 md:min-h-[2.25rem] transition-all font-medium"
               >
                 Instagram
               </a>
@@ -110,7 +111,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('followTikTok')}
-                className="text-xs text-white/70 hover:text-white border border-white/15 hover:border-white/35 hover:bg-white/8 px-3 py-1.5 rounded-lg transition-all font-medium"
+                className="text-sm text-white/70 hover:text-white border border-white/15 hover:border-white/35 hover:bg-white/10 inline-flex min-h-[2.75rem] items-center rounded-xl px-4 md:min-h-[2.25rem] transition-all font-medium"
               >
                 TikTok
               </a>
@@ -180,7 +181,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col gap-5">
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/70">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
             <span className="flex items-center gap-1.5">
               {t('trust1')}
             </span>
@@ -192,16 +193,15 @@ export default function Footer() {
             </span>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/10">
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
-              <p className="text-xs text-white/70">{t('copyright', { year: new Date().getFullYear() })}</p>
-              <p className="text-xs text-white/70">{t('orgNr')}</p>
+              <p className="text-sm text-white/70">{t('copyright', { year: new Date().getFullYear() })}</p>
             </div>
             <div className="flex items-center gap-4 flex-wrap">
-              <Link href="/personvern" className="inline-flex min-h-[2.75rem] items-center text-xs text-white/70 hover:text-white transition-colors md:min-h-0">{t('privacy')}</Link>
-              <CookieSettings className="inline-flex min-h-[2.75rem] items-center text-xs text-white/70 hover:text-white transition-colors md:min-h-0">{t('cookies')}</CookieSettings>
-              <span className="text-xs text-white/20">·</span>
-              <p className="text-xs text-white/70">{t('location')}</p>
+              <Link href="/personvern" className="inline-flex min-h-[2.75rem] items-center text-sm text-white/70 hover:text-white transition-colors md:min-h-0">{t('privacy')}</Link>
+              <CookieSettings className="inline-flex min-h-[2.75rem] items-center text-sm text-white/70 hover:text-white transition-colors md:min-h-0">{t('cookies')}</CookieSettings>
+              <span className="text-sm text-white/20">·</span>
+              <p className="text-sm text-white/70">{t('location')}</p>
             </div>
           </div>
         </div>

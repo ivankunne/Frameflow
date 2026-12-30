@@ -17,7 +17,7 @@ export const vestlandContent = {
     label: 'Basert i Bergen · Jobber i Vestland',
     h1: 'Markedsføring for bedrifter i Vestland',
     lead:
-      'Frameflow holder til i Bergen – og leverer webdesign, SEO, foto/video, sosiale medier og branding til bedrifter i hele Vestland. Du snakker alltid direkte med Ivan.',
+      'Frameflow holder til i Bergen – og leverer webdesign, SEO, foto/video, sosiale medier og branding til bedrifter i hele Vestland. Du snakker alltid direkte med meg.',
     intro: [
       'Vestland er stort: Bergen, Askøy, Øygarden, Sotra, Voss, Sogn og Fjordane-området og mer. De fleste kundene mine er i Bergen-regionen, fordi det er her jeg er fysisk til stede. Det betyr ikke at jeg bare jobber i byen.',
       'Nettside, SEO og digital markedsføring leverer jeg like godt når du sitter i Førde, på Stord eller i Florø – mye av arbeidet skjer digitalt. Foto- og videooppdrag utenfor Bergen avtaler jeg etter prosjekt.',
@@ -94,7 +94,7 @@ export const vestlandContent = {
       },
     ],
     ctaTitle: 'Skal vi snakke om prosjektet ditt i Vestland?',
-    ctaText: 'Fortell kort hva du trenger. Du får svar fra Ivan – ikke et salgsteam.',
+    ctaText: 'Fortell kort hva du trenger. Du får svar fra meg, ikke et salgsteam.',
     ctaPrimary: 'Be om tilbud',
     ctaSecondary: 'Book gratis samtale',
   },
@@ -114,7 +114,7 @@ export const vestlandContent = {
     label: 'Based in Bergen · Working across Vestland',
     h1: 'Marketing for businesses in Vestland',
     lead:
-      'Frameflow is based in Bergen and delivers web design, SEO, photo/video, social media and branding to businesses across Vestland. You always talk directly with Ivan.',
+      'Frameflow is based in Bergen and delivers web design, SEO, photo/video, social media and branding to businesses across Vestland. You always talk directly to me.',
     intro: [
       'Vestland is large: Bergen, Askøy, Øygarden, Sotra, Voss, the Sogn og Fjordane area and more. Most of my clients are in the Bergen region, because that is where I am physically based. That does not mean I only work in the city.',
       'Websites, SEO and digital marketing work just as well if you are in Førde, on Stord or in Florø — much of the work happens digitally. Photo and video outside Bergen is agreed per project.',
@@ -191,7 +191,7 @@ export const vestlandContent = {
       },
     ],
     ctaTitle: 'Shall we talk about your Vestland project?',
-    ctaText: 'Tell me briefly what you need. You get a reply from Ivan — not a sales team.',
+    ctaText: 'Tell me briefly what you need. You get a reply from me, not a sales team.',
     ctaPrimary: 'Get a quote',
     ctaSecondary: 'Book a free call',
   },

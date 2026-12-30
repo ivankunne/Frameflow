@@ -104,7 +104,7 @@ export default function ServicePageTemplate({
           title={title}
           lead={description}
           object={object}
-          crumbs={<Crumbs label="Breadcrumbs" items={[{ name: t('home'), href: '/' }, { name: breadcrumbLabel ?? t('services'), href: breadcrumbHref ?? '/tjenester' }, { name: title }]} />}
+          crumbs={<Crumbs label="Breadcrumbs" items={[{ name: t('home'), href: '/' }, { name: breadcrumbLabel ?? t('services'), href: breadcrumbHref ?? '/tjenester' }, { name: service ? serviceName(service, locale) : title }]} />}
         >
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
             <a href="#prat" className={primaryButton(field)}>{t('contact')}<Arrow down /></a>
@@ -120,7 +120,7 @@ export default function ServicePageTemplate({
       {gains && (
         <Section>
           <h2 className={h2Class}>{t('gainsTitle')}</h2>
-          <ul className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
+          <ul className="mt-8 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
             {gains.map((g, i) => (
               <li key={g.title} style={{ '--tilt': i % 2 ? '4deg' : '-4deg' } as React.CSSProperties} className={`${tones[gainTones[i]].field} rise rounded-[2rem] p-7 md:p-9`}>
                 <h3 className="display-text text-3xl !font-semibold hyphens-auto">{g.title}</h3>
@@ -134,7 +134,7 @@ export default function ServicePageTemplate({
       {(relatedProject || review) && (
         <Section className="!pt-0">
           <h2 className={h2Class}>{t('caseStudy')}</h2>
-          <div className={`mt-8 grid gap-4 md:mt-12 md:gap-6 ${relatedProject && review ? 'lg:grid-cols-[1.35fr_1fr]' : ''}`}>
+          <div className={`mt-8 grid grid-cols-1 gap-4 md:mt-12 md:gap-6 ${relatedProject && review ? 'lg:grid-cols-[1.35fr_1fr]' : ''}`}>
             {relatedProject && (
               <Link href={{ pathname: '/prosjekter/[slug]', params: { slug: relatedProject.slug } }} data-nav={tones[clientTone(relatedProject.slug)].nav} className={`${tones[clientTone(relatedProject.slug)].field} rise group flex flex-col justify-between overflow-hidden rounded-[2rem]`}>
                 <span className="block p-7 pb-5 md:p-10 md:pb-6">
@@ -167,7 +167,7 @@ export default function ServicePageTemplate({
       )}
 
       <Section>
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-2">
           <div>
             <h2 className={h2Class}>{t('includes')}</h2>
             <p className="mt-6 max-w-[56ch] text-xl leading-relaxed">{longDescription}</p>
@@ -184,7 +184,7 @@ export default function ServicePageTemplate({
       <Section tone={field}>
         <p className="text-lg font-semibold">{t('process')}</p>
         <h2 className={`${h2Class} mt-2`}>{t('processLabel')}</h2>
-        <ol className={`mt-12 grid gap-5 md:grid-cols-2 ${process.length === 4 ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}`}>
+        <ol className={`mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 ${process.length === 4 ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}`}>
           {process.map((step, i) => (
             <li key={step.step} style={{ '--tilt': i % 2 ? '3deg' : '-3deg' } as React.CSSProperties} className="rise rounded-[1.75rem] bg-white p-7 text-ink max-md:grid max-md:grid-cols-[3.25rem_1fr] max-md:p-6 md:p-9">
               <p className="display-text text-6xl !font-semibold text-flow" aria-hidden="true">{step.step.replace(/^0/, '')}</p>
@@ -200,7 +200,7 @@ export default function ServicePageTemplate({
           <p className="text-lg font-semibold text-flow">{t('pricing')}</p>
           <h2 className={`${h2Class} mt-2 max-w-[20ch]`}>{priceFaq?.q ?? t('pricingLabel')}</h2>
           {priceFaq && <p className="mt-6 max-w-[56ch] text-xl leading-relaxed">{priceFaq.a}</p>}
-          <div className="mt-12 grid items-start gap-5 lg:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
             <div className="rise rounded-[2rem] bg-ink p-7 text-white md:p-12" data-nav="dark">
               <p className="text-xl font-semibold">{t('from')}</p>
               <p className="display-text mt-2 text-[clamp(3rem,6.5vw,6.5rem)] !font-semibold !leading-none tabular-nums">{pricingFrom}</p>
@@ -223,8 +223,8 @@ export default function ServicePageTemplate({
       )}
 
       {/* The page ends in a conversation: write here, send an email or call */}
-      <section id="prat" data-nav="dark" className="overflow-clip bg-flow py-section text-white">
-        <div className={`${shell} grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.1fr]`}>
+      <section id="prat" data-nav="dark" className="jump overflow-clip bg-flow py-section text-white">
+        <div className={`${shell} grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.1fr]`}>
           <div>
             <h2 className={h2Class}>{service ? t('talkTitle', { service: serviceNameInText(service, locale) }) : t('talkTitleShort')}</h2>
             <p className="mt-5 max-w-[42ch] text-xl leading-relaxed">{t('talkText')}</p>

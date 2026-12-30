@@ -45,7 +45,7 @@
   --text-lead:     clamp(1.6rem, 3.3vw, 3.25rem);
   --text-quote: clamp(1.3rem, 2.6vw, 2.6rem);
   --text-row:      clamp(1.6rem, 3.2vw, 3rem);
-  --space-section: clamp(5rem, 10vw, 10rem);
+  --space-section: clamp(4.25rem, 7vw, 7rem);
   --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
 
   --font-bricolage: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -83,11 +83,8 @@ body {
   color: #ffffff;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: rgb(var(--color-bg-2)); }
-::-webkit-scrollbar-thumb { background: rgb(var(--color-border)); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: rgb(var(--color-accent)); }
+/* The system's own slim scrollbar: a drawn one leaves a white strip next to the coloured sections */
+html { scrollbar-width: thin; }
 
 /* Focus */
 :focus-visible {
@@ -326,6 +323,19 @@ body {
   from { translate: 0 3rem; rotate: var(--tilt, 0deg); scale: 0.96; }
   to   { translate: 0 0; rotate: 0deg; scale: 1; }
 }
+
+/* Neighbours on the same background share one gap instead of adding up two.
+   White and soft grey melt into each other, so there the second gap is halved. */
+.bg-bg:is(.py-section, .pb-section) + .bg-bg.py-section,
+.bg-bg-2.py-section + .bg-bg-2.py-section { padding-top: 0; }
+.bg-bg:is(.py-section, .pb-section) + .bg-bg-2.py-section,
+.bg-bg-2.py-section + .bg-bg.py-section { padding-top: calc(var(--space-section) / 2); }
+/* A button that jumps to a section stops at its content, right below the menu, not at its empty top */
+.jump { scroll-margin-top: calc(var(--space-section) * -1); }
+
+/* No single word left alone on the last line */
+:is(h1, h2, h3, h4, .display-text) { text-wrap: balance; }
+p { text-wrap: pretty; }
 
 /* Long Norwegian compounds break inside narrow headings instead of pushing them out */
 :is(h1, h2, h3, h4, .display-text) { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 12 4 5; }
